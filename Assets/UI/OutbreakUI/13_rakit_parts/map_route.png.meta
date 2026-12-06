@@ -1,0 +1,1963 @@
+fileFormatVersion: 2
+guid: df875a3a64cae1c46b160e38fb3f7d68
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7299967426567285465
+    second: map_route_0
+  - first:
+      213: -8448978339079242026
+    second: map_route_1
+  - first:
+      213: 3109308152192192274
+    second: map_route_2
+  - first:
+      213: 3872003746543717949
+    second: map_route_3
+  - first:
+      213: -6870325242915711527
+    second: map_route_4
+  - first:
+      213: 2354591163207948025
+    second: map_route_5
+  - first:
+      213: 2116837839725372918
+    second: map_route_6
+  - first:
+      213: -1116679761154481497
+    second: map_route_7
+  - first:
+      213: -2986760121606669783
+    second: map_route_8
+  - first:
+      213: -6825748847005512640
+    second: map_route_9
+  - first:
+      213: 8142809571051850107
+    second: map_route_10
+  - first:
+      213: -2573128103979493332
+    second: map_route_11
+  - first:
+      213: 1276350398222035581
+    second: map_route_12
+  - first:
+      213: -2160538659724197223
+    second: map_route_13
+  - first:
+      213: 1255333354676271223
+    second: map_route_14
+  - first:
+      213: 6826632162648786745
+    second: map_route_15
+  - first:
+      213: -977464653257553139
+    second: map_route_16
+  - first:
+      213: -8308056404775698892
+    second: map_route_17
+  - first:
+      213: 362456575528043323
+    second: map_route_18
+  - first:
+      213: -2282953334293611305
+    second: map_route_19
+  - first:
+      213: -6472686668227853921
+    second: map_route_20
+  - first:
+      213: -4338983249421310388
+    second: map_route_21
+  - first:
+      213: 5800985538905794785
+    second: map_route_22
+  - first:
+      213: -8836264960346548146
+    second: map_route_23
+  - first:
+      213: 5829880119284803611
+    second: map_route_24
+  - first:
+      213: 485543116458137699
+    second: map_route_25
+  - first:
+      213: 8158534618696774343
+    second: map_route_26
+  - first:
+      213: -549912134848983640
+    second: map_route_27
+  - first:
+      213: 4745684409878502076
+    second: map_route_28
+  - first:
+      213: -3271713646628202016
+    second: map_route_29
+  - first:
+      213: -639529817514717394
+    second: map_route_30
+  - first:
+      213: 7582361513943739412
+    second: map_route_31
+  - first:
+      213: -467658674042385730
+    second: map_route_32
+  - first:
+      213: 2232009226980713900
+    second: map_route_33
+  - first:
+      213: -5225334329159459908
+    second: map_route_34
+  - first:
+      213: -5692306578044838088
+    second: map_route_35
+  - first:
+      213: 6995355086558510757
+    second: map_route_36
+  - first:
+      213: 5279664928125047287
+    second: map_route_37
+  - first:
+      213: -732442440638627837
+    second: map_route_38
+  - first:
+      213: -1924464637899829211
+    second: map_route_39
+  - first:
+      213: 1646532149004041729
+    second: map_route_40
+  - first:
+      213: 3977463489828623202
+    second: map_route_41
+  - first:
+      213: -7392600911954422528
+    second: map_route_42
+  - first:
+      213: 6440713295408356945
+    second: map_route_43
+  - first:
+      213: -996932322072780295
+    second: map_route_44
+  - first:
+      213: -4522957026811323097
+    second: map_route_45
+  - first:
+      213: -6939686464145708112
+    second: map_route_46
+  - first:
+      213: -6047087232846373385
+    second: map_route_47
+  - first:
+      213: 5649700262049715785
+    second: map_route_48
+  - first:
+      213: -9214618152287915088
+    second: map_route_49
+  - first:
+      213: -3866764597459629593
+    second: map_route_50
+  - first:
+      213: 1464353616311824075
+    second: map_route_51
+  - first:
+      213: -4466044485706048414
+    second: map_route_52
+  - first:
+      213: 1271090799987657486
+    second: map_route_53
+  - first:
+      213: 9177525163656468055
+    second: map_route_54
+  - first:
+      213: 6758043258044529130
+    second: map_route_55
+  - first:
+      213: -2058969721050915816
+    second: map_route_56
+  - first:
+      213: -6685213108851005355
+    second: map_route_57
+  - first:
+      213: 2451565646252817319
+    second: map_route_58
+  - first:
+      213: -9005299496752648388
+    second: map_route_59
+  - first:
+      213: -468175360073749260
+    second: map_route_60
+  - first:
+      213: 2422759835827462304
+    second: map_route_61
+  - first:
+      213: -4946946387921857239
+    second: map_route_62
+  - first:
+      213: -7936246948258658820
+    second: map_route_63
+  - first:
+      213: 1475547196862556705
+    second: map_route_64
+  - first:
+      213: 6959505358800468367
+    second: map_route_65
+  - first:
+      213: -5218771646677412459
+    second: map_route_66
+  - first:
+      213: -9094633694061830270
+    second: map_route_67
+  - first:
+      213: -9077055502868088596
+    second: map_route_68
+  - first:
+      213: 1711237778970638101
+    second: map_route_69
+  - first:
+      213: 4528671772749247283
+    second: map_route_70
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: map_route_0
+      rect:
+        serializedVersion: 2
+        x: 679
+        y: 699
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 725d88b6d4e41ba90800000000000000
+      internalID: -7299967426567285465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_1
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 705
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6de363817f23fba80800000000000000
+      internalID: -8448978339079242026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_2
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 708
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21f44a46a4b762b20800000000000000
+      internalID: 3109308152192192274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_3
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 711
+        width: 21
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3e48b984ee1cb530800000000000000
+      internalID: 3872003746543717949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_4
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 711
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d51c949793b7a0a0800000000000000
+      internalID: -6870325242915711527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_5
+      rect:
+        serializedVersion: 2
+        x: 809
+        y: 711
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f6984210303da020800000000000000
+      internalID: 2354591163207948025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_6
+      rect:
+        serializedVersion: 2
+        x: 835
+        y: 710
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f5afebbcc4806d10800000000000000
+      internalID: 2116837839725372918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_7
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 708
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a2e4847ca1c080f0800000000000000
+      internalID: -1116679761154481497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_8
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 706
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92af4527e75ec86d0800000000000000
+      internalID: -2986760121606669783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_9
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 703
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04c443886911641a0800000000000000
+      internalID: -6825748847005512640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_10
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 700
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7942349922110170800000000000000
+      internalID: 8142809571051850107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_11
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 697
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c285ab85f996a4cd0800000000000000
+      internalID: -2573128103979493332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_12
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 693
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7ae3febce186b110800000000000000
+      internalID: 1276350398222035581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_13
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 679
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99204a739893402e0800000000000000
+      internalID: -2160538659724197223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_14
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 690
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 778bd28f807db6110800000000000000
+      internalID: 1255333354676271223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_15
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 689
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93700fa68c11dbe50800000000000000
+      internalID: 6826632162648786745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_16
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 685
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0b4512a3195f62f0800000000000000
+      internalID: -977464653257553139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_17
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 681
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43e7f63c7bad3bc80800000000000000
+      internalID: -8308056404775698892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_18
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 676
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b338ad6c554b70500800000000000000
+      internalID: 362456575528043323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_19
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 672
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dcb2aeb9025150e0800000000000000
+      internalID: -2282953334293611305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_20
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 663
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f914fddd4c56c26a0800000000000000
+      internalID: -6472686668227853921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_21
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 668
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c466fdb39b5d8c3c0800000000000000
+      internalID: -4338983249421310388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_22
+      rect:
+        serializedVersion: 2
+        x: 1169
+        y: 663
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e868a9dc9d318050800000000000000
+      internalID: 5800985538905794785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_23
+      rect:
+        serializedVersion: 2
+        x: 1195
+        y: 659
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e481059c5d74f5580800000000000000
+      internalID: -8836264960346548146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_24
+      rect:
+        serializedVersion: 2
+        x: 1221
+        y: 654
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1825199415e7e050800000000000000
+      internalID: 5829880119284803611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_25
+      rect:
+        serializedVersion: 2
+        x: 1246
+        y: 650
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3689f9354eefcb600800000000000000
+      internalID: 485543116458137699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_26
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 640
+        width: 20
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c2f52b8200f83170800000000000000
+      internalID: 8158534618696774343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_27
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 645
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ad46a0b3d15e58f0800000000000000
+      internalID: -549912134848983640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_28
+      rect:
+        serializedVersion: 2
+        x: 1297
+        y: 641
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbadaeab3de0cd140800000000000000
+      internalID: 4745684409878502076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_29
+      rect:
+        serializedVersion: 2
+        x: 1323
+        y: 637
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e99dedc5c98892d0800000000000000
+      internalID: -3271713646628202016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_30
+      rect:
+        serializedVersion: 2
+        x: 1349
+        y: 634
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2fc3c3f40fef17f0800000000000000
+      internalID: -639529817514717394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_31
+      rect:
+        serializedVersion: 2
+        x: 1375
+        y: 631
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41ca535bf95f93960800000000000000
+      internalID: 7582361513943739412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_32
+      rect:
+        serializedVersion: 2
+        x: 1401
+        y: 628
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebac299e9ea8289f0800000000000000
+      internalID: -467658674042385730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_33
+      rect:
+        serializedVersion: 2
+        x: 1426
+        y: 627
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca56495f090b9fe10800000000000000
+      internalID: 2232009226980713900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_34
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 627
+        width: 21
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbbdbc5dc12eb77b0800000000000000
+      internalID: -5225334329159459908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_35
+      rect:
+        serializedVersion: 2
+        x: 1478
+        y: 627
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83f940f835dd001b0800000000000000
+      internalID: -5692306578044838088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_36
+      rect:
+        serializedVersion: 2
+        x: 1504
+        y: 629
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aeba04636e741160800000000000000
+      internalID: 6995355086558510757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_37
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 633
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f15bfd7743254940800000000000000
+      internalID: 5279664928125047287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_38
+      rect:
+        serializedVersion: 2
+        x: 1556
+        y: 638
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 300805b1b77d5d5f0800000000000000
+      internalID: -732442440638627837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_39
+      rect:
+        serializedVersion: 2
+        x: 1581
+        y: 645
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5201e2bab9dea45e0800000000000000
+      internalID: -1924464637899829211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_40
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 615
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10e75ac0448a9d610800000000000000
+      internalID: 1646532149004041729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_41
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 589
+        width: 18
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 263125278f9c23730800000000000000
+      internalID: 3977463489828623202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_42
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 563
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0055ab463a4386990800000000000000
+      internalID: -7392600911954422528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_43
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 538
+        width: 20
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15e53f82e92026950800000000000000
+      internalID: 6440713295408356945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_44
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 514
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f12fb5c55f2a22f0800000000000000
+      internalID: -996932322072780295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_45
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 492
+        width: 20
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72ddd8a3c8a3b31c0800000000000000
+      internalID: -4522957026811323097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_46
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 472
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bb220ccde741bf90800000000000000
+      internalID: -6939686464145708112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_47
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 452
+        width: 20
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fd5468533e641ca0800000000000000
+      internalID: -6047087232846373385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_48
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 435
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94697e67474c76e40800000000000000
+      internalID: 5649700262049715785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_49
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 419
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b333049c991f1080800000000000000
+      internalID: -9214618152287915088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_50
+      rect:
+        serializedVersion: 2
+        x: 717
+        y: 404
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e9cc5ae51e765ac0800000000000000
+      internalID: -3866764597459629593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_51
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 390
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bce23d50bdd625410800000000000000
+      internalID: 1464353616311824075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_52
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 378
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26c166ec33c6502c0800000000000000
+      internalID: -4466044485706048414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_53
+      rect:
+        serializedVersion: 2
+        x: 785
+        y: 366
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0b088a1952d3a110800000000000000
+      internalID: 1271090799987657486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_54
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 355
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 756d3f0038e1d5f70800000000000000
+      internalID: 9177525163656468055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_55
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 344
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae9b77c998469cd50800000000000000
+      internalID: 6758043258044529130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_56
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 334
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81c997592f11d63e0800000000000000
+      internalID: -2058969721050915816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_57
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 325
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 558a627e81a5933a0800000000000000
+      internalID: -6685213108851005355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_58
+      rect:
+        serializedVersion: 2
+        x: 905
+        y: 316
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ab337067f5b50220800000000000000
+      internalID: 2451565646252817319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_59
+      rect:
+        serializedVersion: 2
+        x: 929
+        y: 308
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3fed00e1dfb60380800000000000000
+      internalID: -9005299496752648388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_60
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 301
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fca6329df4b089f0800000000000000
+      internalID: -468175360073749260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_61
+      rect:
+        serializedVersion: 2
+        x: 979
+        y: 294
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a0649efb3f5f9120800000000000000
+      internalID: 2422759835827462304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_62
+      rect:
+        serializedVersion: 2
+        x: 1005
+        y: 288
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9251401687ae85bb0800000000000000
+      internalID: -4946946387921857239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_63
+      rect:
+        serializedVersion: 2
+        x: 1030
+        y: 283
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf5c347d279ccd190800000000000000
+      internalID: -7936246948258658820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_64
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 278
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12ae0569b523a7410800000000000000
+      internalID: 1475547196862556705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_65
+      rect:
+        serializedVersion: 2
+        x: 1081
+        y: 274
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f89bab33041259060800000000000000
+      internalID: 6959505358800468367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_66
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 270
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59599eb66d23397b0800000000000000
+      internalID: -5218771646677412459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_67
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 267
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28f552737de59c180800000000000000
+      internalID: -9094633694061830270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_68
+      rect:
+        serializedVersion: 2
+        x: 1159
+        y: 264
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce8fa09cc12d70280800000000000000
+      internalID: -9077055502868088596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_69
+      rect:
+        serializedVersion: 2
+        x: 1185
+        y: 262
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 517f5c581b98fb710800000000000000
+      internalID: 1711237778970638101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: map_route_70
+      rect:
+        serializedVersion: 2
+        x: 1211
+        y: 261
+        width: 20
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 333be0fbbf219de30800000000000000
+      internalID: 4528671772749247283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      map_route_0: -7299967426567285465
+      map_route_1: -8448978339079242026
+      map_route_10: 8142809571051850107
+      map_route_11: -2573128103979493332
+      map_route_12: 1276350398222035581
+      map_route_13: -2160538659724197223
+      map_route_14: 1255333354676271223
+      map_route_15: 6826632162648786745
+      map_route_16: -977464653257553139
+      map_route_17: -8308056404775698892
+      map_route_18: 362456575528043323
+      map_route_19: -2282953334293611305
+      map_route_2: 3109308152192192274
+      map_route_20: -6472686668227853921
+      map_route_21: -4338983249421310388
+      map_route_22: 5800985538905794785
+      map_route_23: -8836264960346548146
+      map_route_24: 5829880119284803611
+      map_route_25: 485543116458137699
+      map_route_26: 8158534618696774343
+      map_route_27: -549912134848983640
+      map_route_28: 4745684409878502076
+      map_route_29: -3271713646628202016
+      map_route_3: 3872003746543717949
+      map_route_30: -639529817514717394
+      map_route_31: 7582361513943739412
+      map_route_32: -467658674042385730
+      map_route_33: 2232009226980713900
+      map_route_34: -5225334329159459908
+      map_route_35: -5692306578044838088
+      map_route_36: 6995355086558510757
+      map_route_37: 5279664928125047287
+      map_route_38: -732442440638627837
+      map_route_39: -1924464637899829211
+      map_route_4: -6870325242915711527
+      map_route_40: 1646532149004041729
+      map_route_41: 3977463489828623202
+      map_route_42: -7392600911954422528
+      map_route_43: 6440713295408356945
+      map_route_44: -996932322072780295
+      map_route_45: -4522957026811323097
+      map_route_46: -6939686464145708112
+      map_route_47: -6047087232846373385
+      map_route_48: 5649700262049715785
+      map_route_49: -9214618152287915088
+      map_route_5: 2354591163207948025
+      map_route_50: -3866764597459629593
+      map_route_51: 1464353616311824075
+      map_route_52: -4466044485706048414
+      map_route_53: 1271090799987657486
+      map_route_54: 9177525163656468055
+      map_route_55: 6758043258044529130
+      map_route_56: -2058969721050915816
+      map_route_57: -6685213108851005355
+      map_route_58: 2451565646252817319
+      map_route_59: -9005299496752648388
+      map_route_6: 2116837839725372918
+      map_route_60: -468175360073749260
+      map_route_61: 2422759835827462304
+      map_route_62: -4946946387921857239
+      map_route_63: -7936246948258658820
+      map_route_64: 1475547196862556705
+      map_route_65: 6959505358800468367
+      map_route_66: -5218771646677412459
+      map_route_67: -9094633694061830270
+      map_route_68: -9077055502868088596
+      map_route_69: 1711237778970638101
+      map_route_7: -1116679761154481497
+      map_route_70: 4528671772749247283
+      map_route_8: -2986760121606669783
+      map_route_9: -6825748847005512640
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

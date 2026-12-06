@@ -1,0 +1,845 @@
+fileFormatVersion: 2
+guid: e5bf8fbed49bd874587ecd0a89344113
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1106400665281843840
+    second: bg_3_cipratan_darah_0
+  - first:
+      213: 3118591352722504285
+    second: bg_3_cipratan_darah_1
+  - first:
+      213: -6066503754221284372
+    second: bg_3_cipratan_darah_2
+  - first:
+      213: -3803316218951913240
+    second: bg_3_cipratan_darah_3
+  - first:
+      213: 5734938538771964522
+    second: bg_3_cipratan_darah_4
+  - first:
+      213: 1943364338711290817
+    second: bg_3_cipratan_darah_5
+  - first:
+      213: -1921408036277801947
+    second: bg_3_cipratan_darah_6
+  - first:
+      213: 2642365976339444170
+    second: bg_3_cipratan_darah_7
+  - first:
+      213: 5196232490392046893
+    second: bg_3_cipratan_darah_8
+  - first:
+      213: -1746825404538089708
+    second: bg_3_cipratan_darah_9
+  - first:
+      213: 8115628179069075167
+    second: bg_3_cipratan_darah_10
+  - first:
+      213: -3661910753492536735
+    second: bg_3_cipratan_darah_11
+  - first:
+      213: 1693569108978522202
+    second: bg_3_cipratan_darah_12
+  - first:
+      213: -2936671341268233497
+    second: bg_3_cipratan_darah_13
+  - first:
+      213: -5175889603768607794
+    second: bg_3_cipratan_darah_14
+  - first:
+      213: 5149743902354777715
+    second: bg_3_cipratan_darah_15
+  - first:
+      213: -4812106109544840942
+    second: bg_3_cipratan_darah_16
+  - first:
+      213: -7471145405749441317
+    second: bg_3_cipratan_darah_17
+  - first:
+      213: -3203607341661906468
+    second: bg_3_cipratan_darah_18
+  - first:
+      213: -2162194062142733978
+    second: bg_3_cipratan_darah_19
+  - first:
+      213: -262527510399044236
+    second: bg_3_cipratan_darah_20
+  - first:
+      213: 4954238432719666340
+    second: bg_3_cipratan_darah_21
+  - first:
+      213: 8909898918892700189
+    second: bg_3_cipratan_darah_22
+  - first:
+      213: -1705947760656954850
+    second: bg_3_cipratan_darah_23
+  - first:
+      213: -402319177859962213
+    second: bg_3_cipratan_darah_24
+  - first:
+      213: 1644209741194885210
+    second: bg_3_cipratan_darah_25
+  - first:
+      213: 8527313653411289655
+    second: bg_3_cipratan_darah_26
+  - first:
+      213: 8073770812368358678
+    second: bg_3_cipratan_darah_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bg_3_cipratan_darah_0
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 830
+        width: 46
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08251690b89ba5f00800000000000000
+      internalID: 1106400665281843840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_3_cipratan_darah_1
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 857
+        width: 27
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5a31a2ff46774b20800000000000000
+      internalID: 3118591352722504285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_3_cipratan_darah_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 653
+        width: 90
+        height: 177
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce3111d2af27fcba0800000000000000
+      internalID: -6066503754221284372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_3_cipratan_darah_3
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 812
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e0b3e8bc08e73bc0800000000000000
+      internalID: -3803316218951913240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_3_cipratan_darah_4
+      rect:
+        serializedVersion: 2
+        x: 1835
+        y: 801
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a62633c4738969f40800000000000000
+      internalID: 5734938538771964522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_3_cipratan_darah_5
+      rect:
+        serializedVersion: 2
+        x: 1805
+        y: 799
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c36c06d19738fa10800000000000000
+      internalID: 1943364338711290817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_3_cipratan_darah_6
+      rect:
+        serializedVersion: 2
+        x: 1815
+        y: 770
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52ca4113299c555e0800000000000000
+      internalID: -1921408036277801947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_3_cipratan_darah_7
+      rect:
+        serializedVersion: 2
+        x: 1839
+        y: 624
+        width: 81
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac17a4a0bd19ba420800000000000000
+      internalID: 2642365976339444170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_3_cipratan_darah_8
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 747
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2d49205be9bc1840800000000000000
+      internalID: 5196232490392046893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_3_cipratan_darah_9
+      rect:
+        serializedVersion: 2
+        x: 1799
+        y: 706
+        width: 24
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41f01e5bc8702c7e0800000000000000
+      internalID: -1746825404538089708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_3_cipratan_darah_10
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 668
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdeff8694d080a070800000000000000
+      internalID: 8115628179069075167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_3_cipratan_darah_11
+      rect:
+        serializedVersion: 2
+        x: 1790
+        y: 665
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 162f4e242974e2dc0800000000000000
+      internalID: -3661910753492536735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_3_cipratan_darah_12
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 633
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a585d37b124c08710800000000000000
+      internalID: 1693569108978522202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_3_cipratan_darah_13
+      rect:
+        serializedVersion: 2
+        x: 1812
+        y: 326
+        width: 24
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e213a969f8de37d0800000000000000
+      internalID: -2936671341268233497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_3_cipratan_darah_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 251
+        width: 21
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecb1cb214db8b28b0800000000000000
+      internalID: -5175889603768607794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_3_cipratan_darah_15
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 260
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37627107bc0977740800000000000000
+      internalID: 5149743902354777715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_3_cipratan_darah_16
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 251
+        width: 23
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 211c71f2df6f73db0800000000000000
+      internalID: -4812106109544840942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_3_cipratan_darah_17
+      rect:
+        serializedVersion: 2
+        x: 1748
+        y: 254
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdc430956d8215890800000000000000
+      internalID: -7471145405749441317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_3_cipratan_darah_18
+      rect:
+        serializedVersion: 2
+        x: 1876
+        y: 266
+        width: 44
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd99860a8108a83d0800000000000000
+      internalID: -3203607341661906468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_3_cipratan_darah_19
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 246
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 661068ec4f75ef1e0800000000000000
+      internalID: -2162194062142733978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_3_cipratan_darah_20
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 230
+        width: 43
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 475b5e6ce905b5cf0800000000000000
+      internalID: -262527510399044236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_3_cipratan_darah_21
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 113
+        width: 74
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4acf7da1b9df0c440800000000000000
+      internalID: 4954238432719666340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_3_cipratan_darah_22
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 224
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d128c3d2cd156ab70800000000000000
+      internalID: 8909898918892700189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_3_cipratan_darah_23
+      rect:
+        serializedVersion: 2
+        x: 1801
+        y: 0
+        width: 118
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1a4ba8dc814358e0800000000000000
+      internalID: -1705947760656954850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_3_cipratan_darah_24
+      rect:
+        serializedVersion: 2
+        x: 1911
+        y: 228
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9a645dd6dcaa6af0800000000000000
+      internalID: -402319177859962213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_3_cipratan_darah_25
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 179
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5878285c0861d610800000000000000
+      internalID: 1644209741194885210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_3_cipratan_darah_26
+      rect:
+        serializedVersion: 2
+        x: 1702
+        y: 185
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73a1bef869a175670800000000000000
+      internalID: 8527313653411289655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_3_cipratan_darah_27
+      rect:
+        serializedVersion: 2
+        x: 1701
+        y: 137
+        width: 39
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61d0225f6cbcb0070800000000000000
+      internalID: 8073770812368358678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bg_3_cipratan_darah_0: 1106400665281843840
+      bg_3_cipratan_darah_1: 3118591352722504285
+      bg_3_cipratan_darah_10: 8115628179069075167
+      bg_3_cipratan_darah_11: -3661910753492536735
+      bg_3_cipratan_darah_12: 1693569108978522202
+      bg_3_cipratan_darah_13: -2936671341268233497
+      bg_3_cipratan_darah_14: -5175889603768607794
+      bg_3_cipratan_darah_15: 5149743902354777715
+      bg_3_cipratan_darah_16: -4812106109544840942
+      bg_3_cipratan_darah_17: -7471145405749441317
+      bg_3_cipratan_darah_18: -3203607341661906468
+      bg_3_cipratan_darah_19: -2162194062142733978
+      bg_3_cipratan_darah_2: -6066503754221284372
+      bg_3_cipratan_darah_20: -262527510399044236
+      bg_3_cipratan_darah_21: 4954238432719666340
+      bg_3_cipratan_darah_22: 8909898918892700189
+      bg_3_cipratan_darah_23: -1705947760656954850
+      bg_3_cipratan_darah_24: -402319177859962213
+      bg_3_cipratan_darah_25: 1644209741194885210
+      bg_3_cipratan_darah_26: 8527313653411289655
+      bg_3_cipratan_darah_27: 8073770812368358678
+      bg_3_cipratan_darah_3: -3803316218951913240
+      bg_3_cipratan_darah_4: 5734938538771964522
+      bg_3_cipratan_darah_5: 1943364338711290817
+      bg_3_cipratan_darah_6: -1921408036277801947
+      bg_3_cipratan_darah_7: 2642365976339444170
+      bg_3_cipratan_darah_8: 5196232490392046893
+      bg_3_cipratan_darah_9: -1746825404538089708
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
