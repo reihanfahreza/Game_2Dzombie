@@ -87,12 +87,12 @@ Mode mulai bisa diganti di menu **Outbreak UI > Open Layer & Design Studio**: "D
 
 ## 👥 Tim RRBY
 
-| Nama | Peran |
-|---|---|
-| **M. Reihan Fahreza** | Layer UI dan integrasi ke Unity |
-| **M. Arroyan** | Aset karakter dan sound effect |
-| **Bintang Raffi Pasha Islami** | Sound effect |
-| **Zahara Febriani Ahmad** | Aset zombie |
+| Nama | Peran Utama | Fokus Jobdesk |
+|---|---|---|
+| **M. Reihan Fahreza** | UI/UX, Game Flow & All-Round Helper | Desain UI/UX, alur permainan, manajemen tim & GitHub/PR, serta bantu semua divisi (integrasi Unity, SFX, polesan) |
+| **M. Arroyan** | 2D Artist · Hero | Sprite & animasi karakter playable Hero, variasi per senjata, dan art full-body |
+| **Zahara Febriani Ahmad (Ebi)** | 2D Artist · Zombie | Desain, sprite, dan animasi musuh Zombie (Walker, Runner, Heavy) & Mutant Boss |
+| **Bintang Raffi Pasha Islami** | Sound Designer (SFX & BGM) | Efek suara senjata, zombie, item, tombol UI, musik latar (BGM), dan balancing audio |
 
 ---
 

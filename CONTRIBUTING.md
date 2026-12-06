@@ -24,10 +24,10 @@ git checkout -b nama-bagian
 ```
 
 Contoh nama branch:
-- `arroyan-karakter`
-- `zahara-zombie`
-- `bintang-sfx`
-- `nama-map`
+- `arroyan-hero` (2D Artist · Hero)
+- `ebi-zombie` atau `zahara-zombie` (2D Artist · Zombie)
+- `bintang-sound` atau `bintang-sfx` (Sound Designer)
+- `reihan-ui` (UI/UX, Alur Game, & Helper)
 
 Setelah selesai:
 ```bash
@@ -40,16 +40,17 @@ Lalu buka GitHub → klik **Compare & pull request** → buat **Pull Request ke 
 
 ---
 
-## 3. Lokasi Folder Aset Tiap Bagian
+## 3. Pembagian Jobdesk & Lokasi Folder Aset Tiap Bagian
 
-| Bagian | Lokasi Folder | Catatan Penting |
-|---|---|---|
-| **Sprite Karakter (Hero)** | `Assets/UI/OutbreakUI/14_sprites/` | Folder per hero (`hero`, `hero_erika`, `hero_hank`, atau `<hero>_<lucky\|hazmat\|butcher>`). Format `r{0..5}_c{0..5}.png` (baris: idle, walk, shoot, hurt, run, death). |
-| **Sprite Zombie** | `Assets/UI/OutbreakUI/14_sprites/` | Folder `zombie_walker`, `zombie_heavy`, atau buat folder baru (misal `zombie_runner`, `zombie_boss`). |
-| **Art Full-Body / Menu** | `Assets/UI/OutbreakUI/10_game_art_png/` | Kalau mengganti gambar lama, **timpa file PNG-nya saja dan jangan hapus file `.meta`**. |
-| **Background Map** | `Assets/UI/OutbreakUI/02_background/` | Resolusi ideal `1920x1080` (`.jpg` / `.png`). |
-| **Sound Effect (SFX) & BGM** | `Assets/Resources/Audio/` | Lihat `Assets/Resources/Audio/README_AUDIO.txt` untuk daftar nama file & slot yang masih kosong. Format ideal: WAV mono 48kHz, trim hening awal/akhir, normalize `-1 dB`. |
-| **Script C#** | `Assets/Scripts/` | Pastikan **0 error** di Unity Console sebelum commit. |
+| Bagian | PIC | Lokasi Folder | Catatan Penting |
+|---|---|---|---|
+| **UI/UX, Alur Game & Integrasi** | **Reihan** *(Helper semua divisi)* | `Assets/UI/OutbreakUI/`, `Assets/Scenes/`, `Assets/Scripts/` | Desain UI/UX, alur game, manajemen GitHub/PR, integrasi Unity, serta bantu divisi lain (termasuk SFX & polesan). |
+| **Sprite Karakter (Hero)** | **Arroyan** | `Assets/UI/OutbreakUI/14_sprites/` | Folder per hero (`hero`, `hero_erika`, `hero_hank`, atau `<hero>_<lucky\|hazmat\|butcher>`). Format `r{0..5}_c{0..5}.png` (baris: idle, walk, shoot, hurt, run, death). |
+| **Sprite Zombie & Boss** | **Zahara (Ebi)** | `Assets/UI/OutbreakUI/14_sprites/` | Folder `zombie_walker`, `zombie_heavy`, atau buat folder baru (misal `zombie_runner`, `zombie_boss`). |
+| **Art Full-Body / Menu** | **Arroyan / Reihan** | `Assets/UI/OutbreakUI/10_game_art_png/` | Kalau mengganti gambar lama, **timpa file PNG-nya saja dan jangan hapus file `.meta`**. |
+| **Background Map** | **Tim 2D / Reihan** | `Assets/UI/OutbreakUI/02_background/` | Resolusi ideal `1920x1080` (`.jpg` / `.png`). |
+| **Sound Effect (SFX) & BGM** | **Bintang** *(dibantu Reihan)* | `Assets/Resources/Audio/` | Lihat `Assets/Resources/Audio/README_AUDIO.txt` untuk daftar nama file & slot yang masih kosong. Format ideal: WAV mono 48kHz, trim hening awal/akhir, normalize `-1 dB`. |
+| **Script C#** | **Reihan** | `Assets/Scripts/` | Pastikan **0 error** di Unity Console sebelum commit. |
 
 ---
 

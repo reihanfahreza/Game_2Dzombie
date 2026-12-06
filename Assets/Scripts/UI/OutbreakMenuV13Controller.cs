@@ -357,26 +357,26 @@ namespace Outbreak.UI
 
         private static readonly string[][] MemberRoles =
         {
-            new[] { "PROJECT MANAGER", "UI/UX", "PROGRAMMER" },
-            new[] { "2D ARTIST  •  HERO", "SFX" },
+            new[] { "UI/UX & FLOW", "PROJECT MANAGER", "ALL-ROUND HELPER" },
+            new[] { "2D ARTIST  •  HERO" },
             new[] { "2D ARTIST  •  ZOMBIE" },
-            new[] { "SOUND DESIGNER" }
+            new[] { "SOUND DESIGNER", "SFX & BGM" }
         };
 
         private static readonly Color[][] MemberRoleColors =
         {
             new[] { new Color(0.78f, 0.12f, 0.12f, 1f), new Color(0.95f, 0.76f, 0f, 1f), new Color(0.35f, 0.63f, 0f, 1f) },
-            new[] { new Color(0.78f, 0.12f, 0.12f, 1f), new Color(0.95f, 0.76f, 0f, 1f) },
+            new[] { new Color(0.78f, 0.12f, 0.12f, 1f) },
             new[] { new Color(0.35f, 0.63f, 0f, 1f) },
-            new[] { new Color(0.95f, 0.76f, 0f, 1f) }
+            new[] { new Color(0.95f, 0.76f, 0f, 1f), new Color(0.78f, 0.12f, 0.12f, 1f) }
         };
 
         private static readonly string[][] MemberJobdesks =
         {
-            new[] { "Leads the team and keeps the schedule", "Designs the UI, menus, and screen layouts", "Programs the game in Unity" },
-            new[] { "Draws the playable heroes & animations", "Creates custom combat sound effects", "" },
-            new[] { "Draws the zombie enemies & boss art", "Supports 2D character visual polish", "" },
-            new[] { "Designs the music and sound effects", "Balances audio feedback in gameplay", "" }
+            new[] { "Designs UI/UX, menus, and overall game flow", "Leads the team, GitHub workflow, and PR reviews", "Supports every division (Unity, SFX, and polish)" },
+            new[] { "Draws playable hero characters & combat animations", "Creates per-weapon hero sprites and full-body art", "Keeps 2D hero visual style consistent in gameplay" },
+            new[] { "Draws zombie enemies (Walker, Runner, Heavy) & Boss", "Creates zombie walk, attack, and death animations", "Polishes enemy visuals to match every mission map" },
+            new[] { "Designs weapon, zombie, item, and UI sound effects", "Produces background music (BGM) and win/lose jingles", "Balances audio loudness and combat feedback in Unity" }
         };
 
         private static readonly string[] HeroAboutTexts =
@@ -1117,7 +1117,7 @@ namespace Outbreak.UI
                     if (!show) continue;
                     if (memberRoleTagTexts != null && i < memberRoleTagTexts.Length && memberRoleTagTexts[i] != null)
                     {
-                        memberRoleTagTexts[i].text = roles[i];
+                        memberRoleTagTexts[i].text = Tr(roles[i]);
                         bool isYellow = rCols[i].r > 0.85f && rCols[i].g > 0.65f;
                         memberRoleTagTexts[i].color = isYellow ? ColInk : Color.white;
                     }
@@ -1135,7 +1135,7 @@ namespace Outbreak.UI
                     bool has = i < jobs.Length && !string.IsNullOrEmpty(jobs[i]);
                     if (memberJobTexts[i].transform.parent != null)
                         memberJobTexts[i].transform.parent.gameObject.SetActive(has);
-                    if (has) memberJobTexts[i].text = jobs[i];
+                    if (has) memberJobTexts[i].text = Tr(jobs[i]);
                 }
             }
         }

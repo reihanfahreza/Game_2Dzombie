@@ -413,6 +413,24 @@ namespace Outbreak.UI
             { "SEASON 1  •  REWARD TRACK PREVIEW", "MUSIM 1  •  PRATINJAU HADIAH" },
             { "Season rewards are on the way. Check back after the next update!", "Hadiah musim sedang disiapkan. Nantikan di update berikutnya!" },
             { "Complete missions to earn XP and unlock rewards level by level.", "Selesaikan misi untuk kumpulkan XP dan buka hadiah tiap level." },
+            // --- TIM RRBY roles & jobdesks ---
+            { "UI/UX • GAME FLOW", "UI/UX • ALUR GAME" },
+            { "UI/UX & FLOW", "UI/UX & ALUR" },
+            { "PROJECT MANAGER", "KETUA TIM / PM" },
+            { "ALL-ROUND HELPER", "HELPER SEMUA DIVISI" },
+            { "SOUND DESIGNER", "DESAINER SUARA" },
+            { "Designs UI/UX, menus, and overall game flow", "Mendesain UI/UX, menu, dan alur permainan" },
+            { "Leads the team, GitHub workflow, and PR reviews", "Mengatur tim, alur GitHub, dan review Pull Request" },
+            { "Supports every division (Unity, SFX, and polish)", "Membantu semua divisi (integrasi Unity, SFX, & polesan)" },
+            { "Draws playable hero characters & combat animations", "Menggambar karakter Hero playable & animasi tempur" },
+            { "Creates per-weapon hero sprites and full-body art", "Membuat sprite Hero per senjata dan art full-body" },
+            { "Keeps 2D hero visual style consistent in gameplay", "Menjaga konsistensi gaya visual Hero di gameplay" },
+            { "Draws zombie enemies (Walker, Runner, Heavy) & Boss", "Menggambar musuh Zombie (Walker, Runner, Heavy) & Boss" },
+            { "Creates zombie walk, attack, and death animations", "Membuat animasi gerak, serangan, dan kematian Zombie" },
+            { "Polishes enemy visuals to match every mission map", "Memoles visual musuh agar serasi dengan tiap peta misi" },
+            { "Designs weapon, zombie, item, and UI sound effects", "Merancang efek suara senjata, zombie, item, & tombol UI" },
+            { "Produces background music (BGM) and win/lose jingles", "Menyiapkan musik latar (BGM) dan jingle menang/kalah" },
+            { "Balances audio loudness and combat feedback in Unity", "Menyeimbangkan volume dan umpan balik audio di Unity" },
         };
 
         private static Dictionary<string, string> _idToEn;

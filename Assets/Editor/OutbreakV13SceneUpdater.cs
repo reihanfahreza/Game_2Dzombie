@@ -951,7 +951,7 @@ public static class OutbreakV13SceneUpdater
         SectionBox(ab.transform, "TimTitleBox", tx, top, tw, 48f, "TIM RRBY", "Click a member to see their job");
 
         string[] nicks = { "REIHAN", "ARROYAN", "ZAHARA", "BINTANG" };
-        string[] leadRoles = { "PROJECT MANAGER", "2D ARTIST • HERO", "2D ARTIST • ZOMBIE", "SOUND DESIGNER" };
+        string[] leadRoles = { "UI/UX • GAME FLOW", "2D ARTIST • HERO", "2D ARTIST • ZOMBIE", "SOUND DESIGNER" };
         UnityAction[] memClicks = { ctrl.SelectTeamMember0, ctrl.SelectTeamMember1, ctrl.SelectTeamMember2, ctrl.SelectTeamMember3 };
         float mcw = (tw - 3f * 20f) / 4f, mch = 248f;
         SerializedProperty memProp = so.FindProperty("teamMemberCards");
