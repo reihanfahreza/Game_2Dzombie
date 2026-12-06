@@ -182,6 +182,84 @@ namespace Outbreak.UI
         public Color difficultyColor;
     }
 
+    // One card of the v9.2 Main Menu mission carousel
+    [Serializable]
+    public class MissionCarouselCardUI
+    {
+        public int missionNumber;
+        public RectTransform root;
+        public GameObject selectedFrame;
+        public Image mapImage;
+        public Image badgeImage;
+        public Image diffTagImage;
+        public Sprite diffSprite;
+        public Sprite diffLockedSprite;
+        public TextMeshProUGUI[] titleTexts;
+        public TextMeshProUGUI diffText;
+        public TextMeshProUGUI zoneText;
+        public GameObject lockedGroup;
+        public TextMeshProUGUI lockedReqText;
+        public GameObject unlockedGroup;
+        public TextMeshProUGUI objLabelText;
+        public TextMeshProUGUI objValueText;
+        public TextMeshProUGUI rewardValueText;
+        public GameObject clearedStamp;
+        public GameObject starsGroup;
+        public Image[] starImages;
+        public TextMeshProUGUI timeLimitText;
+        public GameObject nextTag;
+        public GameObject replayTag;
+    }
+
+    // Complete v9.2 Main Menu carousel + bottom loadout bar + map toggle
+    [Serializable]
+    public class MainMenuV9UI
+    {
+        public GameObject carouselView;
+        public GameObject mapView;
+        public TextMeshProUGUI[] headerTitleTexts;
+        public TextMeshProUGUI headerProgressText;
+        public MissionCarouselCardUI[] cards;
+        public RectTransform allClearedCard;
+        public TextMeshProUGUI allClearedStarsText;
+        public Button prevButton;
+        public Button nextButton;
+        public Image prevButtonImage;
+        public Image nextButtonImage;
+        public Sprite arrowLeftSprite;
+        public Sprite arrowRightSprite;
+        public Sprite arrowDisabledSprite;
+        public Sprite starFilledSprite;
+        public Sprite starEmptySprite;
+
+        // Bottom bar: Hero plate + Gun plate + Daily alert + Slanted PLAY
+        public TextMeshProUGUI[] barHeroNameTexts;
+        public Image[] barHeroHpSegs;
+        public Image[] barHeroAtkSegs;
+        public Image[] barHeroSpdSegs;
+        public TextMeshProUGUI barHeroHpVal;
+        public TextMeshProUGUI barHeroAtkVal;
+        public TextMeshProUGUI barHeroSpdVal;
+        public Sprite statSegOnSprite;
+        public Sprite statSegOffSprite;
+
+        public Image barGunArt;
+        public TextMeshProUGUI[] barGunNameTexts;
+        public TextMeshProUGUI barGunDmgVal;
+        public TextMeshProUGUI barGunAmmoVal;
+
+        public GameObject barDailyAlertBadge;
+
+        public TextMeshProUGUI playTabMissionText;
+        public Image playTabDiffBg;
+        public TextMeshProUGUI playTabDiffText;
+        public TextMeshProUGUI playTabStatusText;
+        public Button playButton;
+        public TextMeshProUGUI[] playButtonTexts;
+        public GameObject playIconObj;
+        public GameObject playChevronObj;
+    }
+
     /// <summary>
     /// Master UI Manager for Outbreak 2D Zombie Survival.
     /// Manages full screens, pop-up modals, cash economy, sequential mission unlock progression,
@@ -278,6 +356,9 @@ namespace Outbreak.UI
         [SerializeField] private TextMeshProUGUI missionLockedHintText;
         [SerializeField] private Sprite[] pinStarSprites; // index = stars - 1
         [SerializeField] private Image mainMenuGunArt;
+
+        [Header("Main Menu v9.2 (Mission Carousel + Bottom Loadout Bar)")]
+        [SerializeField] private MainMenuV9UI mainMenuV9;
 
         [Header("Gameplay & Modal Dynamic Mission Texts")]
         [SerializeField] private TextMeshProUGUI[] hudObjectiveTitleTexts;
@@ -399,7 +480,24 @@ namespace Outbreak.UI
         private static readonly int[] HeroAtkValues = { 40, 55, 60 };
         private static readonly int[] HeroSpdValues = { 235, 280, 180 };
         private static readonly int[] HeroStatMax = { 200, 100, 300 }; // HP, ATK, SPD
-        private const float HeroPreviewScale = 1.15f;
+        private const float HeroPreviewScale = 1.40f;
+
+        // v9.2 Main Menu mission zone labels & accent colours (index = mission number 1..5)
+        private static readonly string[] MissionZoneNames = { "", "HIGHWAY", "BRIDGE", "WATER TOWER", "DOWNTOWN", "THE NEST" };
+        private static readonly Color[] MissionAccentColors =
+        {
+            Color.white,
+            new Color(1f, 0.796f, 0.420f, 1f),     // 1: #FFCB6B
+            new Color(0.659f, 0.902f, 0.204f, 1f), // 2: #A8E634
+            new Color(0.698f, 0.400f, 0.949f, 1f), // 3: #B266F2
+            new Color(0.435f, 0.776f, 1f, 1f),     // 4: #6FC6FF
+            new Color(1f, 0.353f, 0.353f, 1f)      // 5: #FF5A5A
+        };
+        private static readonly float[] CarouselSlotX = { 236f, 566f, 960f, 1354f, 1684f }; // slots -2, -1, 0, +1, +2
+        private const float CarouselCenterY = 516f;
+        private const float CarouselSideY = 515f;
+        private const float CarouselCenterScale = 1.12f;
+        private const float CarouselSideScale = 0.85f;
 
         // Stat bars are bar_kosong with a Filled bar_penuh_* on top: 20 slanted segments in a 342 px wide sprite
         private const int StatBarSegments = 20;
@@ -437,6 +535,7 @@ namespace Outbreak.UI
         private readonly int[] _missionStars = new int[6]; // index = mission number; best result so far (1-3)
         private bool _tutorialDone;
         private int _selectedMission = 1;
+        private bool _mainMenuMapOpen;
         private ScreenType _activeScreen = ScreenType.MainMenu;
         private ModalType _activeModal = ModalType.None;
         private float _reviveTimer;
@@ -485,6 +584,7 @@ namespace Outbreak.UI
         public Sprite EquippedGunSprite => gunSprites != null && ActiveGunIndex < gunSprites.Length ? gunSprites[ActiveGunIndex] : null;
         public string EquippedGunName => GunNames[ActiveGunIndex];
         public int SelectedMission => _selectedMission;
+        public bool IsMainMenuMapOpen => _mainMenuMapOpen;
         public MissionPinUI SelectedMissionData => GetMissionData(_selectedMission);
         public int SelectedMissionReward
         {
@@ -677,6 +777,255 @@ namespace Outbreak.UI
             SetTextArray(hudTimerTexts, selectedData.timeSeconds.ToString());
             SetTextArray(winRewardTexts, $"+{reward}");
             SetTextArray(loseObjectiveCountTexts, Tr(selectedData.loseProgressText));
+
+            RefreshMainMenuV9();
+        }
+
+        public void OpenMainMenuMap()
+        {
+            PlayClickSFX();
+            SetMainMenuMapOpen(true);
+            RefreshMissionLockVisuals();
+        }
+
+        public void CloseMainMenuMap()
+        {
+            PlayClickSFX();
+            SetMainMenuMapOpen(false);
+            RefreshMainMenuV9();
+        }
+
+        public void PrevMissionCarousel()
+        {
+            if (_selectedMission <= 1) return;
+            PlayClickSFX();
+            SelectMission(_selectedMission - 1);
+        }
+
+        public void NextMissionCarousel()
+        {
+            if (_selectedMission >= 5) return;
+            PlayClickSFX();
+            SelectMission(_selectedMission + 1);
+        }
+
+        private void SetMainMenuMapOpen(bool open)
+        {
+            _mainMenuMapOpen = open;
+            if (mainMenuV9 == null) return;
+            if (mainMenuV9.carouselView != null) mainMenuV9.carouselView.SetActive(!open);
+            if (mainMenuV9.mapView != null) mainMenuV9.mapView.SetActive(open);
+        }
+
+        public void RefreshMainMenuV9()
+        {
+            if (mainMenuV9 == null) return;
+
+            int clearedCount = 0;
+            int totalStars = 0;
+            for (int m = 1; m <= 5; m++)
+            {
+                if (_missionCleared[m]) clearedCount++;
+                totalStars += _missionStars[m];
+            }
+            bool allCleared = clearedCount >= 5;
+
+            SetTextArray(mainMenuV9.headerTitleTexts, Tr(allCleared ? "ALL CLEAR" : "SELECT MISSION"));
+            if (mainMenuV9.headerProgressText != null)
+            {
+                mainMenuV9.headerProgressText.text = TrF("{0} OF 5 CLEARED", clearedCount);
+                mainMenuV9.headerProgressText.color = allCleared
+                    ? new Color(0.486f, 0.831f, 0f, 1f)    // #7CD400
+                    : new Color(0.604f, 0.604f, 0.627f, 1f); // #9A9AA0
+            }
+
+            if (mainMenuV9.cards != null)
+            {
+                Color mutedText = new Color(0.467f, 0.467f, 0.490f, 1f);   // #77777D
+                Color lockedZone = new Color(0.604f, 0.604f, 0.627f, 1f);  // #9A9AA0
+                Color unlockedZone = new Color(0.949f, 0.933f, 0.902f, 1f);// #F2EEE6
+
+                foreach (var card in mainMenuV9.cards)
+                {
+                    if (card == null || card.root == null) continue;
+                    int n = card.missionNumber;
+                    int offset = n - _selectedMission;
+                    bool visible = Mathf.Abs(offset) <= 2;
+                    card.root.gameObject.SetActive(visible);
+                    if (!visible) continue;
+
+                    bool isSel = offset == 0;
+                    int slotIdx = offset + 2;
+                    float cx = CarouselSlotX[slotIdx];
+                    float cy = isSel ? CarouselCenterY : CarouselSideY;
+                    float sc = isSel ? CarouselCenterScale : CarouselSideScale;
+                    card.root.anchoredPosition = new Vector2(cx, -cy);
+                    card.root.localScale = new Vector3(sc, sc, 1f);
+                    if (isSel) card.root.SetAsLastSibling();
+
+                    bool unlocked = IsMissionUnlocked(n);
+                    bool cleared = _missionCleared[n];
+                    MissionPinUI data = GetMissionData(n);
+
+                    if (card.selectedFrame != null) card.selectedFrame.SetActive(isSel);
+                    if (card.mapImage != null) card.mapImage.color = new Color(1f, 1f, 1f, unlocked ? 1f : 0.35f);
+                    if (card.badgeImage != null) card.badgeImage.color = unlocked ? Color.white : new Color(0.42f, 0.42f, 0.45f, 1f);
+
+                    if (card.diffTagImage != null)
+                    {
+                        Sprite tagSp = unlocked ? card.diffSprite : card.diffLockedSprite;
+                        if (tagSp != null) card.diffTagImage.sprite = tagSp;
+                    }
+                    if (card.diffText != null)
+                    {
+                        if (data != null) card.diffText.text = Tr(data.difficulty);
+                        Color darkInk = new Color(0.043f, 0.043f, 0.043f, 1f);
+                        card.diffText.color = !unlocked ? lockedZone : ((n == 1 || n == 2) ? darkInk : Color.white);
+                    }
+                    if (card.zoneText != null && n >= 1 && n < MissionZoneNames.Length)
+                    {
+                        card.zoneText.text = Tr(MissionZoneNames[n]);
+                        card.zoneText.color = unlocked ? unlockedZone : lockedZone;
+                    }
+                    if (card.titleTexts != null)
+                    {
+                        string title = TrF("MISSION {0}", n);
+                        foreach (var t in card.titleTexts)
+                        {
+                            if (t == null) continue;
+                            t.text = title;
+                            if (!t.name.EndsWith("_Shadow")) t.color = unlocked ? Color.white : mutedText;
+                        }
+                    }
+
+                    if (card.lockedGroup != null) card.lockedGroup.SetActive(!unlocked);
+                    if (card.lockedReqText != null) card.lockedReqText.text = TrF("CLEAR MISSION {0} FIRST", Mathf.Max(1, n - 1));
+                    if (card.unlockedGroup != null) card.unlockedGroup.SetActive(unlocked);
+
+                    if (unlocked && data != null)
+                    {
+                        int reward = MissionReward(data);
+                        if (card.objLabelText != null) card.objLabelText.text = Tr("OBJECTIVE");
+                        if (card.objValueText != null) card.objValueText.text = Tr(data.objectiveText);
+                        if (card.rewardValueText != null) card.rewardValueText.text = $"+{reward}";
+                        if (card.timeLimitText != null)
+                        {
+                            card.timeLimitText.gameObject.SetActive(!cleared);
+                            card.timeLimitText.text = TrF("TIME LIMIT  {0} SEC", data.timeSeconds);
+                        }
+                    }
+
+                    if (card.clearedStamp != null) card.clearedStamp.SetActive(cleared);
+                    if (card.starsGroup != null) card.starsGroup.SetActive(cleared);
+                    if (cleared && card.starImages != null)
+                    {
+                        int earned = _missionStars[n];
+                        for (int s = 0; s < card.starImages.Length; s++)
+                        {
+                            if (card.starImages[s] == null) continue;
+                            Sprite stSp = s < earned ? mainMenuV9.starFilledSprite : mainMenuV9.starEmptySprite;
+                            if (stSp != null) card.starImages[s].sprite = stSp;
+                        }
+                    }
+
+                    if (card.nextTag != null) card.nextTag.SetActive(isSel && unlocked && !cleared);
+                    if (card.replayTag != null) card.replayTag.SetActive(isSel && cleared);
+                }
+            }
+
+            if (mainMenuV9.allClearedCard != null)
+            {
+                bool showAllClear = allCleared && _selectedMission >= 4;
+                mainMenuV9.allClearedCard.gameObject.SetActive(showAllClear);
+                if (showAllClear)
+                {
+                    int emptySlot = 5 - _selectedMission + 1; // +2 when sel=4, +1 when sel=5
+                    int slotIdx = Mathf.Clamp(emptySlot + 2, 0, CarouselSlotX.Length - 1);
+                    mainMenuV9.allClearedCard.anchoredPosition = new Vector2(CarouselSlotX[slotIdx], -CarouselSideY);
+                    if (mainMenuV9.allClearedStarsText != null) mainMenuV9.allClearedStarsText.text = $"{totalStars} / 15";
+                }
+            }
+
+            bool canPrev = _selectedMission > 1;
+            bool canNext = _selectedMission < 5;
+            if (mainMenuV9.prevButton != null) mainMenuV9.prevButton.interactable = canPrev;
+            if (mainMenuV9.nextButton != null) mainMenuV9.nextButton.interactable = canNext;
+            if (mainMenuV9.prevButtonImage != null)
+            {
+                if (mainMenuV9.arrowLeftSprite != null) mainMenuV9.prevButtonImage.sprite = mainMenuV9.arrowLeftSprite;
+                mainMenuV9.prevButtonImage.color = canPrev ? Color.white : new Color(0.48f, 0.48f, 0.52f, 1f);
+            }
+            if (mainMenuV9.nextButtonImage != null)
+            {
+                if (mainMenuV9.arrowRightSprite != null) mainMenuV9.nextButtonImage.sprite = mainMenuV9.arrowRightSprite;
+                mainMenuV9.nextButtonImage.color = canNext ? Color.white : new Color(0.48f, 0.48f, 0.52f, 1f);
+            }
+
+            // Bottom PLAY tab + slanted PLAY button
+            MissionPinUI selData = GetMissionData(_selectedMission);
+            bool selUnlocked = IsMissionUnlocked(_selectedMission);
+            bool selCleared = _missionCleared[_selectedMission];
+            if (mainMenuV9.playTabMissionText != null) mainMenuV9.playTabMissionText.text = TrF("MISSION {0}", _selectedMission);
+            if (mainMenuV9.playTabDiffBg != null)
+            {
+                mainMenuV9.playTabDiffBg.color = selUnlocked && _selectedMission < MissionAccentColors.Length
+                    ? MissionAccentColors[_selectedMission]
+                    : new Color(0.227f, 0.227f, 0.251f, 1f);
+            }
+            if (mainMenuV9.playTabDiffText != null && selData != null)
+            {
+                mainMenuV9.playTabDiffText.text = Tr(selData.difficulty);
+                Color darkInk = new Color(0.043f, 0.043f, 0.043f, 1f);
+                mainMenuV9.playTabDiffText.color = !selUnlocked
+                    ? new Color(0.604f, 0.604f, 0.627f, 1f)
+                    : ((_selectedMission == 1 || _selectedMission == 2) ? darkInk : Color.white);
+            }
+            if (mainMenuV9.playTabStatusText != null && selData != null)
+            {
+                mainMenuV9.playTabStatusText.text = !selUnlocked
+                    ? Tr("LOCKED")
+                    : (selCleared ? Tr("REPLAY") : Tr(selData.objectiveText));
+            }
+            if (mainMenuV9.playButton != null) mainMenuV9.playButton.interactable = selUnlocked;
+            SetTextArray(mainMenuV9.playButtonTexts, Tr(selUnlocked ? "PLAY" : "LOCKED"));
+            if (mainMenuV9.playIconObj != null) mainMenuV9.playIconObj.SetActive(selUnlocked);
+            if (mainMenuV9.playChevronObj != null) mainMenuV9.playChevronObj.SetActive(selUnlocked);
+
+            RefreshMainMenuV9Loadout();
+        }
+
+        private void RefreshMainMenuV9Loadout()
+        {
+            if (mainMenuV9 == null) return;
+
+            int hero = Mathf.Clamp(_selectedHeroIndex, 0, HeroNames.Length - 1);
+            SetTextArray(mainMenuV9.barHeroNameTexts, HeroNames[hero]);
+            SetMiniStatBar(mainMenuV9.barHeroHpSegs, mainMenuV9.barHeroHpVal, HeroHpValues[hero], HeroStatMax[0], new Color(0.898f, 0.224f, 0.208f, 1f));
+            SetMiniStatBar(mainMenuV9.barHeroAtkSegs, mainMenuV9.barHeroAtkVal, HeroAtkValues[hero], HeroStatMax[1], new Color(1f, 0.561f, 0f, 1f));
+            SetMiniStatBar(mainMenuV9.barHeroSpdSegs, mainMenuV9.barHeroSpdVal, HeroSpdValues[hero], HeroStatMax[2], new Color(0.949f, 0.761f, 0f, 1f));
+
+            int gun = ActiveGunIndex;
+            FitArt(mainMenuV9.barGunArt, EquippedGunSprite, 174f, 108f);
+            SetTextArray(mainMenuV9.barGunNameTexts, GunNames[gun]);
+            if (mainMenuV9.barGunDmgVal != null) mainMenuV9.barGunDmgVal.text = GunStatDmg[gun];
+            if (mainMenuV9.barGunAmmoVal != null) mainMenuV9.barGunAmmoVal.text = GunAmmoValues[gun].ToString();
+
+            if (mainMenuV9.barDailyAlertBadge != null) mainMenuV9.barDailyAlertBadge.SetActive(CanClaimDailyNow());
+        }
+
+        private void SetMiniStatBar(Image[] segs, TextMeshProUGUI valTxt, int val, int max, Color fillCol)
+        {
+            if (valTxt != null) valTxt.text = val.ToString();
+            if (segs == null || segs.Length == 0) return;
+            int lit = Mathf.Clamp(Mathf.RoundToInt((val / (float)Mathf.Max(1, max)) * segs.Length), 0, segs.Length);
+            for (int i = 0; i < segs.Length; i++)
+            {
+                if (segs[i] == null) continue;
+                bool on = i < lit;
+                Sprite sp = on ? mainMenuV9.statSegOnSprite : mainMenuV9.statSegOffSprite;
+                if (sp != null) segs[i].sprite = sp;
+                segs[i].color = on ? fillCol : Color.white;
+            }
         }
 
         // Full reward on the first clear, a smaller one for replays, so the easiest mission isn't worth farming
@@ -739,6 +1088,7 @@ namespace Outbreak.UI
             if (winUnlockText != null) winUnlockText.text = TrF("MISSION {0} UNLOCKED!", maxUnlockedMission);
 
             RefreshMissionLockVisuals();
+            RefreshMainMenuV9();
             OpenWinModal();
         }
 
@@ -823,6 +1173,8 @@ namespace Outbreak.UI
             }
             else if (screenType == ScreenType.MainMenu)
             {
+                SetMainMenuMapOpen(false);
+                RefreshMainMenuV9();
                 RefreshDailyUI(); // keeps the DAILY "!" badge in sync with the real date
                 if (!_dailyToastShown && CanClaimDailyNow())
                 {
@@ -1952,6 +2304,10 @@ namespace Outbreak.UI
             {
                 mainMenuDailyAlertBadge.SetActive(canClaim);
             }
+            if (mainMenuV9 != null && mainMenuV9.barDailyAlertBadge != null)
+            {
+                mainMenuV9.barDailyAlertBadge.SetActive(canClaim);
+            }
 
             UpdateDailyCountdown();
         }
@@ -2095,6 +2451,7 @@ namespace Outbreak.UI
 
             // The main menu's GUNS card shows whatever is equipped
             FitArt(mainMenuGunArt, EquippedGunSprite, 210f, 110f);
+            RefreshMainMenuV9Loadout();
         }
 
         // --- HEROES SCREEN: same layout as Guns. Tapping a slot only previews; the action button SELECTs the hero ---
@@ -2139,6 +2496,7 @@ namespace Outbreak.UI
                 }
             }
             SetTextArray(heroDisplayNameTexts, HeroNames[_selectedHeroIndex]);
+            RefreshMainMenuV9Loadout();
         }
 
         public void RefreshHeroesUI()
@@ -2362,6 +2720,11 @@ namespace Outbreak.UI
             missionLockedHintText = lockedHintTxt;
             pinStarSprites = starSprites;
             mainMenuGunArt = gunArt;
+        }
+
+        public void AssignMainMenuV9(MainMenuV9UI v9)
+        {
+            mainMenuV9 = v9;
         }
 
         public void AssignHudCenter(GameObject objectivePanel, GameObject timerPill)

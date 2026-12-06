@@ -102,3 +102,15 @@ png_1x,png_2x,lebar_px,tinggi_px,border_L,border_B,border_R,border_T,catatan
 05_panels_cards/png/modal_frame_lose_blank.png,05_panels_cards/png_2x/modal_frame_lose_blank@2x.png,780,950,0,0,0,0,Tidak di-slice (bingkai modal ukuran tetap)
 05_panels_cards/png/modal_frame_pause_blank.png,05_panels_cards/png_2x/modal_frame_pause_blank@2x.png,780,890,0,0,0,0,Tidak di-slice (bingkai modal ukuran tetap)
 05_panels_cards/png/modal_frame_win_blank.png,05_panels_cards/png_2x/modal_frame_win_blank@2x.png,780,950,0,0,0,0,Tidak di-slice (bingkai modal ukuran tetap)
+20_main_menu/png/kartu_misi_panel_blank.png,20_main_menu/png_2x/kartu_misi_panel_blank@2x.png,312,482,26,30,30,26,Sliced - dasar kartu misi (kecil 300x470, besar 428x540)
+20_main_menu/png/kartu_misi_bingkai_dipilih.png,20_main_menu/png_2x/kartu_misi_bingkai_dipilih@2x.png,452,564,34,34,34,34,Sliced - bingkai kuning kartu yang dipilih
+20_main_menu/png/tag_kesulitan_easy_blank.png,20_main_menu/png_2x/tag_kesulitan_easy_blank@2x.png,170,38,12,12,12,12,Sliced - tag kesulitan, isi teks TMP putih
+20_main_menu/png/tag_kesulitan_normal_blank.png,20_main_menu/png_2x/tag_kesulitan_normal_blank@2x.png,170,38,12,12,12,12,Sliced - tag kesulitan, isi teks TMP putih
+20_main_menu/png/tag_kesulitan_hard_blank.png,20_main_menu/png_2x/tag_kesulitan_hard_blank@2x.png,170,38,12,12,12,12,Sliced - tag kesulitan, isi teks TMP putih
+20_main_menu/png/tag_kesulitan_expert_blank.png,20_main_menu/png_2x/tag_kesulitan_expert_blank@2x.png,170,38,12,12,12,12,Sliced - tag kesulitan, isi teks TMP putih
+20_main_menu/png/tag_kesulitan_nightmare_blank.png,20_main_menu/png_2x/tag_kesulitan_nightmare_blank@2x.png,170,38,12,12,12,12,Sliced - tag kesulitan, isi teks TMP putih
+20_main_menu/png/tag_kesulitan_terkunci_blank.png,20_main_menu/png_2x/tag_kesulitan_terkunci_blank@2x.png,170,38,12,12,12,12,Sliced - tag kesulitan misi terkunci, teks abu
+20_main_menu/png/tag_zona_blank.png,20_main_menu/png_2x/tag_zona_blank@2x.png,200,34,12,10,12,10,Sliced - tag nama zona di pojok peta (titik warna misi + teks TMP)
+20_main_menu/png/plat_hero_blank.png,20_main_menu/png_2x/plat_hero_blank@2x.png,276,180,20,22,24,56,Sliced - plat nama hero (kepala merah 50 px)
+20_main_menu/png/bar_stat_dasar_blank.png,20_main_menu/png_2x/bar_stat_dasar_blank@2x.png,140,24,6,6,6,6,Sliced - dasar bar statistik 10 segmen
+20_main_menu/png/chip_stat_blank.png,20_main_menu/png_2x/chip_stat_blank@2x.png,90,26,8,8,8,8,Sliced - chip DMG/AMMO (garis warna = Image kecil)
