@@ -360,6 +360,9 @@ namespace Outbreak.UI
         [Header("Main Menu v9.2 (Mission Carousel + Bottom Loadout Bar)")]
         [SerializeField] private MainMenuV9UI mainMenuV9;
 
+        [Header("Main Menu v13 (Lobby + 5 Popups Controller)")]
+        [SerializeField] private OutbreakMenuV13Controller menuV13;
+
         [Header("Gameplay & Modal Dynamic Mission Texts")]
         [SerializeField] private TextMeshProUGUI[] hudObjectiveTitleTexts;
         [SerializeField] private TextMeshProUGUI[] hudObjectiveCountTexts;
@@ -533,6 +536,11 @@ namespace Outbreak.UI
         private bool _dailyToastShown;
         private readonly bool[] _missionCleared = new bool[6]; // index = mission number; first clear pays the full reward
         private readonly int[] _missionStars = new int[6]; // index = mission number; best result so far (1-3)
+        private readonly float[] _missionBestTime = new float[6]; // best clear duration in seconds (0 = none yet)
+        private readonly int[] _missionClears = new int[6]; // session clear count per mission
+        private int _totalZombiesKilled;
+        private int _totalCashEarned;
+        private float _totalPlaySeconds;
         private bool _tutorialDone;
         private int _selectedMission = 1;
         private bool _mainMenuMapOpen;
@@ -598,6 +606,71 @@ namespace Outbreak.UI
         public bool SoundOn => _soundOn;
         public bool MusicOn => _musicOn;
         public bool HdGraphicOn => _hdGraphicOn;
+
+        // Live session stats & data accessors for v13 Lobby / Profile / Select Mission / Survival Guide
+        public int TotalZombiesKilled => _totalZombiesKilled;
+        public int TotalCashEarned => _totalCashEarned;
+        public float TotalPlaySeconds => _totalPlaySeconds;
+        public int CurrentDailyDay => _currentDailyDay;
+        public bool DailyTestMode => dailyTestMode;
+        public bool CanClaimDaily => CanClaimDailyNow();
+        public bool IsMissionCleared(int n) => n >= 1 && n <= 5 && _missionCleared[n];
+        public int GetMissionStars(int n) => (n >= 1 && n <= 5) ? _missionStars[n] : 0;
+        public float GetMissionBestTime(int n) => (n >= 1 && n <= 5) ? _missionBestTime[n] : 0f;
+        public int GetMissionClears(int n) => (n >= 1 && n <= 5) ? _missionClears[n] : 0;
+        public int TotalStarsEarned { get { int s = 0; for (int i = 1; i <= 5; i++) s += _missionStars[i]; return s; } }
+        public int TotalMissionsCleared { get { int c = 0; for (int i = 1; i <= 5; i++) if (_missionCleared[i]) c++; return c; } }
+        public bool IsGunOwned(int gun) => IsGunUnlocked(gun);
+        public bool IsHeroOwned(int hero) => IsHeroPlayable(hero);
+        public Sprite GetHeroArtSprite(int hero) => HeroArt(hero);
+        public Sprite GetHeroLockedSprite() => heroLockedSprite;
+        public Sprite GetGunSprite(int gun) => (gunSprites != null && gun >= 0 && gun < gunSprites.Length) ? gunSprites[gun] : null;
+        public MissionPinUI GetMissionInfo(int num) => GetMissionData(num);
+        public int GetMissionReward(int num) { MissionPinUI d = GetMissionData(num); return d != null ? MissionReward(d) : 0; }
+        public DailyCardUI[] DailyCards => dailyCards;
+        public static string GetHeroName(int i) => HeroNames[Mathf.Clamp(i, 0, HeroNames.Length - 1)];
+        public static int GetHeroHp(int i) => HeroHpValues[Mathf.Clamp(i, 0, HeroHpValues.Length - 1)];
+        public static int GetHeroAtk(int i) => HeroAtkValues[Mathf.Clamp(i, 0, HeroAtkValues.Length - 1)];
+        public static int GetHeroSpd(int i) => HeroSpdValues[Mathf.Clamp(i, 0, HeroSpdValues.Length - 1)];
+        public static string GetGunName(int i) => GunNames[Mathf.Clamp(i, 0, GunNames.Length - 1)];
+        public static string GetGunDmgLabel(int i) => GunStatDmg[Mathf.Clamp(i, 0, GunStatDmg.Length - 1)];
+        public static int GetGunDmgValue(int i) => GunDmgValues[Mathf.Clamp(i, 0, GunDmgValues.Length - 1)];
+        public static int GetGunAmmoValue(int i) => GunAmmoValues[Mathf.Clamp(i, 0, GunAmmoValues.Length - 1)];
+        public static int GetGunFireRateValue(int i) => GunFireRateValues[Mathf.Clamp(i, 0, GunFireRateValues.Length - 1)];
+        public static bool IsDuskMission(int missionNumber) => missionNumber == 2 || missionNumber == 4 || missionNumber == 5;
+
+        public void RecordZombieKill() => _totalZombiesKilled++;
+        public void RecordPlayTime(float dt) { if (dt > 0f) _totalPlaySeconds += dt; }
+
+        public void EquipHeroDirect(int hero)
+        {
+            hero = Mathf.Clamp(hero, 0, HeroNames.Length - 1);
+            if (!IsHeroPlayable(hero) || hero == _selectedHeroIndex) return;
+            _selectedHeroIndex = hero;
+            PlayClickSFX();
+            RefreshHeroesUI();
+            RefreshHeroDisplays();
+            if (menuV13 != null) menuV13.RefreshAll();
+        }
+
+        public void EquipGunDirect(int gun)
+        {
+            gun = Mathf.Clamp(gun, 0, GunNames.Length - 1);
+            if (!IsGunUnlocked(gun) || gun == ActiveGunIndex) return;
+            _equippedGunIndex = gun;
+            if (reloadClip != null) PlayReloadSFX();
+            else PlayClickSFX();
+            RefreshGunsUI();
+            if (menuV13 != null) menuV13.RefreshAll();
+        }
+
+        public void OpenGunsPreview(int gun)
+        {
+            PlayClickSFX();
+            ShowScreen(ScreenType.Guns);
+            _previewGunIndex = Mathf.Clamp(gun, 0, GunNames.Length - 1);
+            RefreshGunsUI();
+        }
 
         private void Awake()
         {
@@ -1062,8 +1135,14 @@ namespace Outbreak.UI
             if (selectedData != null)
             {
                 int reward = MissionReward(selectedData);
-                _missionCleared[selectedData.missionNumber] = true;
-                _missionStars[selectedData.missionNumber] = Mathf.Max(_missionStars[selectedData.missionNumber], stars);
+                int m = selectedData.missionNumber;
+                _missionCleared[m] = true;
+                _missionStars[m] = Mathf.Max(_missionStars[m], stars);
+                _missionClears[m]++;
+                if (secondsUsed > 0.01f && (_missionBestTime[m] <= 0.01f || secondsUsed < _missionBestTime[m]))
+                {
+                    _missionBestTime[m] = secondsUsed;
+                }
                 AddCash(reward);
                 SetTextArray(winRewardTexts, $"+{reward}");
             }
@@ -1089,6 +1168,7 @@ namespace Outbreak.UI
 
             RefreshMissionLockVisuals();
             RefreshMainMenuV9();
+            if (menuV13 != null) menuV13.RefreshAll();
             OpenWinModal();
         }
 
@@ -1173,8 +1253,15 @@ namespace Outbreak.UI
             }
             else if (screenType == ScreenType.MainMenu)
             {
-                SetMainMenuMapOpen(false);
-                RefreshMainMenuV9();
+                if (menuV13 != null)
+                {
+                    menuV13.OnEnterMainMenu();
+                }
+                else
+                {
+                    SetMainMenuMapOpen(false);
+                    RefreshMainMenuV9();
+                }
                 RefreshDailyUI(); // keeps the DAILY "!" badge in sync with the real date
                 if (!_dailyToastShown && CanClaimDailyNow())
                 {
@@ -1202,12 +1289,42 @@ namespace Outbreak.UI
         public void NavToMainMenu() { PlayClickSFX(); SelectMission(_selectedMission); ShowScreen(ScreenType.MainMenu); }
         public void NavToHeroes() { PlayClickSFX(); ShowScreen(ScreenType.Heroes); }
         public void NavToGuns() { PlayClickSFX(); ShowScreen(ScreenType.Guns); }
-        public void NavToHowToPlay() { PlayClickSFX(); ShowScreen(ScreenType.HowToPlay); }
-        public void NavToAbout() { PlayClickSFX(); ShowScreen(ScreenType.About); }
+        public void NavToHowToPlay()
+        {
+            if (menuV13 != null)
+            {
+                if (_activeScreen != ScreenType.MainMenu) ShowScreen(ScreenType.MainMenu);
+                menuV13.OpenGuideHowToPlay();
+                return;
+            }
+            PlayClickSFX();
+            ShowScreen(ScreenType.HowToPlay);
+        }
+        public void NavToAbout()
+        {
+            if (menuV13 != null)
+            {
+                if (_activeScreen != ScreenType.MainMenu) ShowScreen(ScreenType.MainMenu);
+                menuV13.OpenProfileAbout();
+                return;
+            }
+            PlayClickSFX();
+            ShowScreen(ScreenType.About);
+        }
         public void NavToSettings() { PlayClickSFX(); ShowScreen(ScreenType.Settings); }
         public void NavToTopUp() { PlayClickSFX(); ShowScreen(ScreenType.TopUp); }
         public void NavToShop() { PlayClickSFX(); ShowScreen(ScreenType.Shop); }
-        public void NavToDailyReward() { PlayClickSFX(); ShowScreen(ScreenType.DailyReward); }
+        public void NavToDailyReward()
+        {
+            if (menuV13 != null)
+            {
+                if (_activeScreen != ScreenType.MainMenu) ShowScreen(ScreenType.MainMenu);
+                menuV13.OpenDailyPopup();
+                return;
+            }
+            PlayClickSFX();
+            ShowScreen(ScreenType.DailyReward);
+        }
         public void NavToGameplay()
         {
             if (!IsMissionUnlocked(_selectedMission)) return;
@@ -1559,6 +1676,7 @@ namespace Outbreak.UI
             RefreshDailyUI();
             RefreshGunsUI();
             RefreshHeroesUI();
+            if (menuV13 != null) menuV13.RefreshAll();
         }
 
         private void ApplySettingsState()
@@ -1661,7 +1779,7 @@ namespace Outbreak.UI
         public void PlayPurchaseSFX() => PlaySfx(purchaseClip, _synthHeal, 0.7f);
         public void PlayWinSFX() => PlaySfx(winClip, _synthHeal, 0.8f);
         public void PlayLoseSFX() => PlaySfx(loseClip, _synthHurt, 0.8f);
-        private void PlayErrorSFX() => PlaySfx(null, _synthHurt, 0.6f); // UI "not allowed" beep (not the player-hurt grunt)
+        public void PlayErrorSFX() => PlaySfx(null, _synthHurt, 0.6f); // UI "not allowed" beep (not the player-hurt grunt)
 
         private static AudioClip CreateShootClip()
         {
@@ -1778,8 +1896,10 @@ namespace Outbreak.UI
         public void AddCash(int amount)
         {
             _currentCash += amount;
+            if (amount > 0) _totalCashEarned += amount;
             UpdateMoneyDisplay();
             RefreshShopUI();
+            if (menuV13 != null) menuV13.RefreshAll();
             PlayClickSFX();
         }
 
@@ -2157,6 +2277,7 @@ namespace Outbreak.UI
                 if (todayCard.rewardKind == 0) // Cash
                 {
                     _currentCash += todayCard.rewardAmount;
+                    _totalCashEarned += todayCard.rewardAmount;
                 }
                 else if (todayCard.rewardKind == 1) // Medkit
                 {
@@ -2170,6 +2291,7 @@ namespace Outbreak.UI
                 {
                     _unlockedDailyGun = true; // equipping it is the player's choice on the Guns screen
                     _currentCash += 300;
+                    _totalCashEarned += 300;
                     _ownedRevives += 1;
                 }
             }
@@ -2308,6 +2430,7 @@ namespace Outbreak.UI
             {
                 mainMenuV9.barDailyAlertBadge.SetActive(canClaim);
             }
+            if (menuV13 != null) menuV13.RefreshAll();
 
             UpdateDailyCountdown();
         }
@@ -2452,6 +2575,7 @@ namespace Outbreak.UI
             // The main menu's GUNS card shows whatever is equipped
             FitArt(mainMenuGunArt, EquippedGunSprite, 210f, 110f);
             RefreshMainMenuV9Loadout();
+            if (menuV13 != null) menuV13.RefreshAll();
         }
 
         // --- HEROES SCREEN: same layout as Guns. Tapping a slot only previews; the action button SELECTs the hero ---
@@ -2497,6 +2621,7 @@ namespace Outbreak.UI
             }
             SetTextArray(heroDisplayNameTexts, HeroNames[_selectedHeroIndex]);
             RefreshMainMenuV9Loadout();
+            if (menuV13 != null) menuV13.RefreshAll();
         }
 
         public void RefreshHeroesUI()
@@ -2725,6 +2850,11 @@ namespace Outbreak.UI
         public void AssignMainMenuV9(MainMenuV9UI v9)
         {
             mainMenuV9 = v9;
+        }
+
+        public void AssignMenuV13(OutbreakMenuV13Controller v13)
+        {
+            menuV13 = v13;
         }
 
         public void AssignHudCenter(GameObject objectivePanel, GameObject timerPill)

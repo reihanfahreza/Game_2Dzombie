@@ -105,22 +105,60 @@ public static class OutbreakSceneUpdater
         if (menu != null)
         {
             ShowOnlyScreen(menu);
-            ui.SelectMission(1);
-            ui.CloseMainMenuMap();
-            Capture("v9_carousel_m1.png");
+            var v13 = menu.GetComponent<OutbreakMenuV13Controller>();
+            if (v13 != null)
+            {
+                v13.OnEnterMainMenu();
+                Capture("v13_lobby.png");
 
-            ui.SelectMission(3);
-            Capture("v9_carousel_m3.png");
+                v13.OpenMissionSelectFor(1);
+                Capture("v13_mission_select.png");
 
-            ui.OpenMainMenuMap();
-            Capture("v9_map.png");
+                v13.OpenDailyPopup();
+                Capture("v13_daily.png");
+
+                v13.OpenProfileOverview();
+                Capture("v13_profile_overview.png");
+
+                v13.OpenProfileBgPicker();
+                Capture("v13_profile_bg.png");
+
+                v13.OpenProfileAbout();
+                Capture("v13_profile_about.png");
+
+                v13.OpenGuideHome();
+                Capture("v13_guide_home.png");
+
+                v13.OpenGuideHowToPlay();
+                Capture("v13_guide_how.png");
+
+                v13.OpenGuideMissions();
+                Capture("v13_guide_missions.png");
+
+                v13.OpenGuideHeroes();
+                Capture("v13_guide_heroes.png");
+
+                v13.OpenGuideHeroDetail1();
+                Capture("v13_guide_heroes_detail.png");
+
+                v13.OpenGuideGuns();
+                Capture("v13_guide_guns.png");
+
+                v13.OpenGuideMedkit();
+                Capture("v13_guide_medkit.png");
+
+                v13.OpenBattlepassPopup();
+                Capture("v13_battlepass.png");
+
+                v13.OnEnterMainMenu();
+            }
         }
 
         Transform settings = Find(root, "07_SettingsScreen");
         if (settings != null)
         {
             ShowOnlyScreen(settings);
-            Capture("v9_settings.png");
+            Capture("v13_settings.png");
         }
 
         canvas.worldCamera = null;
@@ -132,7 +170,8 @@ public static class OutbreakSceneUpdater
 
     private static int ApplyAndSave(OutbreakUIManager uiManager)
     {
-        if (AssetDatabase.LoadAssetAtPath<Sprite>(KitPath + "20_main_menu/png/kartu_misi_panel_blank.png") == null)
+        if (AssetDatabase.LoadAssetAtPath<Sprite>(KitPath + "20_main_menu/png/kartu_misi_panel_blank.png") == null
+            || AssetDatabase.LoadAssetAtPath<Sprite>(KitPath + "05_panels_cards/png/menu_profile_button_blank.png") == null)
         {
             OutbreakUIImporter.SetupSpritesAndSlicing();
         }
@@ -152,6 +191,7 @@ public static class OutbreakSceneUpdater
         changes += EnsureAudioListener(uiManager);
         changes += ApplyMission2Background(root);
         changes += ApplyUiKitV9(root, uiManager);
+        changes += OutbreakV13SceneUpdater.Apply(root, uiManager);
         changes += ApplyHeroRoster(root, uiManager);
         uiManager.SelectMission(1);
 
@@ -1184,11 +1224,14 @@ public static class OutbreakSceneUpdater
         }
 
         // 4) Hero art + names outside the Heroes screen follow the selected hero
+        //    (skip per-hero catalog/guide icons inside V13_PopupsRoot except the live ProfileHeroArt banner)
+        Transform v13Popups = Find(root, "V13_PopupsRoot");
         var displays = new List<Image>();
         foreach (var img in root.GetComponentsInChildren<Image>(true))
         {
             if (img.sprite == null || System.Array.IndexOf(arts, img.sprite) < 0) continue;
             if (heroesScreen != null && img.transform.IsChildOf(heroesScreen)) continue;
+            if (v13Popups != null && img.transform.IsChildOf(v13Popups) && img.name != "ProfileHeroArt") continue;
             displays.Add(img);
         }
         // The mission loading tile's name label and its shadow (HeroTileName, HeroTileName_Shadow) are siblings of the
@@ -1208,6 +1251,8 @@ public static class OutbreakSceneUpdater
         var nameProp = uiSo.FindProperty("heroDisplayNameTexts");
         bool uiSame = artProp.arraySize == arts.Length && dispProp.arraySize == displays.Count && nameProp.arraySize == names.Count;
         for (int i = 0; uiSame && i < arts.Length; i++) uiSame = artProp.GetArrayElementAtIndex(i).objectReferenceValue == arts[i];
+        for (int i = 0; uiSame && i < displays.Count; i++) uiSame = dispProp.GetArrayElementAtIndex(i).objectReferenceValue == displays[i];
+        for (int i = 0; uiSame && i < names.Count; i++) uiSame = nameProp.GetArrayElementAtIndex(i).objectReferenceValue == names[i];
         if (!uiSame)
         {
             Undo.RecordObject(uiManager, UndoName);

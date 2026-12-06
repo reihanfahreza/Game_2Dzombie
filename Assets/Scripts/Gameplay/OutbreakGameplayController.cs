@@ -315,10 +315,10 @@ namespace Outbreak.UI
 
             _missionNumber = OutbreakUIManager.Instance != null ? OutbreakUIManager.Instance.SelectedMission : 1;
 
-            // Switch stage background per mission (Mission 2 uses the new sunset ruined bridge street background!)
+            // Switch stage background per mission (Missions 2, 4, 5 use MAP 2 · DUSK; Missions 1, 3 use MAP 1 · CITY)
             if (stageBgImage != null)
             {
-                if (_missionNumber == 2 && mission2BgSprite != null)
+                if (OutbreakUIManager.IsDuskMission(_missionNumber) && mission2BgSprite != null)
                     stageBgImage.sprite = mission2BgSprite;
                 else if (defaultBgSprite != null)
                     stageBgImage.sprite = defaultBgSprite;
@@ -505,6 +505,8 @@ namespace Outbreak.UI
             }
 
             if (_matchEnded) return;
+
+            if (!_isDead) OutbreakUIManager.Instance?.RecordPlayTime(dt);
 
             // Mission 4 Toxic Fog slow poison drain
             if (_missionNumber == 4 && !_isDead)
@@ -998,6 +1000,7 @@ namespace Outbreak.UI
                 if (z.hpBar != null) z.hpBar.gameObject.SetActive(false);
 
                 _currentKills++;
+                OutbreakUIManager.Instance?.RecordZombieKill();
                 OutbreakUIManager.Instance?.PlayZombieDeathSFX();
 
                 if (z.isBoss)
