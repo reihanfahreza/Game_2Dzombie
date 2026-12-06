@@ -1,0 +1,104 @@
+png_1x,png_2x,lebar_px,tinggi_px,border_L,border_B,border_R,border_T,catatan
+04_buttons/png/btn_bone_L_blank.png,04_buttons/png_2x/btn_bone_L_blank@2x.png,388,100,22,30,22,22,Sliced - tombol kosong
+04_buttons/png/btn_bone_M_blank.png,04_buttons/png_2x/btn_bone_M_blank@2x.png,268,82,22,30,22,22,Sliced - tombol kosong
+04_buttons/png/btn_bone_S_blank.png,04_buttons/png_2x/btn_bone_S_blank@2x.png,168,72,22,30,22,22,Sliced - tombol kosong
+04_buttons/png/btn_dark_L_blank.png,04_buttons/png_2x/btn_dark_L_blank@2x.png,388,100,22,30,22,22,Sliced - tombol kosong
+04_buttons/png/btn_dark_M_blank.png,04_buttons/png_2x/btn_dark_M_blank@2x.png,268,82,22,30,22,22,Sliced - tombol kosong
+04_buttons/png/btn_dark_S_blank.png,04_buttons/png_2x/btn_dark_S_blank@2x.png,168,72,22,30,22,22,Sliced - tombol kosong
+04_buttons/png/btn_green_L_blank.png,04_buttons/png_2x/btn_green_L_blank@2x.png,388,100,22,30,22,22,Sliced - tombol kosong
+04_buttons/png/btn_green_M_blank.png,04_buttons/png_2x/btn_green_M_blank@2x.png,268,82,22,30,22,22,Sliced - tombol kosong
+04_buttons/png/btn_green_S_blank.png,04_buttons/png_2x/btn_green_S_blank@2x.png,168,72,22,30,22,22,Sliced - tombol kosong
+04_buttons/png/btn_red_L_blank.png,04_buttons/png_2x/btn_red_L_blank@2x.png,388,100,22,30,22,22,Sliced - tombol kosong
+04_buttons/png/btn_red_M_blank.png,04_buttons/png_2x/btn_red_M_blank@2x.png,268,82,22,30,22,22,Sliced - tombol kosong
+04_buttons/png/btn_red_S_blank.png,04_buttons/png_2x/btn_red_S_blank@2x.png,168,72,22,30,22,22,Sliced - tombol kosong
+04_buttons/png/btn_yellow_L_blank.png,04_buttons/png_2x/btn_yellow_L_blank@2x.png,388,100,22,30,22,22,Sliced - tombol kosong
+04_buttons/png/btn_yellow_M_blank.png,04_buttons/png_2x/btn_yellow_M_blank@2x.png,268,82,22,30,22,22,Sliced - tombol kosong
+04_buttons/png/btn_yellow_S_blank.png,04_buttons/png_2x/btn_yellow_S_blank@2x.png,168,72,22,30,22,22,Sliced - tombol kosong
+04_buttons/png/btnicon_dark_blank_112.png,04_buttons/png_2x/btnicon_dark_blank_112@2x.png,120,129,26,35,26,26,Sliced - tombol ikon kosong
+04_buttons/png/btnicon_green_blank_112.png,04_buttons/png_2x/btnicon_green_blank_112@2x.png,120,129,26,35,26,26,Sliced - tombol ikon kosong
+04_buttons/png/btnicon_red_blank_112.png,04_buttons/png_2x/btnicon_red_blank_112@2x.png,120,129,26,35,26,26,Sliced - tombol ikon kosong
+04_buttons/png/btnicon_yellow_blank_112.png,04_buttons/png_2x/btnicon_yellow_blank_112@2x.png,120,129,26,35,26,26,Sliced - tombol ikon kosong
+15_button_states/png/btn_bone_L_disabled_blank.png,15_button_states/png_2x/btn_bone_L_disabled_blank@2x.png,388,100,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_bone_L_hover_blank.png,15_button_states/png_2x/btn_bone_L_hover_blank@2x.png,388,100,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_bone_L_normal_blank.png,15_button_states/png_2x/btn_bone_L_normal_blank@2x.png,388,100,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_bone_L_pressed_blank.png,15_button_states/png_2x/btn_bone_L_pressed_blank@2x.png,388,100,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_bone_M_disabled_blank.png,15_button_states/png_2x/btn_bone_M_disabled_blank@2x.png,268,82,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_bone_M_hover_blank.png,15_button_states/png_2x/btn_bone_M_hover_blank@2x.png,268,82,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_bone_M_normal_blank.png,15_button_states/png_2x/btn_bone_M_normal_blank@2x.png,268,82,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_bone_M_pressed_blank.png,15_button_states/png_2x/btn_bone_M_pressed_blank@2x.png,268,82,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_bone_S_disabled_blank.png,15_button_states/png_2x/btn_bone_S_disabled_blank@2x.png,168,72,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_bone_S_hover_blank.png,15_button_states/png_2x/btn_bone_S_hover_blank@2x.png,168,72,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_bone_S_normal_blank.png,15_button_states/png_2x/btn_bone_S_normal_blank@2x.png,168,72,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_bone_S_pressed_blank.png,15_button_states/png_2x/btn_bone_S_pressed_blank@2x.png,168,72,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_dark_L_disabled_blank.png,15_button_states/png_2x/btn_dark_L_disabled_blank@2x.png,388,100,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_dark_L_hover_blank.png,15_button_states/png_2x/btn_dark_L_hover_blank@2x.png,388,100,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_dark_L_normal_blank.png,15_button_states/png_2x/btn_dark_L_normal_blank@2x.png,388,100,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_dark_L_pressed_blank.png,15_button_states/png_2x/btn_dark_L_pressed_blank@2x.png,388,100,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_dark_M_disabled_blank.png,15_button_states/png_2x/btn_dark_M_disabled_blank@2x.png,268,82,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_dark_M_hover_blank.png,15_button_states/png_2x/btn_dark_M_hover_blank@2x.png,268,82,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_dark_M_normal_blank.png,15_button_states/png_2x/btn_dark_M_normal_blank@2x.png,268,82,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_dark_M_pressed_blank.png,15_button_states/png_2x/btn_dark_M_pressed_blank@2x.png,268,82,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_dark_S_disabled_blank.png,15_button_states/png_2x/btn_dark_S_disabled_blank@2x.png,168,72,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_dark_S_hover_blank.png,15_button_states/png_2x/btn_dark_S_hover_blank@2x.png,168,72,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_dark_S_normal_blank.png,15_button_states/png_2x/btn_dark_S_normal_blank@2x.png,168,72,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_dark_S_pressed_blank.png,15_button_states/png_2x/btn_dark_S_pressed_blank@2x.png,168,72,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_green_L_disabled_blank.png,15_button_states/png_2x/btn_green_L_disabled_blank@2x.png,388,100,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_green_L_hover_blank.png,15_button_states/png_2x/btn_green_L_hover_blank@2x.png,388,100,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_green_L_normal_blank.png,15_button_states/png_2x/btn_green_L_normal_blank@2x.png,388,100,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_green_L_pressed_blank.png,15_button_states/png_2x/btn_green_L_pressed_blank@2x.png,388,100,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_green_M_disabled_blank.png,15_button_states/png_2x/btn_green_M_disabled_blank@2x.png,268,82,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_green_M_hover_blank.png,15_button_states/png_2x/btn_green_M_hover_blank@2x.png,268,82,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_green_M_normal_blank.png,15_button_states/png_2x/btn_green_M_normal_blank@2x.png,268,82,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_green_M_pressed_blank.png,15_button_states/png_2x/btn_green_M_pressed_blank@2x.png,268,82,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_green_S_disabled_blank.png,15_button_states/png_2x/btn_green_S_disabled_blank@2x.png,168,72,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_green_S_hover_blank.png,15_button_states/png_2x/btn_green_S_hover_blank@2x.png,168,72,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_green_S_normal_blank.png,15_button_states/png_2x/btn_green_S_normal_blank@2x.png,168,72,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_green_S_pressed_blank.png,15_button_states/png_2x/btn_green_S_pressed_blank@2x.png,168,72,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_red_L_disabled_blank.png,15_button_states/png_2x/btn_red_L_disabled_blank@2x.png,388,100,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_red_L_hover_blank.png,15_button_states/png_2x/btn_red_L_hover_blank@2x.png,388,100,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_red_L_normal_blank.png,15_button_states/png_2x/btn_red_L_normal_blank@2x.png,388,100,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_red_L_pressed_blank.png,15_button_states/png_2x/btn_red_L_pressed_blank@2x.png,388,100,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_red_M_disabled_blank.png,15_button_states/png_2x/btn_red_M_disabled_blank@2x.png,268,82,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_red_M_hover_blank.png,15_button_states/png_2x/btn_red_M_hover_blank@2x.png,268,82,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_red_M_normal_blank.png,15_button_states/png_2x/btn_red_M_normal_blank@2x.png,268,82,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_red_M_pressed_blank.png,15_button_states/png_2x/btn_red_M_pressed_blank@2x.png,268,82,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_red_S_disabled_blank.png,15_button_states/png_2x/btn_red_S_disabled_blank@2x.png,168,72,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_red_S_hover_blank.png,15_button_states/png_2x/btn_red_S_hover_blank@2x.png,168,72,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_red_S_normal_blank.png,15_button_states/png_2x/btn_red_S_normal_blank@2x.png,168,72,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_red_S_pressed_blank.png,15_button_states/png_2x/btn_red_S_pressed_blank@2x.png,168,72,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_yellow_L_disabled_blank.png,15_button_states/png_2x/btn_yellow_L_disabled_blank@2x.png,388,100,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_yellow_L_hover_blank.png,15_button_states/png_2x/btn_yellow_L_hover_blank@2x.png,388,100,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_yellow_L_normal_blank.png,15_button_states/png_2x/btn_yellow_L_normal_blank@2x.png,388,100,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_yellow_L_pressed_blank.png,15_button_states/png_2x/btn_yellow_L_pressed_blank@2x.png,388,100,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_yellow_M_disabled_blank.png,15_button_states/png_2x/btn_yellow_M_disabled_blank@2x.png,268,82,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_yellow_M_hover_blank.png,15_button_states/png_2x/btn_yellow_M_hover_blank@2x.png,268,82,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_yellow_M_normal_blank.png,15_button_states/png_2x/btn_yellow_M_normal_blank@2x.png,268,82,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_yellow_M_pressed_blank.png,15_button_states/png_2x/btn_yellow_M_pressed_blank@2x.png,268,82,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_yellow_S_disabled_blank.png,15_button_states/png_2x/btn_yellow_S_disabled_blank@2x.png,168,72,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_yellow_S_hover_blank.png,15_button_states/png_2x/btn_yellow_S_hover_blank@2x.png,168,72,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_yellow_S_normal_blank.png,15_button_states/png_2x/btn_yellow_S_normal_blank@2x.png,168,72,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btn_yellow_S_pressed_blank.png,15_button_states/png_2x/btn_yellow_S_pressed_blank@2x.png,168,72,22,30,22,22,Sliced - state tombol (ukuran kanvas sama di semua state)
+15_button_states/png/btnicon_dark_112_disabled_blank.png,15_button_states/png_2x/btnicon_dark_112_disabled_blank@2x.png,120,129,26,35,26,26,Sliced - state tombol ikon
+15_button_states/png/btnicon_dark_112_hover_blank.png,15_button_states/png_2x/btnicon_dark_112_hover_blank@2x.png,120,129,26,35,26,26,Sliced - state tombol ikon
+15_button_states/png/btnicon_dark_112_normal_blank.png,15_button_states/png_2x/btnicon_dark_112_normal_blank@2x.png,120,129,26,35,26,26,Sliced - state tombol ikon
+15_button_states/png/btnicon_dark_112_pressed_blank.png,15_button_states/png_2x/btnicon_dark_112_pressed_blank@2x.png,120,129,26,35,26,26,Sliced - state tombol ikon
+15_button_states/png/btnicon_green_112_disabled_blank.png,15_button_states/png_2x/btnicon_green_112_disabled_blank@2x.png,120,129,26,35,26,26,Sliced - state tombol ikon
+15_button_states/png/btnicon_green_112_hover_blank.png,15_button_states/png_2x/btnicon_green_112_hover_blank@2x.png,120,129,26,35,26,26,Sliced - state tombol ikon
+15_button_states/png/btnicon_green_112_normal_blank.png,15_button_states/png_2x/btnicon_green_112_normal_blank@2x.png,120,129,26,35,26,26,Sliced - state tombol ikon
+15_button_states/png/btnicon_green_112_pressed_blank.png,15_button_states/png_2x/btnicon_green_112_pressed_blank@2x.png,120,129,26,35,26,26,Sliced - state tombol ikon
+15_button_states/png/btnicon_red_112_disabled_blank.png,15_button_states/png_2x/btnicon_red_112_disabled_blank@2x.png,120,129,26,35,26,26,Sliced - state tombol ikon
+15_button_states/png/btnicon_red_112_hover_blank.png,15_button_states/png_2x/btnicon_red_112_hover_blank@2x.png,120,129,26,35,26,26,Sliced - state tombol ikon
+15_button_states/png/btnicon_red_112_normal_blank.png,15_button_states/png_2x/btnicon_red_112_normal_blank@2x.png,120,129,26,35,26,26,Sliced - state tombol ikon
+15_button_states/png/btnicon_red_112_pressed_blank.png,15_button_states/png_2x/btnicon_red_112_pressed_blank@2x.png,120,129,26,35,26,26,Sliced - state tombol ikon
+15_button_states/png/btnicon_yellow_112_disabled_blank.png,15_button_states/png_2x/btnicon_yellow_112_disabled_blank@2x.png,120,129,26,35,26,26,Sliced - state tombol ikon
+15_button_states/png/btnicon_yellow_112_hover_blank.png,15_button_states/png_2x/btnicon_yellow_112_hover_blank@2x.png,120,129,26,35,26,26,Sliced - state tombol ikon
+15_button_states/png/btnicon_yellow_112_normal_blank.png,15_button_states/png_2x/btnicon_yellow_112_normal_blank@2x.png,120,129,26,35,26,26,Sliced - state tombol ikon
+15_button_states/png/btnicon_yellow_112_pressed_blank.png,15_button_states/png_2x/btnicon_yellow_112_pressed_blank@2x.png,120,129,26,35,26,26,Sliced - state tombol ikon
+05_panels_cards/png/panel_bone_570x274_blank.png,05_panels_cards/png_2x/panel_bone_570x274_blank@2x.png,594,298,30,40,40,30,Sliced - panel kosong (ada bayangan 10px di kanan/bawah)
+05_panels_cards/png/panel_bone_880x640_blank.png,05_panels_cards/png_2x/panel_bone_880x640_blank@2x.png,904,664,30,40,40,30,Sliced - panel kosong (ada bayangan 10px di kanan/bawah)
+05_panels_cards/png/panel_dark_250x290_blank.png,05_panels_cards/png_2x/panel_dark_250x290_blank@2x.png,274,314,30,40,40,30,Sliced - panel kosong (ada bayangan 10px di kanan/bawah)
+05_panels_cards/png/panel_dark_450x642_blank.png,05_panels_cards/png_2x/panel_dark_450x642_blank@2x.png,474,666,30,40,40,30,Sliced - panel kosong (ada bayangan 10px di kanan/bawah)
+05_panels_cards/png/panel_dark_470x360_blank.png,05_panels_cards/png_2x/panel_dark_470x360_blank@2x.png,494,384,30,40,40,30,Sliced - panel kosong (ada bayangan 10px di kanan/bawah)
+05_panels_cards/png/modal_frame_lose_blank.png,05_panels_cards/png_2x/modal_frame_lose_blank@2x.png,780,950,0,0,0,0,Tidak di-slice (bingkai modal ukuran tetap)
+05_panels_cards/png/modal_frame_pause_blank.png,05_panels_cards/png_2x/modal_frame_pause_blank@2x.png,780,890,0,0,0,0,Tidak di-slice (bingkai modal ukuran tetap)
+05_panels_cards/png/modal_frame_win_blank.png,05_panels_cards/png_2x/modal_frame_win_blank@2x.png,780,950,0,0,0,0,Tidak di-slice (bingkai modal ukuran tetap)

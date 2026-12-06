@@ -1,0 +1,1547 @@
+fileFormatVersion: 2
+guid: 8fcb5776cee02d54ab2e37d5f01be96d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 959684698149441678
+    second: garis_header_overlay_1920x120_0
+  - first:
+      213: -7664277089377090896
+    second: garis_header_overlay_1920x120_1
+  - first:
+      213: -5780572572142387118
+    second: garis_header_overlay_1920x120_2
+  - first:
+      213: 2019925537310637665
+    second: garis_header_overlay_1920x120_3
+  - first:
+      213: -7815161475174679973
+    second: garis_header_overlay_1920x120_4
+  - first:
+      213: 5222143286918180416
+    second: garis_header_overlay_1920x120_5
+  - first:
+      213: 128724649256858686
+    second: garis_header_overlay_1920x120_6
+  - first:
+      213: -4394761622861988288
+    second: garis_header_overlay_1920x120_7
+  - first:
+      213: 8330874498366732988
+    second: garis_header_overlay_1920x120_8
+  - first:
+      213: 4149064018596695275
+    second: garis_header_overlay_1920x120_9
+  - first:
+      213: -6614105634727535693
+    second: garis_header_overlay_1920x120_10
+  - first:
+      213: 6882272965950601023
+    second: garis_header_overlay_1920x120_11
+  - first:
+      213: -372245591458179168
+    second: garis_header_overlay_1920x120_12
+  - first:
+      213: -5826092776072926684
+    second: garis_header_overlay_1920x120_13
+  - first:
+      213: -5039668381246163182
+    second: garis_header_overlay_1920x120_14
+  - first:
+      213: 6597319551638456689
+    second: garis_header_overlay_1920x120_15
+  - first:
+      213: 6341645512922394156
+    second: garis_header_overlay_1920x120_16
+  - first:
+      213: 3700530914409881004
+    second: garis_header_overlay_1920x120_17
+  - first:
+      213: -3631368343596325922
+    second: garis_header_overlay_1920x120_18
+  - first:
+      213: -7571944186305854203
+    second: garis_header_overlay_1920x120_19
+  - first:
+      213: 749473733689936793
+    second: garis_header_overlay_1920x120_20
+  - first:
+      213: 2203866380944105310
+    second: garis_header_overlay_1920x120_21
+  - first:
+      213: -1786984316534761709
+    second: garis_header_overlay_1920x120_22
+  - first:
+      213: -1937227085489521920
+    second: garis_header_overlay_1920x120_23
+  - first:
+      213: -6643440557887492973
+    second: garis_header_overlay_1920x120_24
+  - first:
+      213: -4320720929508772137
+    second: garis_header_overlay_1920x120_25
+  - first:
+      213: -657113107189685684
+    second: garis_header_overlay_1920x120_26
+  - first:
+      213: 4093573650138137522
+    second: garis_header_overlay_1920x120_27
+  - first:
+      213: 6511295701399015008
+    second: garis_header_overlay_1920x120_28
+  - first:
+      213: 6479513731313337177
+    second: garis_header_overlay_1920x120_29
+  - first:
+      213: 3299998843450932971
+    second: garis_header_overlay_1920x120_30
+  - first:
+      213: -2545655675891618680
+    second: garis_header_overlay_1920x120_31
+  - first:
+      213: 3597234228612652646
+    second: garis_header_overlay_1920x120_32
+  - first:
+      213: 2981710289718246306
+    second: garis_header_overlay_1920x120_33
+  - first:
+      213: -8838954090984260806
+    second: garis_header_overlay_1920x120_34
+  - first:
+      213: -1655406468089043351
+    second: garis_header_overlay_1920x120_35
+  - first:
+      213: 2068224011190495765
+    second: garis_header_overlay_1920x120_36
+  - first:
+      213: 9109097748867386968
+    second: garis_header_overlay_1920x120_37
+  - first:
+      213: 5321673253658886804
+    second: garis_header_overlay_1920x120_38
+  - first:
+      213: -3465039010616311005
+    second: garis_header_overlay_1920x120_39
+  - first:
+      213: -3867765315029737727
+    second: garis_header_overlay_1920x120_40
+  - first:
+      213: -520981631308761079
+    second: garis_header_overlay_1920x120_41
+  - first:
+      213: -8758759831586489332
+    second: garis_header_overlay_1920x120_42
+  - first:
+      213: -8988194215201285462
+    second: garis_header_overlay_1920x120_43
+  - first:
+      213: 554874935234345524
+    second: garis_header_overlay_1920x120_44
+  - first:
+      213: -8340849463587317055
+    second: garis_header_overlay_1920x120_45
+  - first:
+      213: 5899361304732487482
+    second: garis_header_overlay_1920x120_46
+  - first:
+      213: 8802391321022058731
+    second: garis_header_overlay_1920x120_47
+  - first:
+      213: 5166689691315208811
+    second: garis_header_overlay_1920x120_48
+  - first:
+      213: -8104452256032108277
+    second: garis_header_overlay_1920x120_49
+  - first:
+      213: 3975433990482425224
+    second: garis_header_overlay_1920x120_50
+  - first:
+      213: 7160995978013038865
+    second: garis_header_overlay_1920x120_51
+  - first:
+      213: -894887225869246897
+    second: garis_header_overlay_1920x120_52
+  - first:
+      213: 964072116642471274
+    second: garis_header_overlay_1920x120_53
+  - first:
+      213: 4745841027063598112
+    second: garis_header_overlay_1920x120_54
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 6
+        width: 114
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e805399f52c715d00800000000000000
+      internalID: 959684698149441678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_1
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 0
+        width: 133
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b28383289403a590800000000000000
+      internalID: -7664277089377090896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_2
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 0
+        width: 133
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25046175fd747cfa0800000000000000
+      internalID: -5780572572142387118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_3
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 0
+        width: 134
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16ef32cf297380c10800000000000000
+      internalID: 2019925537310637665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_4
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 0
+        width: 134
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5a35e97b08fa8390800000000000000
+      internalID: -7815161475174679973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_5
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 0
+        width: 134
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04ee2feb6a7c87840800000000000000
+      internalID: 5222143286918180416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_6
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 0
+        width: 134
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e34bac0f26259c100800000000000000
+      internalID: 128724649256858686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_7
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 0
+        width: 134
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04ebac4a69ba203c0800000000000000
+      internalID: -4394761622861988288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_8
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 0
+        width: 134
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cba7287a7363d9370800000000000000
+      internalID: 8330874498366732988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_9
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 0
+        width: 134
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bec8fc20ebf649930800000000000000
+      internalID: 4149064018596695275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_10
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 134
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bbd72fd7f9f534a0800000000000000
+      internalID: -6614105634727535693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_11
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 0
+        width: 134
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3772c67cceb28f50800000000000000
+      internalID: 6882272965950601023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_12
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 0
+        width: 134
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a71ee75b9485daf0800000000000000
+      internalID: -372245591458179168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_13
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 0
+        width: 134
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42a24b5fc7f852fa0800000000000000
+      internalID: -5826092776072926684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_14
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 0
+        width: 133
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 217fd0efe408f0ab0800000000000000
+      internalID: -5039668381246163182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_15
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 0
+        width: 133
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17946299d236e8b50800000000000000
+      internalID: 6597319551638456689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_16
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 0
+        width: 133
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2e60399efc020850800000000000000
+      internalID: 6341645512922394156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_17
+      rect:
+        serializedVersion: 2
+        x: 558
+        y: 0
+        width: 133
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cad90c9a24dea5330800000000000000
+      internalID: 3700530914409881004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_18
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 0
+        width: 133
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed3a7573bb9ca9dc0800000000000000
+      internalID: -3631368343596325922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_19
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 0
+        width: 133
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 505c72461ec0be690800000000000000
+      internalID: -7571944186305854203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_20
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 0
+        width: 134
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99b0311d36aa66a00800000000000000
+      internalID: 749473733689936793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_21
+      rect:
+        serializedVersion: 2
+        x: 693
+        y: 0
+        width: 134
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5f59900cc4b59e10800000000000000
+      internalID: 2203866380944105310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_22
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 0
+        width: 134
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31750c16b3b5337e0800000000000000
+      internalID: -1786984316534761709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_23
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 0
+        width: 134
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00bb128ca369d15e0800000000000000
+      internalID: -1937227085489521920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_24
+      rect:
+        serializedVersion: 2
+        x: 795
+        y: 0
+        width: 134
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39c61b4d202cdc3a0800000000000000
+      internalID: -6643440557887492973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_25
+      rect:
+        serializedVersion: 2
+        x: 829
+        y: 0
+        width: 134
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d6b80fe437b904c0800000000000000
+      internalID: -4320720929508772137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_26
+      rect:
+        serializedVersion: 2
+        x: 863
+        y: 0
+        width: 134
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c42a4bc4c1771e6f0800000000000000
+      internalID: -657113107189685684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_27
+      rect:
+        serializedVersion: 2
+        x: 897
+        y: 0
+        width: 134
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b3026ecb8b4fc830800000000000000
+      internalID: 4093573650138137522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_28
+      rect:
+        serializedVersion: 2
+        x: 931
+        y: 0
+        width: 134
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06e8a6d21f4cc5a50800000000000000
+      internalID: 6511295701399015008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_29
+      rect:
+        serializedVersion: 2
+        x: 965
+        y: 0
+        width: 134
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9538230a86bdbe950800000000000000
+      internalID: 6479513731313337177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_30
+      rect:
+        serializedVersion: 2
+        x: 999
+        y: 0
+        width: 134
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beeb717c673fbcd20800000000000000
+      internalID: 3299998843450932971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_31
+      rect:
+        serializedVersion: 2
+        x: 1033
+        y: 0
+        width: 133
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88ce50676a30cacd0800000000000000
+      internalID: -2545655675891618680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_32
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 0
+        width: 133
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66e5552d871fbe130800000000000000
+      internalID: 3597234228612652646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_33
+      rect:
+        serializedVersion: 2
+        x: 1101
+        y: 0
+        width: 133
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ab78c1f5b9216920800000000000000
+      internalID: 2981710289718246306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_34
+      rect:
+        serializedVersion: 2
+        x: 1135
+        y: 0
+        width: 133
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3bb5e4c51ab55580800000000000000
+      internalID: -8838954090984260806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_35
+      rect:
+        serializedVersion: 2
+        x: 1169
+        y: 0
+        width: 133
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9662ba68690d609e0800000000000000
+      internalID: -1655406468089043351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_36
+      rect:
+        serializedVersion: 2
+        x: 1203
+        y: 0
+        width: 133
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51a61feb7cec3bc10800000000000000
+      internalID: 2068224011190495765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_37
+      rect:
+        serializedVersion: 2
+        x: 1236
+        y: 0
+        width: 134
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85e0d89f3240a6e70800000000000000
+      internalID: 9109097748867386968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_38
+      rect:
+        serializedVersion: 2
+        x: 1270
+        y: 0
+        width: 134
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4920907f0a16ad940800000000000000
+      internalID: 5321673253658886804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_39
+      rect:
+        serializedVersion: 2
+        x: 1304
+        y: 0
+        width: 134
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 323085fd065b9efc0800000000000000
+      internalID: -3465039010616311005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_40
+      rect:
+        serializedVersion: 2
+        x: 1338
+        y: 0
+        width: 134
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10f531330ffe25ac0800000000000000
+      internalID: -3867765315029737727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_41
+      rect:
+        serializedVersion: 2
+        x: 1372
+        y: 0
+        width: 134
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 908765377f915c8f0800000000000000
+      internalID: -520981631308761079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_42
+      rect:
+        serializedVersion: 2
+        x: 1406
+        y: 0
+        width: 134
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0cb35dc652a27680800000000000000
+      internalID: -8758759831586489332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_43
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 0
+        width: 134
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaad4b69bf4834380800000000000000
+      internalID: -8988194215201285462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_44
+      rect:
+        serializedVersion: 2
+        x: 1474
+        y: 0
+        width: 134
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43a396150df43b700800000000000000
+      internalID: 554874935234345524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_45
+      rect:
+        serializedVersion: 2
+        x: 1508
+        y: 0
+        width: 134
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1caded5ca995f3c80800000000000000
+      internalID: -8340849463587317055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_46
+      rect:
+        serializedVersion: 2
+        x: 1542
+        y: 0
+        width: 134
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3fc34ab9ddbed150800000000000000
+      internalID: 5899361304732487482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_47
+      rect:
+        serializedVersion: 2
+        x: 1576
+        y: 0
+        width: 134
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be05087f440682a70800000000000000
+      internalID: 8802391321022058731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_48
+      rect:
+        serializedVersion: 2
+        x: 1610
+        y: 0
+        width: 133
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b62048366e4c3b740800000000000000
+      internalID: 5166689691315208811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_49
+      rect:
+        serializedVersion: 2
+        x: 1644
+        y: 0
+        width: 133
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b01d714cc93378f80800000000000000
+      internalID: -8104452256032108277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_50
+      rect:
+        serializedVersion: 2
+        x: 1678
+        y: 0
+        width: 133
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 885f7bec6249b2730800000000000000
+      internalID: 3975433990482425224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_51
+      rect:
+        serializedVersion: 2
+        x: 1712
+        y: 0
+        width: 133
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 119d773c6e7f06360800000000000000
+      internalID: 7160995978013038865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_52
+      rect:
+        serializedVersion: 2
+        x: 1746
+        y: 0
+        width: 133
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4e57043fc8b493f0800000000000000
+      internalID: -894887225869246897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_53
+      rect:
+        serializedVersion: 2
+        x: 1780
+        y: 0
+        width: 133
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6d55527b72116d00800000000000000
+      internalID: 964072116642471274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: garis_header_overlay_1920x120_54
+      rect:
+        serializedVersion: 2
+        x: 1813
+        y: 0
+        width: 107
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02cc992054d9cd140800000000000000
+      internalID: 4745841027063598112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      garis_header_overlay_1920x120_0: 959684698149441678
+      garis_header_overlay_1920x120_1: -7664277089377090896
+      garis_header_overlay_1920x120_10: -6614105634727535693
+      garis_header_overlay_1920x120_11: 6882272965950601023
+      garis_header_overlay_1920x120_12: -372245591458179168
+      garis_header_overlay_1920x120_13: -5826092776072926684
+      garis_header_overlay_1920x120_14: -5039668381246163182
+      garis_header_overlay_1920x120_15: 6597319551638456689
+      garis_header_overlay_1920x120_16: 6341645512922394156
+      garis_header_overlay_1920x120_17: 3700530914409881004
+      garis_header_overlay_1920x120_18: -3631368343596325922
+      garis_header_overlay_1920x120_19: -7571944186305854203
+      garis_header_overlay_1920x120_2: -5780572572142387118
+      garis_header_overlay_1920x120_20: 749473733689936793
+      garis_header_overlay_1920x120_21: 2203866380944105310
+      garis_header_overlay_1920x120_22: -1786984316534761709
+      garis_header_overlay_1920x120_23: -1937227085489521920
+      garis_header_overlay_1920x120_24: -6643440557887492973
+      garis_header_overlay_1920x120_25: -4320720929508772137
+      garis_header_overlay_1920x120_26: -657113107189685684
+      garis_header_overlay_1920x120_27: 4093573650138137522
+      garis_header_overlay_1920x120_28: 6511295701399015008
+      garis_header_overlay_1920x120_29: 6479513731313337177
+      garis_header_overlay_1920x120_3: 2019925537310637665
+      garis_header_overlay_1920x120_30: 3299998843450932971
+      garis_header_overlay_1920x120_31: -2545655675891618680
+      garis_header_overlay_1920x120_32: 3597234228612652646
+      garis_header_overlay_1920x120_33: 2981710289718246306
+      garis_header_overlay_1920x120_34: -8838954090984260806
+      garis_header_overlay_1920x120_35: -1655406468089043351
+      garis_header_overlay_1920x120_36: 2068224011190495765
+      garis_header_overlay_1920x120_37: 9109097748867386968
+      garis_header_overlay_1920x120_38: 5321673253658886804
+      garis_header_overlay_1920x120_39: -3465039010616311005
+      garis_header_overlay_1920x120_4: -7815161475174679973
+      garis_header_overlay_1920x120_40: -3867765315029737727
+      garis_header_overlay_1920x120_41: -520981631308761079
+      garis_header_overlay_1920x120_42: -8758759831586489332
+      garis_header_overlay_1920x120_43: -8988194215201285462
+      garis_header_overlay_1920x120_44: 554874935234345524
+      garis_header_overlay_1920x120_45: -8340849463587317055
+      garis_header_overlay_1920x120_46: 5899361304732487482
+      garis_header_overlay_1920x120_47: 8802391321022058731
+      garis_header_overlay_1920x120_48: 5166689691315208811
+      garis_header_overlay_1920x120_49: -8104452256032108277
+      garis_header_overlay_1920x120_5: 5222143286918180416
+      garis_header_overlay_1920x120_50: 3975433990482425224
+      garis_header_overlay_1920x120_51: 7160995978013038865
+      garis_header_overlay_1920x120_52: -894887225869246897
+      garis_header_overlay_1920x120_53: 964072116642471274
+      garis_header_overlay_1920x120_54: 4745841027063598112
+      garis_header_overlay_1920x120_6: 128724649256858686
+      garis_header_overlay_1920x120_7: -4394761622861988288
+      garis_header_overlay_1920x120_8: 8330874498366732988
+      garis_header_overlay_1920x120_9: 4149064018596695275
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
