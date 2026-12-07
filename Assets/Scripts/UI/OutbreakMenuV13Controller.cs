@@ -238,6 +238,8 @@ namespace Outbreak.UI
 
         [Header("Popup 4: Survival Guide")]
         [SerializeField] private GameObject guidePopupRoot;
+        [SerializeField] private Sprite guideNavActiveSprite;
+        [SerializeField] private Sprite guideNavInactiveSprite;
         [SerializeField] private Image[] guideNavImages;
         [SerializeField] private TextMeshProUGUI[] guideNavTexts;
         [SerializeField] private GameObject[] guideNavActiveStrips;
@@ -1162,14 +1164,26 @@ namespace Outbreak.UI
 
             if (guideNavImages != null)
             {
+                bool hasSprites = guideNavActiveSprite != null && guideNavInactiveSprite != null;
                 for (int i = 0; i < guideNavImages.Length; i++)
                 {
                     bool on = i == activeNav;
-                    if (guideNavImages[i] != null) guideNavImages[i].color = on ? ColRed : ColDarkBtn;
+                    if (guideNavImages[i] != null)
+                    {
+                        if (hasSprites)
+                        {
+                            guideNavImages[i].sprite = on ? guideNavActiveSprite : guideNavInactiveSprite;
+                            guideNavImages[i].color = Color.white;
+                        }
+                        else
+                        {
+                            guideNavImages[i].color = on ? ColRed : ColDarkBtn;
+                        }
+                    }
                     if (guideNavTexts != null && i < guideNavTexts.Length && guideNavTexts[i] != null)
                         guideNavTexts[i].color = on ? Color.white : ColSoftText;
                     if (guideNavActiveStrips != null && i < guideNavActiveStrips.Length && guideNavActiveStrips[i] != null)
-                        guideNavActiveStrips[i].SetActive(on);
+                        guideNavActiveStrips[i].SetActive(!hasSprites && on);
                 }
             }
 

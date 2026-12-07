@@ -323,9 +323,8 @@ public static class OutbreakV13SceneUpdater
 
         // PROFILE button
         GameObject profBtn = SpriteBtn(left.transform, "Btn_ProfileV13", Sp("05_panels_cards/png/menu_profile_button_blank.png"), lx - 6f, ly - 6f, profW + 24f, profH + 24f, ctrl.OpenProfileOverview);
-        // Avatar portrait inside left box (using hero_alek.png)
-        Image av = Img(profBtn.transform, "ProfileAvatar", "10_game_art_png/hero_alek.png", 30f, 26f, 68f, 68f);
-        av.preserveAspect = true;
+        // Survivor Skull Emblem avatar cleanly covering the baked hero inside the left octagonal frame
+        Img(profBtn.transform, "ProfileAvatar", "16_popups/png/profile_avatar_emblem.png", 33f, 28f, 65f, 62f);
         TextPairBox(profBtn.transform, "ProfileLabel", 122f, 24f, 210f, 44f, "PROFILE", 36, Color.white, TextAlignmentOptions.MidlineLeft, 22);
         // Cover baked "★ 5 / 15" in menu_profile_button_blank.png so only live star counter renders
         ColorRect(profBtn.transform, "ProfileStarsCover", 120f, 68f, 114f, 36f, new Color(0.125f, 0.125f, 0.137f, 1f));
@@ -358,11 +357,12 @@ public static class OutbreakV13SceneUpdater
         TextBox(dailyBadge.transform, "Excl", ColX(0) + ts - 22f, RowY(1) - 14f, 40f, 40f, "!", 24, Color.white, TextAlignmentOptions.Center, 18);
         so.FindProperty("tileDailyAlertBadge").objectReferenceValue = dailyBadge;
 
-        // (1,1) SHOP (yellow, B)
+        // (1,1) SHOP (yellow, B) — big bold medkit + ammo matching menu_tile_shop_158.png (compensating 260x200 sprite padding)
         GameObject tShop = BuildMenuTile(left.transform, "Tile_SHOP", ColX(1), RowY(1), ts, "yellow", "SHOP", "B", 28, uiManager.NavToShop);
-        Image sAmmo = Img(tShop.transform, "TileShopAmmo", "13_shop_komponen/png/artitem_ammo_x1.png", (ts + 22f) * 0.5f - 10f, 26f, 66f, 66f);
+        Img(tShop.transform, "TileShopShadow", "13_rakit_parts/ellipse_black.png", 20f, 96f, 140f, 24f, false, 0.55f);
+        Image sAmmo = Img(tShop.transform, "TileShopAmmo", "13_shop_komponen/png/artitem_ammo_x1.png", 60f, 14f, 126f, 98f);
         sAmmo.preserveAspect = true;
-        Image sMed = Img(tShop.transform, "TileShopMedkit", "13_shop_komponen/png/artitem_medkit_x1.png", (ts + 22f) * 0.5f - 54f, 34f, 74f, 74f);
+        Image sMed = Img(tShop.transform, "TileShopMedkit", "13_shop_komponen/png/artitem_medkit_x1.png", -8f, 20f, 144f, 112f);
         sMed.preserveAspect = true;
 
         // (0,2) GUIDE (blue, F1)
@@ -525,12 +525,14 @@ public static class OutbreakV13SceneUpdater
             rb.transition = Selectable.Transition.None;
             UnityEventTools.AddPersistentListener(rb.onClick, rowClicks[n]);
 
-            // Right faded map thumb
+            // Full-frame masked map thumb with silky smooth horizontal gradient fade (no hard vertical cut!)
             GameObject thumbMask = new GameObject("MapThumbMask", typeof(RectTransform), typeof(RectMask2D));
             thumbMask.transform.SetParent(rowObj.transform, false);
-            Place(thumbMask.GetComponent<RectTransform>(), lw * 0.44f, 0f, lw * 0.56f, 110f);
-            Image thumbImg = Img(thumbMask.transform, "MapThumb", OutbreakUIManager.IsDuskMission(n) ? "02_background/bg_game2.jpg" : "02_background/bg_game.jpg", 0f, -20f, lw * 0.65f, 170f, false, 0.45f);
-            ColorRect(rowObj.transform, "ThumbFade", lw * 0.44f, 0f, 110f, 110f, new Color(0.078f, 0.078f, 0.086f, 0.65f));
+            Place(thumbMask.GetComponent<RectTransform>(), 0f, 0f, lw, 110f);
+            float thumbW = lw * 0.72f;
+            float thumbH = thumbW * 9f / 16f;
+            Image thumbImg = Img(thumbMask.transform, "MapThumb", OutbreakUIManager.IsDuskMission(n) ? "02_background/bg_game2.jpg" : "02_background/bg_game.jpg", lw - thumbW, (110f - thumbH) * 0.5f - 8f, thumbW, thumbH, false, 0.85f);
+            Img(thumbMask.transform, "ThumbFade", "16_popups/png/mission_row_fade.png", 0f, 0f, lw, 110f);
 
             Image accent = ColorRect(rowObj.transform, "AccentBar", 0f, 6f, 8f, 98f, MissionColors[n]);
             Image pinHex = Img(rowObj.transform, "PinHex", $"13_rakit_parts/pin_hex_{n}.png", 26f, 14f, 76f, 84f);
@@ -860,15 +862,14 @@ public static class OutbreakV13SceneUpdater
         Place(cardMask.GetComponent<RectTransform>(), cx0, top, cw, 244f);
         Image pBg = Img(cardMask.transform, "ProfileBg", "02_background/bg_game.jpg", 0f, -200f, cw, cw * 9f / 16f);
         Image pTint = ColorRect(cardMask.transform, "ProfileBgTint", 0f, 0f, cw, 244f, Color.clear);
-        ColorRect(cardMask.transform, "ProfileFade", 0f, 0f, cw * 0.52f, 244f, new Color(0.043f, 0.043f, 0.051f, 0.84f));
+        Img(cardMask.transform, "ProfileFade", "16_popups/png/mission_row_fade.png", 0f, 0f, cw, 244f);
         so.FindProperty("profileCardBgImage").objectReferenceValue = pBg;
         so.FindProperty("profileCardBgTint").objectReferenceValue = pTint;
 
-        // Avatar portrait
+        // Tactical OUTBREAK Skull Survivor Avatar Emblem (replaces hero portrait)
         ColorRect(cardMask.transform, "AvBorder", 28f, 28f, 188f, 188f, ColGold);
         ColorRect(cardMask.transform, "AvBg", 34f, 34f, 176f, 176f, ColDarkBox);
-        Image avImg = Img(cardMask.transform, "AvImg", "10_game_art_png/hero_alek.png", 44f, 40f, 156f, 164f);
-        avImg.preserveAspect = true;
+        Img(cardMask.transform, "AvImg", "16_popups/png/profile_avatar_emblem.png", 34f, 34f, 176f, 176f);
 
         TextPairBox(cardMask.transform, "PlayerName", 244f, 34f, 420f, 64f, "PLAYER 01", 52, Color.white, TextAlignmentOptions.MidlineLeft, 30);
         TextBox(cardMask.transform, "PlayerSub", 246f, 100f, 360f, 30f, "Survivor since v0.1", 21, ColSoft, TextAlignmentOptions.MidlineLeft, 14);
@@ -881,11 +882,6 @@ public static class OutbreakV13SceneUpdater
 
         ColorRect(cardMask.transform, "ChipMissions", 470f, 146f, 216f, 46f, ColWell);
         so.FindProperty("profileCardMissionsText").objectReferenceValue = TextBox(cardMask.transform, "ChipMisTxt", 482f, 146f, 192f, 46f, "0 / 5 MISSIONS", 20, ColGreen, TextAlignmentOptions.Center, 13);
-
-        // Live running hero art on right side of profile banner (hero_run.png flipped -> picked up by ApplyHeroRoster!)
-        Img(cardMask.transform, "ProfileHeroShadow", "13_rakit_parts/ellipse_black.png", cw - 635f, 208f, 190f, 24f, false, 0.55f);
-        Image pHero = Img(cardMask.transform, "ProfileHeroArt", "10_game_art_png/hero_run.png", cw - 690f, 26f, 300f, 188f, true);
-        pHero.preserveAspect = true;
 
         Btn(cardMask.transform, "Btn_ChangeBg", cw - 368f, 20f, 344f, 56f, "CHANGE BACKGROUND", "yellow", "L", 22, ctrl.OpenProfileBgPicker);
 
@@ -1183,6 +1179,8 @@ public static class OutbreakV13SceneUpdater
         var navImgs = new Image[7];
         var navTxts = new TextMeshProUGUI[7];
         var navStrips = new GameObject[7];
+        so.FindProperty("guideNavActiveSprite").objectReferenceValue = Sp("16_popups/png/guide_nav_active_blank.png");
+        so.FindProperty("guideNavInactiveSprite").objectReferenceValue = Sp("16_popups/png/guide_nav_blank.png");
         float ny = 18f;
         int ni = 0;
         foreach (var item in navSpec)
@@ -1196,15 +1194,15 @@ public static class OutbreakV13SceneUpdater
             {
                 GameObject nb = new GameObject($"Nav_{item.lbl}", typeof(RectTransform));
                 nb.transform.SetParent(sb.transform, false);
-                Place(nb.GetComponent<RectTransform>(), 16f, ny, sbw - 32f, 48f);
-                ColorRect(nb.transform, "Out", -2f, -2f, sbw - 28f, 52f, ColInk);
-                Image bg = ColorRect(nb.transform, "Bg", 0f, 0f, sbw - 32f, 48f, new Color(0.11f, 0.11f, 0.125f, 1f));
+                Place(nb.GetComponent<RectTransform>(), 14f, ny, sbw - 28f, 52f);
+                Image bg = Img(nb.transform, "Bg", ni == 0 ? "16_popups/png/guide_nav_active_blank.png" : "16_popups/png/guide_nav_blank.png", 0f, 0f, sbw - 28f, 52f);
                 bg.raycastTarget = true;
                 Button b = bg.gameObject.AddComponent<Button>();
                 b.transition = Selectable.Transition.None;
                 UnityEventTools.AddPersistentListener(b.onClick, item.act);
-                Image strip = ColorRect(nb.transform, "ActiveStrip", 0f, 42f, sbw - 32f, 5f, ColHazard);
-                TextMeshProUGUI txt = TextBox(nb.transform, "Lbl", 18f, 0f, sbw - 64f, 44f, item.lbl, 20, ColSoft, TextAlignmentOptions.MidlineLeft, 14);
+                Image strip = ColorRect(nb.transform, "ActiveStrip", 0f, 44f, sbw - 28f, 4f, ColHazard);
+                strip.gameObject.SetActive(false);
+                TextMeshProUGUI txt = TextBox(nb.transform, "Lbl", 20f, 0f, sbw - 56f, 44f, item.lbl, 20, ni == 0 ? Color.white : ColSoft, TextAlignmentOptions.MidlineLeft, 14);
                 navImgs[ni] = bg;
                 navTxts[ni] = txt;
                 navStrips[ni] = strip.gameObject;
@@ -1226,7 +1224,9 @@ public static class OutbreakV13SceneUpdater
 
         GameObject backBtn = Btn(pop.transform, "Btn_GuideBack", gx0 + gw - 156f, top + 8f, 144f, 42f, null, "dark", "S", 20, ctrl.GuideBackButton);
         so.FindProperty("guideBackBtnObj").objectReferenceValue = backBtn;
-        so.FindProperty("guideBackBtnText").objectReferenceValue = TextBox(backBtn.transform, "Lbl", 8f, 0f, 136f, 46f, "HOME", 20, Color.white, TextAlignmentOptions.Center, 14);
+        Image bArrow = Img(backBtn.transform, "BackArrow", "06_icons_ui/png/uiicon_play.png", 20f, 14f, 16f, 18f, true);
+        bArrow.preserveAspect = true;
+        so.FindProperty("guideBackBtnText").objectReferenceValue = TextBox(backBtn.transform, "Lbl", 38f, 0f, 102f, 46f, "HOME", 20, Color.white, TextAlignmentOptions.Center, 14);
 
         // Content area bounds: gx0, ct=top+78, gw, ch=bot-ct
         float ct = top + 78f, ch = bot - ct;
@@ -1246,43 +1246,44 @@ public static class OutbreakV13SceneUpdater
     private static GameObject BuildGuidePageHome(Transform parent, float x, float y, float w, float h, OutbreakMenuV13Controller ctrl)
     {
         GameObject p = Group("GuidePage_Home", parent);
-        float cw = (w - 40f) / 3f, ch = (h - 20f) * 0.5f;
-        var cards = new (Color col, string chip, string cat, string title, string art, bool flip, UnityAction act)[]
+        float cw = (w - 36f) / 3f, ch = (h - 18f) * 0.5f;
+        var cards = new (Color col, string chip, string cat, string title, string art, float aw, float ah, float ay, bool flip, bool shadow, UnityAction act)[]
         {
-            (new Color(1f, 0.56f, 0f, 1f), "4 CONTROLS", "BASICS", "HOW TO PLAY", "04_buttons/png/keycap_leftclick.png", false, ctrl.OpenGuideHowToPlay),
-            (new Color(0.698f, 0.40f, 0.949f, 1f), "5 MISSIONS", "BASICS", "MISSIONS", "19_ikon_misi/png/ikon_misi_3_water_tower.png", false, ctrl.OpenGuideMissions),
-            (new Color(0.898f, 0.224f, 0.208f, 1f), "3 HEROES", "GEAR", "HEROES", "10_game_art_png/hero_run.png", true, ctrl.OpenGuideHeroes),
-            (ColGold, "3 GUNS", "GEAR", "GUNS", "17_senjata/png/gun_hazmat.png", false, ctrl.OpenGuideGuns),
-            (new Color(0.486f, 0.776f, 0.231f, 1f), "+25 HP", "ITEMS", "MEDKIT", "13_shop_komponen/png/artitem_medkit_x1.png", false, ctrl.OpenGuideMedkit),
-            (new Color(0.361f, 0.761f, 1f, 1f), "+30 AMMO", "ITEMS", "AMMO BOX", "13_shop_komponen/png/artitem_ammo_x1.png", false, ctrl.OpenGuideAmmoBox)
+            (new Color(1f, 0.596f, 0.102f, 1f), "4 CONTROLS", "BASICS", "HOW TO PLAY", "16_popups/png/guide_art_mouse_wasd.png", 268f, 128f, 70f, false, false, ctrl.OpenGuideHowToPlay),
+            (new Color(0.698f, 0.40f, 0.949f, 1f), "5 MISSIONS", "BASICS", "MISSIONS", "16_popups/png/guide_art_missions_hex.png", 256f, 150f, 56f, false, false, ctrl.OpenGuideMissions),
+            (new Color(0.937f, 0.231f, 0.212f, 1f), "3 HEROES", "GEAR", "HEROES", "10_game_art_png/hero_run.png", 224f, 148f, 54f, true, true, ctrl.OpenGuideHeroes),
+            (ColGold, "3 GUNS", "GEAR", "GUNS", "16_popups/png/guide_art_guns_pair.png", 274f, 144f, 60f, false, false, ctrl.OpenGuideGuns),
+            (new Color(0.486f, 0.788f, 0.231f, 1f), "+25 HP", "ITEMS", "MEDKIT", "13_shop_komponen/png/artitem_medkit_x1.png", 238f, 184f, 38f, false, true, ctrl.OpenGuideMedkit),
+            (new Color(0.306f, 0.761f, 1f, 1f), "+30 AMMO", "ITEMS", "AMMO BOX", "13_shop_komponen/png/artitem_ammo_x1.png", 238f, 184f, 38f, false, true, ctrl.OpenGuideAmmoBox)
         };
         for (int i = 0; i < 6; i++)
         {
             var c = cards[i];
-            float cx = x + (i % 3) * (cw + 20f), cy = y + (i / 3) * (ch + 20f);
+            float cx = x + (i % 3) * (cw + 18f), cy = y + (i / 3) * (ch + 18f);
             GameObject card = new GameObject($"GuideCat_{c.title}", typeof(RectTransform));
             card.transform.SetParent(p.transform, false);
             Place(card.GetComponent<RectTransform>(), cx, cy, cw, ch);
 
-            ColorRect(card.transform, "Border", -3f, -3f, cw + 6f, ch + 6f, c.col);
-            Image bg = ColorRect(card.transform, "Bg", 0f, 0f, cw, ch, ColDarkBox);
+            // Chamfered radial-glow card background matching popup_guide_home.png 1:1
+            Image bg = Img(card.transform, "CardBg", $"16_popups/png/guide_home_card_bg_{i}.png", 0f, 0f, cw, ch);
             bg.raycastTarget = true;
             Button b = bg.gameObject.AddComponent<Button>();
-            b.transition = Selectable.Transition.None;
+            b.transition = Selectable.Transition.ColorTint;
+            b.targetGraphic = bg;
             UnityEventTools.AddPersistentListener(b.onClick, c.act);
-            Color tint = c.col; tint.a = 0.16f;
-            ColorRect(card.transform, "Tint", 0f, 0f, cw, ch, tint);
 
-            // Top-left chip
-            ColorRect(card.transform, "ChipBg", 14f, 14f, 134f, 32f, ColWell);
-            TextBox(card.transform, "ChipTxt", 14f, 14f, 134f, 32f, c.chip, 15, c.col, TextAlignmentOptions.Center, 11);
+            // Top-left chip text sitting inside the dark chamfered chip well
+            TextBox(card.transform, "ChipTxt", 16f, 18f, 134f, 34f, c.chip, 16, c.col, TextAlignmentOptions.Center, 12);
 
-            Image art = Img(card.transform, "Art", c.art, cw * 0.5f - 85f, 54f, 170f, 132f, c.flip);
+            if (c.shadow)
+                Img(card.transform, "ArtShadow", "13_rakit_parts/ellipse_black.png", cw * 0.5f - 78f, c.ay + c.ah - 26f, 156f, 24f, false, 0.55f);
+
+            Image art = Img(card.transform, "Art", c.art, cw * 0.5f - c.aw * 0.5f, c.ay, c.aw, c.ah, c.flip);
             art.preserveAspect = true;
 
-            ColorRect(card.transform, "Divider", cw * 0.15f, ch - 84f, cw * 0.70f, 2f, new Color(c.col.r, c.col.g, c.col.b, 0.6f));
-            TextBox(card.transform, "Cat", 12f, ch - 76f, cw - 24f, 24f, c.cat, 16, c.col, TextAlignmentOptions.Center, 12);
-            TextPairBox(card.transform, "Title", 12f, ch - 52f, cw - 24f, 44f, c.title, 32, Color.white, TextAlignmentOptions.Center, 20);
+            ColorRect(card.transform, "Divider", cw * 0.14f, ch - 88f, cw * 0.72f, 2f, new Color(c.col.r, c.col.g, c.col.b, 0.65f));
+            TextBox(card.transform, "Cat", 12f, ch - 80f, cw - 24f, 24f, c.cat, 16, c.col, TextAlignmentOptions.Center, 12);
+            TextPairBox(card.transform, "Title", 12f, ch - 56f, cw - 24f, 44f, c.title, 34, Color.white, TextAlignmentOptions.Center, 22);
         }
         return p;
     }
@@ -1297,29 +1298,39 @@ public static class OutbreakV13SceneUpdater
         TextBox(goal.transform, "GoalTxt", 82f, 42f, w - 102f, 52f, "Complete the mission objective before time runs out. Keep HP above 0 (and above 50% in Mission 3).", 19, Color.white, TextAlignmentOptions.MidlineLeft, 14, true);
 
         float cy0 = y + gh + 18f, cw = (w - 20f) * 0.5f, ch = (h - gh - 38f) * 0.5f;
-        BuildHowControlCard(p.transform, x, cy0, cw, ch, "MOVE", "04_buttons/png/keycap_W_big.png", "Press W, A, S, D (or Arrows)\nto move up, down, left,\nand right across the road.", true);
-        BuildHowControlCard(p.transform, x + cw + 20f, cy0, cw, ch, "SHOOT", "04_buttons/png/keycap_leftclick.png", "Hold Left Click or Spacebar\nto shoot zombies ahead.\nAim left/right with cursor.", false);
-        BuildHowControlCard(p.transform, x, cy0 + ch + 20f, cw, ch, "HEAL", "13_shop_komponen/png/artitem_medkit_x1.png", "Press E (or H) to use a\nMedkit and restore +25 HP\n(1.5s cooldown; off in M4).", false);
-        BuildHowControlCard(p.transform, x + cw + 20f, cy0 + ch + 20f, cw, ch, "RELOAD & AMMO", "13_shop_komponen/png/artitem_ammo_x1.png", "Press R to reload magazine.\nPress Q to open an Ammo Box\nfor +30 reserve bullets.", false);
+        BuildHowControlCard(p.transform, x, cy0, cw, ch, "MOVE", null, "Press W, A, S, D (or Arrows)\nto move up, down, left,\nand right across the road.", "WASD", null);
+        BuildHowControlCard(p.transform, x + cw + 20f, cy0, cw, ch, "SHOOT", "16_popups/png/guide_art_mouse_shoot.png", "Hold Left Click or Spacebar\nto shoot zombies ahead.\nAim left/right with cursor.", "SHOOT", null);
+        BuildHowControlCard(p.transform, x, cy0 + ch + 20f, cw, ch, "HEAL", "13_shop_komponen/png/artitem_medkit_x1.png", "Press E (or H) to use a\nMedkit and restore +25 HP\n(1.5s cooldown; off in M4).", "ITEM", "E");
+        BuildHowControlCard(p.transform, x + cw + 20f, cy0 + ch + 20f, cw, ch, "RELOAD & AMMO", "13_shop_komponen/png/artitem_ammo_x1.png", "Press R to reload magazine.\nPress Q to open an Ammo Box\nfor +30 reserve bullets.", "ITEM", "Q");
         return p;
     }
 
-    private static void BuildHowControlCard(Transform parent, float x, float y, float w, float h, string title, string iconPath, string body, bool wasdCluster)
+    private static void BuildHowControlCard(Transform parent, float x, float y, float w, float h, string title, string iconPath, string body, string mode, string keyBadge)
     {
         GameObject box = SectionBox(parent, $"HowCard_{title}", x, y, w, h, title, null);
         ColorRect(box.transform, "VisualBox", 18f, 48f, 224f, h - 66f, ColWell);
         Img(box.transform, "Glow", "13_rakit_parts/glow_red.png", 30f, 54f, 200f, h - 78f, false, 0.5f);
-        if (wasdCluster)
+        if (mode == "WASD")
         {
-            Keycap(box.transform, "W", 104f, 70f, 46f, 44f, "W", 22);
-            Keycap(box.transform, "A", 50f, 122f, 46f, 44f, "A", 22);
-            Keycap(box.transform, "S", 104f, 122f, 46f, 44f, "S", 22);
-            Keycap(box.transform, "D", 158f, 122f, 46f, 44f, "D", 22);
+            Keycap(box.transform, "W", 104f, 68f, 48f, 46f, "W", 22);
+            Keycap(box.transform, "A", 48f, 122f, 48f, 46f, "A", 22);
+            Keycap(box.transform, "S", 104f, 122f, 48f, 46f, "S", 22);
+            Keycap(box.transform, "D", 160f, 122f, 48f, 46f, "D", 22);
+        }
+        else if (mode == "SHOOT")
+        {
+            Image ic = Img(box.transform, "Icon", iconPath, 32f, 62f, 196f, h - 94f);
+            ic.preserveAspect = true;
         }
         else
         {
-            Image ic = Img(box.transform, "Icon", iconPath, 62f, 66f, 136f, h - 102f);
+            Image ic = Img(box.transform, "Icon", iconPath, 38f, 38f, 184f, 140f);
             ic.preserveAspect = true;
+            if (!string.IsNullOrEmpty(keyBadge))
+            {
+                Keycap(box.transform, $"Key_{keyBadge}", 64f, h - 62f, 38f, 34f, keyBadge, 19);
+                TagBox(box.transform, "ShopTag", 112f, h - 60f, 84f, 30f, "SHOP", "yellow", 15);
+            }
         }
         TextBox(box.transform, "Body", 260f, 54f, w - 280f, h - 76f, body, 20, ColBody, TextAlignmentOptions.MidlineLeft, 14, true);
     }
