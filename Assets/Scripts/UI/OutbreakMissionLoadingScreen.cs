@@ -6,13 +6,14 @@ using static Outbreak.UI.OutbreakLocalization;
 namespace Outbreak.UI
 {
     /// <summary>
-    /// "Deploy" screen between PLAY and the mission (kit 7): a satellite camera locks onto the selected mission's zone
-    /// while the bar fills, then the mission starts. Map, badge, zone plate and stamp sprites are indexed by mission - 1.
+    /// [OOP: Single Responsibility — Layar Deploy / Loading Misi]
+    /// Menampilkan layar pemindaian satelit (radar zona, target misi, loadout Hero + Senjata, dan progress bar 40 segmen)
+    /// sebelum transisi masuk ke arena tempur 11_GameplayHUD.
     /// </summary>
     public class OutbreakMissionLoadingScreen : MonoBehaviour
     {
         private const float BarStartX = 360f;
-        private const float BarTravel = 1300f;
+        private const float BarTravel = 1312f;
         private const float BarSpriteWidth = 1364f;
         private const float BarFillStart = 26f; // left edge of the first segment inside the bar sprite
 
@@ -44,12 +45,25 @@ namespace Outbreak.UI
 
         [Header("Deploy Bar")]
         [SerializeField] private Image barFill;
+        [SerializeField] private Image[] barSegments;
+        [SerializeField] private Sprite segmentFilledSprite;
+        [SerializeField] private Sprite segmentHeadSprite;
         [SerializeField] private RectTransform runner;
         [SerializeField] private RectTransform runnerShadow;
         [SerializeField] private TextMeshProUGUI[] deployingTexts;
         [SerializeField] private TextMeshProUGUI[] dotsTexts;
         [SerializeField] private TextMeshProUGUI[] percentTexts;
         [SerializeField] private float duration = 3f;
+
+        [Header("Animated Runner Frames (6-frame r4 run cycle per hero — 7 Heroes)")]
+        [SerializeField] private Sprite[] alekkRunFrames;
+        [SerializeField] private Sprite[] erikaRunFrames;
+        [SerializeField] private Sprite[] rexRunFrames;
+        [SerializeField] private Sprite[] vexRunFrames;
+        [SerializeField] private Sprite[] lunaRunFrames;
+        [SerializeField] private Sprite[] novaRunFrames;
+        [SerializeField] private Sprite[] hankRunFrames;
+        [SerializeField] private float runFps = 13f;
 
         [Header("Tip")]
         [SerializeField] private Image tipKeycap;
@@ -58,8 +72,13 @@ namespace Outbreak.UI
         [SerializeField] private Sprite keycapE;
 
         private float _t;
+        private float _animTime;
         private bool _finished;
         private float[] _blipPhases;
+        private float _runnerBaseY;
+        private float _shadowBaseY;
+        private bool _capturedY;
+        private Image _runnerImage;
 
         public void SetupMissionArt(Sprite[] maps, Sprite[] badges, Sprite[] plates, Sprite[] stamps)
         {
@@ -103,6 +122,13 @@ namespace Outbreak.UI
             percentTexts = percents;
         }
 
+        public void SetupSegments(Image[] segments, Sprite filled, Sprite head)
+        {
+            barSegments = segments;
+            segmentFilledSprite = filled;
+            segmentHeadSprite = head;
+        }
+
         public void SetupTip(Image keycap, TextMeshProUGUI tip, Sprite q, Sprite e)
         {
             tipKeycap = keycap;
@@ -111,9 +137,57 @@ namespace Outbreak.UI
             keycapE = e;
         }
 
+        public void SetupRunFrames(Sprite[] alekk, Sprite[] erika, Sprite[] hank)
+        {
+            alekkRunFrames = alekk;
+            erikaRunFrames = erika;
+            hankRunFrames = hank;
+        }
+
+        public void SetupAllHeroRunFrames(
+            Sprite[] alekk, Sprite[] erika, Sprite[] rex, Sprite[] vex, Sprite[] luna, Sprite[] nova, Sprite[] hank)
+        {
+            alekkRunFrames = alekk;
+            erikaRunFrames = erika;
+            rexRunFrames = rex;
+            vexRunFrames = vex;
+            lunaRunFrames = luna;
+            novaRunFrames = nova;
+            hankRunFrames = hank;
+        }
+
+        private Sprite[] ActiveRunFrames()
+        {
+            int hero = OutbreakUIManager.Instance != null ? OutbreakUIManager.Instance.SelectedHeroIndex : 0;
+            switch (hero)
+            {
+                case 1: if (erikaRunFrames != null && erikaRunFrames.Length > 0) return erikaRunFrames; break;
+                case 2: if (rexRunFrames != null && rexRunFrames.Length > 0) return rexRunFrames; break;
+                case 3: if (vexRunFrames != null && vexRunFrames.Length > 0) return vexRunFrames; break;
+                case 4: if (lunaRunFrames != null && lunaRunFrames.Length > 0) return lunaRunFrames; break;
+                case 5: if (novaRunFrames != null && novaRunFrames.Length > 0) return novaRunFrames; break;
+                case 6: if (hankRunFrames != null && hankRunFrames.Length > 0) return hankRunFrames; break;
+            }
+            return alekkRunFrames;
+        }
+
+        private void Capture()
+        {
+            if (_capturedY) return;
+            if (runner != null)
+            {
+                _runnerBaseY = runner.anchoredPosition.y;
+                _runnerImage = runner.GetComponent<Image>();
+            }
+            if (runnerShadow != null) _shadowBaseY = runnerShadow.anchoredPosition.y;
+            _capturedY = true;
+        }
+
         private void OnEnable()
         {
+            Capture();
             _t = 0f;
+            _animTime = 0f;
             _finished = false;
             BindMission();
             ScatterBlips();
@@ -122,7 +196,9 @@ namespace Outbreak.UI
 
         private void Update()
         {
-            _t += Time.unscaledDeltaTime;
+            float dt = Time.unscaledDeltaTime;
+            _t += dt;
+            _animTime += dt;
             float p = Mathf.Clamp01(_t / Mathf.Max(0.01f, duration));
             SetProgress(p);
 
@@ -175,13 +251,62 @@ namespace Outbreak.UI
             if (tipText != null) tipText.text = Tr(ammoTip ? "Out of ammo? Press Q to open an AMMO BOX." : "Low on HP? Press E to use a MEDKIT.");
         }
 
-        private void SetProgress(float p)
+        public void SetProgress(float p)
         {
-            if (barFill != null) barFill.fillAmount = (BarFillStart + p * BarTravel) / BarSpriteWidth;
+            Capture();
+            if (barSegments != null && barSegments.Length > 0)
+            {
+                if (barFill != null && barFill.gameObject.activeSelf) barFill.gameObject.SetActive(false);
+                int n = barSegments.Length;
+                int k = Mathf.Clamp(Mathf.RoundToInt(p * n), 0, n);
+                for (int i = 0; i < n; i++)
+                {
+                    Image seg = barSegments[i];
+                    if (seg == null) continue;
+                    bool on = i < k;
+                    seg.enabled = on;
+                    if (on)
+                    {
+                        Sprite sp = (i == k - 1 && segmentHeadSprite != null) ? segmentHeadSprite : segmentFilledSprite;
+                        if (sp != null) seg.sprite = sp;
+                    }
+                }
+            }
+            else if (barFill != null)
+            {
+                barFill.fillAmount = (BarFillStart + p * BarTravel) / BarSpriteWidth;
+            }
 
             float tipX = BarStartX + p * BarTravel;
-            if (runner != null) runner.anchoredPosition = new Vector2(tipX - 24f, runner.anchoredPosition.y);
-            if (runnerShadow != null) runnerShadow.anchoredPosition = new Vector2(tipX - 16f, runnerShadow.anchoredPosition.y);
+            bool running = p > 0f && p < 1f;
+            bool staticPreview = running && _animTime <= 0.0001f;
+            float frame = staticPreview ? 1.35f : _animTime * runFps;
+            float bob = running ? Mathf.Abs(Mathf.Sin(frame * Mathf.PI / 3f)) * 6.5f : 0f;
+            float tilt = running ? -4.5f + Mathf.Sin(frame * Mathf.PI / 1.5f) * 2.2f : 0f;
+
+            if (runner != null)
+            {
+                runner.anchoredPosition = new Vector2(tipX - 6f, _runnerBaseY + bob);
+                runner.localEulerAngles = new Vector3(0f, 0f, tilt);
+                if (_runnerImage == null) _runnerImage = runner.GetComponent<Image>();
+                Sprite[] frames = ActiveRunFrames();
+                if (_runnerImage != null && frames != null && frames.Length > 0)
+                {
+                    int idx = staticPreview ? 1 % frames.Length : (running ? Mathf.FloorToInt(frame) % frames.Length : 0);
+                    if (frames[idx] != null)
+                    {
+                        _runnerImage.sprite = frames[idx];
+                        _runnerImage.preserveAspect = true;
+                        runner.localScale = Vector3.one; // r4 frames natively face right!
+                    }
+                }
+            }
+            if (runnerShadow != null)
+            {
+                runnerShadow.anchoredPosition = new Vector2(tipX - 8f, _shadowBaseY);
+                float shScale = 1f - bob * 0.03f;
+                runnerShadow.localScale = new Vector3(shScale, 1f, 1f);
+            }
 
             SetTexts(percentTexts, Mathf.RoundToInt(p * 100f) + "%");
         }

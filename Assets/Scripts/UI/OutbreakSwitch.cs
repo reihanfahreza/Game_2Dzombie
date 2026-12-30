@@ -4,7 +4,9 @@ using UnityEngine.UI;
 namespace Outbreak.UI
 {
     /// <summary>
-    /// ON/OFF switch built from the blank switch sprites + separate ON / OFF text objects.
+    /// [OOP: Single Responsibility &amp; Encapsulation — Materi Minggu 4 &amp; 10 TP304]
+    /// Komponen sakelar ON/OFF (toggle switch) untuk pengaturan Sound, Music, Fullscreen, dan HD Graphics
+    /// dengan event <see cref="OnValueChanged"/> (Loose Coupling).
     /// </summary>
     [RequireComponent(typeof(Button))]
     public class OutbreakSwitch : MonoBehaviour

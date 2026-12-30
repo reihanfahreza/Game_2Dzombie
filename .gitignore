@@ -45,3 +45,6 @@ crashlytics-buildid.txt
 # Python cache from the UI kit generator scripts
 __pycache__/
 *.pyc
+
+# Exported standalone UI/Asset pack (regenerable via Outbreak UI > Export v14 Layered SVG Kit)
+/OUTBREAK_UI_KIT_v14/

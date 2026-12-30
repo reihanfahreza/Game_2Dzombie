@@ -464,13 +464,10 @@ public static class OutbreakHeroSpriteTest
         if (heroesScreen != null)
         {
             ShowOnly(root, heroesScreen);
-            var t = typeof(OutbreakUIManager);
-            var previewF = t.GetField("_previewHeroIndex", BindingFlags.NonPublic | BindingFlags.Instance);
-            var selectedF = t.GetField("_selectedHeroIndex", BindingFlags.NonPublic | BindingFlags.Instance);
-            selectedF?.SetValue(ui, 2);
+            ui.Inventory.SelectHero(2);
             for (int h = 0; h < 3; h++)
             {
-                previewF?.SetValue(ui, h);
+                ui.SetPreviewHeroForTest(h);
                 ui.RefreshHeroesUI();
                 RenderTo(cam, rt, Path.Combine(outDir, $"scene_heroes_{Heroes[h].ToLower()}.png"));
             }
@@ -478,8 +475,7 @@ public static class OutbreakHeroSpriteTest
         }
 
         // Mission loading tile + main menu card follow the selected hero
-        var refresh = typeof(OutbreakUIManager).GetMethod("RefreshHeroDisplays", BindingFlags.NonPublic | BindingFlags.Instance);
-        refresh?.Invoke(ui, null);
+        ui.RefreshHeroDisplays();
         Transform heroTile = Find(root, "HeroTile");
         Transform loading = heroTile;
         while (loading != null && loading.parent != root) loading = loading.parent;
@@ -494,12 +490,10 @@ public static class OutbreakHeroSpriteTest
             ShowOnly(root, menu);
             RenderTo(cam, rt, Path.Combine(outDir, "scene_menu_hank.png"));
         }
-        var dispF = typeof(OutbreakUIManager).GetField("heroDisplayImages", BindingFlags.NonPublic | BindingFlags.Instance);
-        var disp = dispF?.GetValue(ui) as Image[];
+        Image[] disp = ui.HeroDisplayImages;
         check(disp != null && disp.Length > 0, $"scene: {(disp == null ? 0 : disp.Length)} hero display images follow the selected hero");
         // The loading tile's name (and its shadow) must say the selected hero too, not stay "ALEKK" under HANK's art
-        var namesF = typeof(OutbreakUIManager).GetField("heroDisplayNameTexts", BindingFlags.NonPublic | BindingFlags.Instance);
-        var names = namesF?.GetValue(ui) as TextMeshProUGUI[];
+        TextMeshProUGUI[] names = ui.HeroDisplayNameTexts;
         bool namesOk = names != null && names.Length > 0;
         var shown = new StringBuilder();
         if (names != null)

@@ -407,7 +407,7 @@ public static class OutbreakSceneBuilder
 
         float tipx = bx + 20f + k * step;
         Image runnerShadow = Img(s.transform, "RunnerShadow", "13_rakit_parts/ellipse_black.png", tipx - 20f - 64f, by - 6f - 9f, 128f, 18f, false, 0.5f);
-        Image runnerHero = ImgAutoH(s.transform, "RunnerHero", "10_game_art_png/hero_run.png", tipx - 120f, by - 128f, 186f, true);
+        Image runnerHero = ImgAutoH(s.transform, "RunnerHero", "10_game_art_png/hero_run.png", tipx - 120f, by - 128f, 186f, false);
 
         SvgText(s.transform, "TxtLoading", bx, by - 28f, "LOADING", 36, ColorWhite, "start", true);
         SvgText(s.transform, "TxtDots", bx + 190f, by - 18f, "...", 36, ColorHazard, "start", true); // midline-aligned, so it sits lower to reach the baseline
@@ -2144,7 +2144,7 @@ public static class OutbreakSceneBuilder
         Image barFill = MakeFilled(Img(s.transform, "DeployBarFull", "18_loading_misi/png/loading_deploy_bar_full.png", barX - 6, barY - 6, 1364, 88));
         barFill.fillAmount = 0f;
         Image runnerShadow = Img(s.transform, "RunnerShadow", "13_rakit_parts/ellipse_black.png", 360 - 16 - 54, barY - 5 - 7, 108, 14, false, 0.5f);
-        Image runner = ImgAutoH(s.transform, "RunnerHero", "10_game_art_png/hero_run.png", 360 - 104, barY - 104, 160, true);
+        Image runner = ImgAutoH(s.transform, "RunnerHero", "10_game_art_png/hero_run.png", 360 - 104, barY - 104, 160, false);
         TextMeshProUGUI[] deployTxts = SvgTextWithShadowPair(s.transform, "DeployingText", 64, barY + barH * 0.5f + 12, "DEPLOYING", 34, ColorWhite, "start");
         // Midline-aligned, so the dots sit lower than the label's baseline value to land on its baseline
         TextMeshProUGUI[] dotsTxts = SvgTextWithShadowPair(s.transform, "DeployingDots", 270, barY + barH * 0.5f + 21, "...", 34, ColorHazard, "start");
@@ -2203,7 +2203,7 @@ public static class OutbreakSceneBuilder
         float cx = x + w * 0.5f, artCy = y + 94f;
         Img(parent, name, "18_loading_misi/png/loading_tile_blank.png", x - 6, y - 6, 396, 214);
         if (isHero) Img(parent, $"{name}Shadow", "13_rakit_parts/ellipse_black.png", cx - 72, artCy + 53, 144, 14, false, 0.5f);
-        art = FitSprite(parent, $"{name}Art", LoadSprite(artPath), cx, artCy, artW, artH, isHero);
+        art = FitSprite(parent, $"{name}Art", LoadSprite(artPath), cx, artCy, artW, artH, false);
         tagBtn = Btn(parent, $"{name}Tag", x + 12, y + 12, tagW, 30, tag, "yellow", 17).GetComponent<OutbreakButton>();
         nameTxts = SvgTextWithShadowPair(parent, $"{name}Name", cx, y + h - 50 + 36, itemName, 30, ColorWhite, "middle");
     }

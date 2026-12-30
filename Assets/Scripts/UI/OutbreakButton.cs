@@ -6,8 +6,9 @@ using TMPro;
 namespace Outbreak.UI
 {
     /// <summary>
-    /// Component attached to Outbreak modular blank buttons.
-    /// Manages dynamic text label (and optional shadow label), hover scale, and 3D lip press feel.
+    /// [OOP: Single Responsibility &amp; Unity Event Interfaces — Materi Minggu 7 &amp; 10 TP304]
+    /// Komponen tombol modular OUTBREAK yang mengimplementasikan interface event pointer Unity
+    /// untuk menangani label dinamis, efek hover, dan animasi tekan tombol 3D.
     /// </summary>
     [RequireComponent(typeof(Button))]
     public class OutbreakButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler

@@ -15,7 +15,7 @@ using Outbreak.UI;
 ///   4. Builds all 5 interactive v13 popups (Select Mission, Daily Reward, Profile + Bg Picker + About Team,
 ///      Survival Guide with 9 views & real gameplay data/controls, and Battlepass Coming Soon).
 /// </summary>
-public static class OutbreakV13SceneUpdater
+public static partial class OutbreakV13SceneUpdater
 {
     private const string Kit = "Assets/UI/OutbreakUI/";
     private const string UndoName = "Outbreak UI Kit v13 Update";
@@ -44,7 +44,15 @@ public static class OutbreakV13SceneUpdater
     };
 
     private static readonly string[] MissionDiffs = { "", "EASY", "NORMAL", "HARD", "EXPERT", "NIGHTMARE" };
-    private static readonly string[] MissionPinIcons = { "", "10_game_art_png/w_knife.png", "10_game_art_png/w_rifle.png", "10_game_art_png/w_katana.png", "10_game_art_png/w_scythe.png", "10_game_art_png/w_skull.png" };
+    private static readonly string[] MissionPinIcons =
+    {
+        "",
+        "19_ikon_misi/png/ikon_misi_1_highway.png",
+        "19_ikon_misi/png/ikon_misi_2_bridge.png",
+        "19_ikon_misi/png/ikon_misi_3_water_tower.png",
+        "19_ikon_misi/png/ikon_misi_4_downtown.png",
+        "19_ikon_misi/png/ikon_misi_5_the_nest.png"
+    };
     private static readonly string[] MissionGuideObjs = { "", "KILL 20 ZOMBIE", "SURVIVE 150 SEC", "DEFEND BARRICADE", "SURVIVE TOXIC FOG", "SLAY MUTANT BOSS" };
     private static readonly string[] MissionGuideTimes = { "", "90 SEC", "150 SEC", "180 SEC", "240 SEC", "300 SEC" };
     private static readonly string[] MissionGuideRewards = { "", "+100", "+300", "+650", "+1400", "+3000" };
@@ -57,7 +65,7 @@ public static class OutbreakV13SceneUpdater
         int changes = 0;
 
         changes += UpdateHeaders(root);
-        changes += UpdateSettingsScreen(root);
+        changes += UpdateSettingsScreen(root, uiManager);
         changes += UpdateMainMenuV13(root, uiManager);
 
         return changes;
@@ -93,17 +101,18 @@ public static class OutbreakV13SceneUpdater
         return changes;
     }
 
-    // 2) Settings screen: hide ABOUT tab (now inside Profile -> About), restore centered SettingsPanel (v13 layer_setting)
-    private static int UpdateSettingsScreen(Transform root)
+    // 2) Settings screen: Comic-Action v2 Dark Gunmetal Panel + Real Graphic Icons + % Readouts + Controls Tray + Reset
+    private static int UpdateSettingsScreen(Transform root, OutbreakUIManager uiManager)
     {
         Transform settings = Find(root, "07_SettingsScreen");
         if (settings == null) return 0;
         int changes = 0;
 
+        // Hide ABOUT tab + yellow hazard strip inside Tabs_Modular
         Transform tabs = settings.Find("Tabs_Modular");
         if (tabs != null)
         {
-            foreach (string nm in new[] { "Tab_ABOUT", "TabLbl_ABOUT", "TabLbl_ABOUT_Shadow" })
+            foreach (string nm in new[] { "Tab_ABOUT", "TabLbl_ABOUT", "TabLbl_ABOUT_Shadow", "HazardStripe", "TabsHazard" })
             {
                 Transform tab = tabs.Find(nm);
                 if (tab != null && tab.gameObject.activeSelf)
@@ -113,36 +122,330 @@ public static class OutbreakV13SceneUpdater
                     changes++;
                 }
             }
+            foreach (Transform ch in tabs)
+            {
+                if (ch.name.IndexOf("Hazard", System.StringComparison.OrdinalIgnoreCase) >= 0 && ch.gameObject.activeSelf)
+                {
+                    Undo.RecordObject(ch.gameObject, UndoName);
+                    ch.gameObject.SetActive(false);
+                    changes++;
+                }
+            }
         }
 
-        // Restore centered panel & faint skulls matching v13 layer_setting.png
+        // Clean background: hide legacy hero showcase and faint skulls
         Transform heroShowcase = settings.Find("SettingsHeroShowcase");
-        if (heroShowcase != null)
-        {
-            Undo.DestroyObjectImmediate(heroShowcase.gameObject);
-            changes++;
-        }
+        if (heroShowcase != null) { Undo.DestroyObjectImmediate(heroShowcase.gameObject); changes++; }
         foreach (string skName in new[] { "BgSkullLeft", "BgSkullRight" })
         {
             Transform sk = settings.Find(skName);
-            if (sk != null && !sk.gameObject.activeSelf)
+            if (sk != null && sk.gameObject.activeSelf)
             {
                 Undo.RecordObject(sk.gameObject, UndoName);
-                sk.gameObject.SetActive(true);
+                sk.gameObject.SetActive(false);
                 changes++;
             }
         }
+
         Transform panel = settings.Find("SettingsPanel");
-        if (panel != null)
+        if (panel == null) return changes;
+
+        RectTransform panelRt = panel.GetComponent<RectTransform>();
+        if (panelRt != null)
         {
-            RectTransform prt = panel.GetComponent<RectTransform>();
-            if (prt != null && prt.anchoredPosition.x > 1050f)
+            Undo.RecordObject(panelRt, UndoName);
+            panelRt.anchorMin = Vector2.zero;
+            panelRt.anchorMax = Vector2.one;
+            panelRt.pivot = new Vector2(0.5f, 0.5f);
+            panelRt.offsetMin = Vector2.zero;
+            panelRt.offsetMax = Vector2.zero;
+        }
+
+        // Destroy previous idempotent v2 decoration layers before re-applying
+        DestroyChildIfExists(panel, "SettingsComicV2_Back");
+        DestroyChildIfExists(panel, "SettingsComicV2_Extras");
+
+        const float px = 390f, py = 212f, pw = 1140f, ph = 736f;
+        float RowY(int i) => py + 98f + i * 94f;
+        float rx = px + 36f, rw = pw - 72f;
+
+        // Swap legacy flat cream BonePanel -> Dark Gunmetal Comic Panel
+        Transform bone = panel.Find("BonePanel");
+        if (bone != null)
+        {
+            Image bi = bone.GetComponent<Image>();
+            RectTransform brt = bone.GetComponent<RectTransform>();
+            if (bi != null)
             {
-                Undo.RecordObject(prt, UndoName);
-                prt.anchoredPosition = new Vector2(960f, prt.anchoredPosition.y);
-                changes++;
+                Sprite darkPanel = Sp("13_rakit_parts/v2_comic_panel_dark.png");
+                if (darkPanel != null) { bi.sprite = darkPanel; bi.type = Image.Type.Simple; bi.color = Color.white; }
+            }
+            if (brt != null) Place(brt, px - 2f, py - 2f, pw + 12f, ph + 12f);
+        }
+
+        // Hide legacy red header & dashed dividers
+        foreach (Transform ch in panel)
+        {
+            if (ch.name.StartsWith("SettingsHead") || ch.name.StartsWith("Divider_"))
+                ch.gameObject.SetActive(false);
+        }
+
+        // Build clean back decoration layer (crimson comic header + 5 dark comic row cards) behind existing controls
+        GameObject backLayer = Group("SettingsComicV2_Back", panel);
+        backLayer.transform.SetSiblingIndex(bone != null ? bone.GetSiblingIndex() + 1 : 0);
+
+        Img(backLayer.transform, "HeaderRedV2", "13_rakit_parts/v2_comic_header_red.png", px + 4f, py + 4f, pw - 8f, 74f);
+        Image gearIc = Img(backLayer.transform, "HeaderGearV2", "10_game_art_png/gear.png", px + 26f, py + 17f, 44f, 44f);
+        gearIc.preserveAspect = true;
+        TextPairBox(backLayer.transform, "HeaderTitleV2", px + 84f, py + 12f, 420f, 56f, "SETTINGS", 42, Color.white, TextAlignmentOptions.MidlineLeft, 28);
+
+        for (int i = 0; i < 5; i++)
+            Img(backLayer.transform, $"RowCardV2_{i}", "13_rakit_parts/v2_comic_row_dark.png", rx - 2f, RowY(i) - 4f, rw + 6f, 84f);
+
+        // Restyle existing 5 row icons & labels in-place (keeps OutbreakUIManager references & localization intact!)
+        string[] rowKeys = { "SFX VOLUME", "MUSIC VOLUME", "FULLSCREEN", "HD GRAPHIC", "LANGUAGE" };
+        string[] rowIcons =
+        {
+            "13_rakit_parts/v2_ic_sfx_on.png",
+            "13_rakit_parts/v2_ic_music.png",
+            "13_rakit_parts/v2_ic_fullscreen.png",
+            "13_rakit_parts/v2_ic_hd.png",
+            "13_rakit_parts/v2_ic_lang.png"
+        };
+        for (int i = 0; i < 5; i++)
+        {
+            float ry = RowY(i);
+            Transform icT = panel.Find($"Icon_{rowKeys[i]}");
+            if (icT != null)
+            {
+                Image icImg = icT.GetComponent<Image>();
+                Sprite icSp = Sp(rowIcons[i]);
+                if (icImg != null && icSp != null) { icImg.sprite = icSp; icImg.preserveAspect = true; icImg.color = Color.white; }
+                Place(icT.GetComponent<RectTransform>(), rx + 14f, ry + 8f, 58f, 58f);
+            }
+            Transform lblT = panel.Find($"Lbl_{rowKeys[i]}");
+            if (lblT != null)
+            {
+                TextMeshProUGUI tmp = lblT.GetComponent<TextMeshProUGUI>();
+                if (tmp != null)
+                {
+                    tmp.color = Color.white;
+                    tmp.fontSize = 30;
+                    tmp.fontStyle = FontStyles.Bold;
+                    tmp.alignment = TextAlignmentOptions.MidlineLeft;
+                }
+                Place(lblT.GetComponent<RectTransform>(), rx + 90f, ry + 10f, 380f, 54f);
             }
         }
+
+        // Reposition & upgrade SFX / MUSIC volume bars + wire live % readouts
+        Sprite segAmber = Sp("13_rakit_parts/v2_comic_seg_amber.png");
+        Sprite segCyan = Sp("13_rakit_parts/v2_comic_seg_cyan.png");
+        Sprite segOff = Sp("13_rakit_parts/v2_comic_seg_off.png");
+        Sprite btnDarkSp = Sp("13_rakit_parts/v2_comic_btn_dark.png");
+        Sprite btnGreenSp = Sp("13_rakit_parts/v2_comic_btn_green.png");
+        Sprite btnRedSp = Sp("13_rakit_parts/v2_comic_btn_red.png");
+
+        float volX = rx + rw - 492f;
+        void LayoutVolume(string grpName, float ry, Sprite onSegSp, int initLit)
+        {
+            Transform grp = panel.Find(grpName);
+            if (grp == null) return;
+            Transform minus = grp.Find("Btn_Minus");
+            Transform minusBar = grp.Find("MinusBar");
+            Transform box = grp.Find("VolumeBox");
+            Transform plus = grp.Find("Btn_Plus");
+            Transform plusIc = grp.Find("PlusIcon");
+
+            if (minus != null)
+            {
+                Place(minus.GetComponent<RectTransform>(), volX, ry + 11f, 56f, 54f);
+                Image mi = minus.GetComponent<Image>();
+                if (mi != null && btnDarkSp != null) { mi.sprite = btnDarkSp; mi.type = Image.Type.Simple; }
+            }
+            if (minusBar != null) Place(minusBar.GetComponent<RectTransform>(), volX + 16f, ry + 33f, 22f, 7f);
+
+            float bx = volX + 66f, bw = 246f;
+            if (box != null) Place(box.GetComponent<RectTransform>(), bx - 4f, ry + 9f, bw + 8f, 58f);
+            float gap = 3f;
+            float segW = (bw - 24f - 9f * gap) / 10f;
+            for (int s = 1; s <= 10; s++)
+            {
+                Transform st = grp.Find($"Seg_{s}");
+                if (st == null) continue;
+                Place(st.GetComponent<RectTransform>(), bx + 12f + (s - 1) * (segW + gap), ry + 20f, segW + 4f, 34f);
+                Image si = st.GetComponent<Image>();
+                if (si != null && onSegSp != null && segOff != null) si.sprite = s <= initLit ? onSegSp : segOff;
+            }
+            if (plus != null)
+            {
+                Place(plus.GetComponent<RectTransform>(), volX + 322f, ry + 11f, 56f, 54f);
+                Image pi = plus.GetComponent<Image>();
+                if (pi != null && btnGreenSp != null) { pi.sprite = btnGreenSp; pi.type = Image.Type.Simple; }
+            }
+            if (plusIc != null) Place(plusIc.GetComponent<RectTransform>(), volX + 339f, ry + 26f, 22f, 22f);
+        }
+
+        LayoutVolume("SfxVolume", RowY(0), segAmber, 7);
+        LayoutVolume("MusicVolume", RowY(1), segCyan, 5);
+
+        // Upgrade FULLSCREEN & HD GRAPHIC switches to bold comic switches
+        Sprite swOn = Sp("13_rakit_parts/v2_comic_switch_on.png");
+        Sprite swOff = Sp("13_rakit_parts/v2_comic_switch_off.png");
+        float swX = rx + rw - 196f;
+        void LayoutSwitch(string swName, float ry)
+        {
+            Transform swT = panel.Find(swName);
+            if (swT != null)
+            {
+                Place(swT.GetComponent<RectTransform>(), swX, ry + 9f, 178f, 58f);
+                Image si = swT.GetComponent<Image>();
+                if (si != null && swOn != null) si.sprite = swOn;
+                OutbreakSwitch swComp = swT.GetComponent<OutbreakSwitch>();
+                if (swComp != null && swOn != null && swOff != null)
+                {
+                    var swSo = new SerializedObject(swComp);
+                    var pOn = swSo.FindProperty("onSprite");
+                    var pOff = swSo.FindProperty("offSprite");
+                    if (pOn != null) pOn.objectReferenceValue = swOn;
+                    if (pOff != null) pOff.objectReferenceValue = swOff;
+                    swSo.ApplyModifiedPropertiesWithoutUndo();
+                }
+            }
+            Transform onL = panel.Find($"{swName}_ON");
+            if (onL != null)
+            {
+                Place(onL.GetComponent<RectTransform>(), swX + 18f, ry + 14f, 84f, 44f);
+                TextMeshProUGUI t = onL.GetComponent<TextMeshProUGUI>();
+                if (t != null) { t.alignment = TextAlignmentOptions.Center; t.fontSize = 24; t.color = Color.white; }
+            }
+            Transform offL = panel.Find($"{swName}_OFF");
+            if (offL != null)
+            {
+                Place(offL.GetComponent<RectTransform>(), swX + 76f, ry + 14f, 84f, 44f);
+                TextMeshProUGUI t = offL.GetComponent<TextMeshProUGUI>();
+                if (t != null) { t.alignment = TextAlignmentOptions.Center; t.fontSize = 24; }
+            }
+        }
+        LayoutSwitch("Switch_FULLSCREEN", RowY(2));
+        LayoutSwitch("Switch_HD GRAPHIC", RowY(3));
+
+        // Reposition Language Selector neatly aligned right on Row 4 (including ArrowLeft, LangLabel, ArrowRight!)
+        Transform langGrp = panel.Find("LanguageSelector");
+        if (langGrp != null)
+        {
+            float ly = RowY(4);
+            float lStart = rx + rw - 332f;
+            Transform prevB = langGrp.Find("Btn_LangPrev");
+            Transform arrL = langGrp.Find("ArrowLeft");
+            Transform valBox = langGrp.Find("LangBox");
+            Transform valTxt = langGrp.Find("LangLabel");
+            Transform nextB = langGrp.Find("Btn_LangNext");
+            Transform arrR = langGrp.Find("ArrowRight");
+            if (prevB != null)
+            {
+                Place(prevB.GetComponent<RectTransform>(), lStart, ly + 11f, 54f, 52f);
+                Image i = prevB.GetComponent<Image>(); if (i != null && btnDarkSp != null) { i.sprite = btnDarkSp; i.type = Image.Type.Simple; }
+            }
+            if (arrL != null) Place(arrL.GetComponent<RectTransform>(), lStart + 15f, ly + 20f, 22f, 32f);
+            if (valBox != null) Place(valBox.GetComponent<RectTransform>(), lStart + 60f, ly + 11f, 192f, 52f);
+            if (valTxt != null)
+            {
+                Place(valTxt.GetComponent<RectTransform>(), lStart + 64f, ly + 11f, 184f, 52f);
+                TextMeshProUGUI lt = valTxt.GetComponent<TextMeshProUGUI>();
+                if (lt != null) { lt.alignment = TextAlignmentOptions.Center; lt.fontSize = 24; }
+            }
+            if (nextB != null)
+            {
+                Place(nextB.GetComponent<RectTransform>(), lStart + 258f, ly + 11f, 54f, 52f);
+                Image i = nextB.GetComponent<Image>(); if (i != null && btnDarkSp != null) { i.sprite = btnDarkSp; i.type = Image.Type.Simple; }
+            }
+            if (arrR != null) Place(arrR.GetComponent<RectTransform>(), lStart + 275f, ly + 20f, 22f, 32f);
+        }
+
+        // Foreground Extras Layer: Live % Readouts + Compact Controls Bar + RESET Button
+        GameObject extras = Group("SettingsComicV2_Extras", panel);
+        TextMeshProUGUI sfxPctTxt = TextBox(extras.transform, "SfxPercentV2", rx + rw - 106f, RowY(0) + 12f, 92f, 50f, "70%", 28, ColGold, TextAlignmentOptions.MidlineRight, 18);
+        TextMeshProUGUI musPctTxt = TextBox(extras.transform, "MusicPercentV2", rx + rw - 106f, RowY(1) + 12f, 92f, 50f, "50%", 28, new Color(0.24f, 0.78f, 1f, 1f), TextAlignmentOptions.MidlineRight, 18);
+
+        // Compact 6-keybind Visual Controls Strip right below LANGUAGE
+        float ctrlY = py + 572f;
+        Img(extras.transform, "ControlsTrayV2", "13_rakit_parts/v2_comic_tray_dark.png", rx, ctrlY, rw, 56f);
+        string[,] kbs = { { "WASD", "MOVE" }, { "CLICK", "SHOOT" }, { "R", "RELOAD" }, { "E", "MEDKIT" }, { "Q", "AMMO" }, { "ESC", "PAUSE" } };
+        float colW = (rw - 36f) / 6f;
+        for (int k = 0; k < 6; k++)
+        {
+            float kx = rx + 20f + k * colW;
+            float kw = kbs[k, 0].Length > 2 ? 64f : 34f;
+            Image kbg = ColorRect(extras.transform, $"KbBg_{k}", kx, ctrlY + 13f, kw, 30f, k == 1 ? new Color(0.84f, 0.14f, 0.18f, 1f) : new Color(0.22f, 0.25f, 0.32f, 1f));
+            TextBox(kbg.transform, "T", 2f, 0f, kw - 4f, 30f, kbs[k, 0], 15, Color.white, TextAlignmentOptions.Center, 10);
+            TextBox(extras.transform, $"KbLbl_{k}", kx + kw + 8f, ctrlY + 13f, colW - kw - 12f, 30f, kbs[k, 1], 16, new Color(0.84f, 0.87f, 0.93f, 1f), TextAlignmentOptions.MidlineLeft, 11);
+        }
+
+        // Functional RESET Button (bottom-left inside panel)
+        float footY = py + 644f;
+        GameObject resetBtn = SpriteBtn(extras.transform, "Btn_ResetSettingsV2", btnDarkSp, rx, footY, 240f, 62f, uiManager != null ? (UnityAction)uiManager.ResetSettingsDefaults : null);
+        TextPairBox(resetBtn.transform, "ResetLbl", 12f, 6f, 216f, 48f, "RESET", 24, Color.white, TextAlignmentOptions.Center, 16);
+
+        // Functional REPLAY TUTORIAL Button (bottom-center between RESET and QUIT GAME!)
+        Sprite btnGoldSp = Sp("13_rakit_parts/v2_comic_btn_gold.png");
+        GameObject tutBtn = SpriteBtn(extras.transform, "Btn_ReplayTutorialV2", btnGoldSp ?? btnDarkSp, rx + 264f, footY, 340f, 62f, uiManager != null ? (UnityAction)uiManager.ReplayTutorial : null);
+        Image tutIc = Img(tutBtn.transform, "TutPlayIc", "06_icons_ui/png/uiicon_play.png", 24f, 16f, 26f, 28f);
+        tutIc.preserveAspect = true;
+        tutIc.color = ColInk;
+        TextBox(tutBtn.transform, "TutLbl", 56f, 6f, 268f, 48f, "REPLAY TUTORIAL", 22, ColInk, TextAlignmentOptions.Center, 14);
+
+        // Reposition & restyle existing QUIT GAME button cleanly to bottom-right inside panel
+        float qx = rx + rw - 324f;
+        Transform quitBtn = panel.Find("Btn_QUIT_GAME");
+        if (quitBtn != null)
+        {
+            Place(quitBtn.GetComponent<RectTransform>(), qx, footY - 2f, 324f, 66f);
+            Image qi = quitBtn.GetComponent<Image>();
+            if (qi != null && btnRedSp != null) { qi.sprite = btnRedSp; qi.type = Image.Type.Simple; }
+            Button qb = quitBtn.GetComponent<Button>();
+            if (qb != null) qb.transition = Selectable.Transition.ColorTint;
+        }
+        Transform quitIc = panel.Find("QuitIcon");
+        if (quitIc != null)
+        {
+            Image qii = quitIc.GetComponent<Image>();
+            Sprite pwSp = Sp("13_rakit_parts/v2_ic_power.png");
+            if (qii != null && pwSp != null) { qii.sprite = pwSp; qii.preserveAspect = true; }
+            Place(quitIc.GetComponent<RectTransform>(), qx + 28f, footY + 12f, 36f, 36f);
+        }
+        foreach (string qn in new[] { "QuitLabel", "QuitLabel_Shadow" })
+        {
+            Transform qt = panel.Find(qn);
+            if (qt == null) continue;
+            float off = qn.EndsWith("_Shadow") ? 2.5f : 0f;
+            Place(qt.GetComponent<RectTransform>(), qx + 74f + off, footY + 8f + off, 212f, 46f);
+            TextMeshProUGUI tmp = qt.GetComponent<TextMeshProUGUI>();
+            if (tmp != null) { tmp.fontSize = 25; tmp.alignment = TextAlignmentOptions.MidlineLeft; }
+        }
+
+        // Wire new Settings % texts & comic icons onto OutbreakUIManager
+        if (uiManager != null)
+        {
+            var uso = new SerializedObject(uiManager);
+            var pSfxOn = uso.FindProperty("volumeSegmentOnSprite");
+            var pMusOn = uso.FindProperty("musicVolumeSegmentOnSprite");
+            var pSegOff = uso.FindProperty("volumeSegmentOffSprite");
+            var pSfxPct = uso.FindProperty("sfxVolumePercentText");
+            var pMusPct = uso.FindProperty("musicVolumePercentText");
+            var pSndOn = uso.FindProperty("soundOnChipSprite");
+            var pSndOff = uso.FindProperty("soundOffChipSprite");
+            if (pSfxOn != null && segAmber != null) pSfxOn.objectReferenceValue = segAmber;
+            if (pMusOn != null && segCyan != null) pMusOn.objectReferenceValue = segCyan;
+            if (pSegOff != null && segOff != null) pSegOff.objectReferenceValue = segOff;
+            if (pSfxPct != null) pSfxPct.objectReferenceValue = sfxPctTxt;
+            if (pMusPct != null) pMusPct.objectReferenceValue = musPctTxt;
+            if (pSndOn != null) pSndOn.objectReferenceValue = Sp("13_rakit_parts/v2_ic_sfx_on.png");
+            if (pSndOff != null) pSndOff.objectReferenceValue = Sp("13_rakit_parts/v2_ic_sfx_off.png");
+            uso.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        changes++;
         return changes;
     }
 
@@ -237,20 +540,118 @@ public static class OutbreakV13SceneUpdater
                     while (b.onClick.GetPersistentEventCount() > 0) UnityEventTools.RemovePersistentListener(b.onClick, 0);
                     UnityEventTools.AddPersistentListener(b.onClick, openPinActions[n]);
                 }
+
+                // Upgrade map pin weapon icon size to showcase our approved 5 Studio Comic Mission Badges cleanly!
+                Transform hexT = pin.Find("PinHex");
+                Transform weapT = pin.Find("WeaponIcon");
+                if (hexT != null && weapT != null)
+                {
+                    Image wi = weapT.GetComponent<Image>();
+                    Sprite badgeSp = Sp(MissionPinIcons[n]);
+                    if (wi != null && badgeSp != null)
+                    {
+                        wi.sprite = badgeSp;
+                        wi.preserveAspect = true;
+                        wi.color = Color.white;
+                    }
+                    RectTransform hrt = hexT.GetComponent<RectTransform>();
+                    RectTransform wrt = weapT.GetComponent<RectTransform>();
+                    if (hrt != null && wrt != null)
+                    {
+                        wrt.anchoredPosition = hrt.anchoredPosition + new Vector2(0f, 10f);
+                        wrt.sizeDelta = new Vector2(88f, 88f);
+                    }
+
+                    // Upgrade PlayGlow on each Mission Pin with live 60fps Sonar Pulse waves!
+                    Transform glowT = pin.Find("PlayGlow");
+                    if (glowT != null && hrt != null)
+                    {
+                        glowT.SetSiblingIndex(0);
+                        RectTransform grt = glowT.GetComponent<RectTransform>();
+                        if (grt != null)
+                        {
+                            grt.anchoredPosition = hrt.anchoredPosition + new Vector2(0f, 10f);
+                            grt.sizeDelta = new Vector2(268f, 268f);
+                            grt.localScale = Vector3.one;
+                        }
+                        Image gImg = glowT.GetComponent<Image>();
+                        Sprite sonarGlowSp = Sp("13_rakit_parts/pin_sonar_glow.png");
+                        Sprite sonarRingSp = Sp("13_rakit_parts/pin_sonar_ring.png");
+                        if (gImg != null && sonarGlowSp != null)
+                        {
+                            gImg.sprite = sonarGlowSp;
+                            gImg.preserveAspect = true;
+                            gImg.raycastTarget = false;
+                        }
+
+                        var rings = new Image[2];
+                        string[] ringNames = { "SonarRing_A", "SonarRing_B" };
+                        for (int r = 0; r < ringNames.Length; r++)
+                        {
+                            Transform oldR = glowT.Find(ringNames[r]);
+                            if (oldR != null) Object.DestroyImmediate(oldR.gameObject);
+                            GameObject rObj = new GameObject(ringNames[r], typeof(RectTransform), typeof(Image));
+                            rObj.transform.SetParent(glowT, false);
+                            RectTransform rrt = rObj.GetComponent<RectTransform>();
+                            rrt.anchorMin = Vector2.zero;
+                            rrt.anchorMax = Vector2.one;
+                            rrt.offsetMin = Vector2.zero;
+                            rrt.offsetMax = Vector2.zero;
+                            rrt.pivot = new Vector2(0.5f, 0.5f);
+                            Image rImg = rObj.GetComponent<Image>();
+                            if (sonarRingSp != null) rImg.sprite = sonarRingSp;
+                            rImg.preserveAspect = true;
+                            rImg.raycastTarget = false;
+                            rings[r] = rImg;
+                        }
+
+                        OutbreakPinSonarAnimator anim = glowT.GetComponent<OutbreakPinSonarAnimator>()
+                            ?? glowT.gameObject.AddComponent<OutbreakPinSonarAnimator>();
+                        Undo.RecordObject(anim, UndoName);
+                        anim.Setup(gImg, rings, MissionColors[n]);
+                        EditorUtility.SetDirty(anim);
+                    }
+                }
             }
             changes++;
         }
 
-        // Rebuild V13_LobbyRoot and V13_PopupsRoot cleanly (100% idempotent)
+        // Fix Mission 1 legacy conditionText ("90 SEC • BRIDGE ZONE" -> "90 SEC • HIGHWAY ZONE")
+        if (uiManager != null)
+        {
+            var uSo = new SerializedObject(uiManager);
+            var pinsArr = uSo.FindProperty("missionPins");
+            if (pinsArr != null && pinsArr.isArray)
+            {
+                for (int i = 0; i < pinsArr.arraySize; i++)
+                {
+                    var el = pinsArr.GetArrayElementAtIndex(i);
+                    var numP = el.FindPropertyRelative("missionNumber");
+                    var condP = el.FindPropertyRelative("conditionText");
+                    if (numP != null && numP.intValue == 1 && condP != null && condP.stringValue.Contains("BRIDGE"))
+                    {
+                        condP.stringValue = "90 SEC • HIGHWAY ZONE";
+                        uSo.ApplyModifiedPropertiesWithoutUndo();
+                    }
+                }
+            }
+        }
+
+        // Rebuild V13_LobbyRoot, V13_TopOverlay, and V13_PopupsRoot cleanly (100% idempotent)
         DestroyChildIfExists(menu, "V13_LobbyRoot");
+        DestroyChildIfExists(menu, "V13_TopOverlay");
         DestroyChildIfExists(menu, "V13_PopupsRoot");
 
         GameObject lobbyRoot = Group("V13_LobbyRoot", menu);
         Undo.RegisterCreatedObjectUndo(lobbyRoot, UndoName);
 
-        // Keep Header_Modular above V13_LobbyRoot, and V13_PopupsRoot above Header_Modular (so popups dim header cleanly)
+        // Keep Header_Modular above V13_LobbyRoot, V13_TopOverlay above Header_Modular, and V13_PopupsRoot on very top!
         Transform header = menu.Find("Header_Modular");
         if (header != null) header.SetAsLastSibling();
+
+        GameObject topOverlay = Group("V13_TopOverlay", menu);
+        Undo.RegisterCreatedObjectUndo(topOverlay, UndoName);
+        topOverlay.transform.SetAsLastSibling();
 
         GameObject popupsRoot = Group("V13_PopupsRoot", menu);
         Undo.RegisterCreatedObjectUndo(popupsRoot, UndoName);
@@ -264,6 +665,22 @@ public static class OutbreakV13SceneUpdater
         so.FindProperty("starEmptySprite").objectReferenceValue = Sp("06_icons_ui/png/star_empty.png");
         so.FindProperty("mapCitySprite").objectReferenceValue = Sp("02_background/bg_game.jpg");
         so.FindProperty("mapDuskSprite").objectReferenceValue = Sp("02_background/bg_game2.jpg");
+        SetSpriteArray(so, "missionMapSprites", new[]
+        {
+            "02_background/bg_game.jpg",
+            "02_background/bg_game2.jpg",
+            "02_background/bg_game3.jpg",
+            "02_background/bg_game4.jpg",
+            "02_background/bg_game5.jpg"
+        });
+        SetSpriteArray(so, "missionBadgeSprites", new[]
+        {
+            "19_ikon_misi/png/ikon_misi_1_highway.png",
+            "19_ikon_misi/png/ikon_misi_2_bridge.png",
+            "19_ikon_misi/png/ikon_misi_3_water_tower.png",
+            "19_ikon_misi/png/ikon_misi_4_downtown.png",
+            "19_ikon_misi/png/ikon_misi_5_the_nest.png"
+        });
         SetSpriteArray(so, "pinHexUnlockedSprites", new[]
         {
             "13_rakit_parts/pin_hex_1.png", "13_rakit_parts/pin_hex_2.png", "13_rakit_parts/pin_hex_3.png",
@@ -280,15 +697,16 @@ public static class OutbreakV13SceneUpdater
         });
         SetSpriteArray(so, "gunSilhouetteSprites", new[]
         {
-            "17_senjata/png/sil_lucky.png", "17_senjata/png/sil_hazmat.png", "17_senjata/png/sil_butcher.png"
+            "17_senjata/png/sil_lucky.png", "17_senjata/png/sil_hazmat.png", "17_senjata/png/sil_butcher.png",
+            "17_senjata/png/sil_viper.png", "17_senjata/png/sil_vulcan.png"
         });
-        so.FindProperty("btnGreenNormalSprite").objectReferenceValue = Sp("15_button_states/png/btn_green_L_normal_blank.png");
-        so.FindProperty("btnDarkDisabledSprite").objectReferenceValue = Sp("15_button_states/png/btn_dark_L_disabled_blank.png");
+        so.FindProperty("btnGreenNormalSprite").objectReferenceValue = Sp("13_rakit_parts/v2_comic_btn_green.png") ?? Sp("15_button_states/png/btn_green_L_normal_blank.png");
+        so.FindProperty("btnDarkDisabledSprite").objectReferenceValue = Sp("13_rakit_parts/v2_comic_btn_dark.png") ?? Sp("15_button_states/png/btn_dark_L_disabled_blank.png");
         so.FindProperty("tabActiveSprite").objectReferenceValue = Sp("04_buttons/png/tab_active_blank.png");
         so.FindProperty("tabInactiveSprite").objectReferenceValue = Sp("04_buttons/png/tab_inactive_blank.png");
 
-        // Build Lobby + all 5 Popups
-        BuildLobby(lobbyRoot.transform, uiManager, ctrl, so);
+        // Build Lobby + Top Star Pill Overlay + all 5 Popups
+        BuildLobby(lobbyRoot.transform, topOverlay.transform, uiManager, ctrl, so);
 
         Image dimmer = ColorRect(popupsRoot.transform, "PopupDimmer", 0f, 0f, 1920f, 1080f, new Color(0f, 0f, 0f, 0.66f));
         dimmer.raycastTarget = true;
@@ -298,8 +716,8 @@ public static class OutbreakV13SceneUpdater
         BuildMissionSelectPopup(popupsRoot.transform, ctrl, so);
         BuildDailyPopup(popupsRoot.transform, ctrl, so);
         BuildProfilePopup(popupsRoot.transform, uiManager, ctrl, so);
-        BuildGuidePopup(popupsRoot.transform, ctrl, so);
-        BuildBattlepassPopup(popupsRoot.transform, ctrl, so);
+        BuildGuidePopup(popupsRoot.transform, uiManager, ctrl, so);
+        BuildEventsHubPopup(popupsRoot.transform, uiManager, ctrl, so);
 
         so.ApplyModifiedPropertiesWithoutUndo();
         EditorUtility.SetDirty(ctrl);
@@ -313,175 +731,209 @@ public static class OutbreakV13SceneUpdater
         return changes;
     }
 
-    // ===================== BUILD: V13 LOBBY =====================
+    // ===================== BUILD: COMIC-ACTION V2 LOBBY =====================
 
-    private static void BuildLobby(Transform parent, OutbreakUIManager uiManager, OutbreakMenuV13Controller ctrl, SerializedObject so)
+    private static void BuildLobby(Transform parent, Transform topOverlay, OutbreakUIManager uiManager, OutbreakMenuV13Controller ctrl, SerializedObject so)
     {
-        // --- Left Column: PROFILE (340x112) + 2x3 Tile Grid (158x158) ---
+        // Top header stays clean — Star Progress Bar lives underneath the bottom Loadout Tray (per user request!)
+        so.FindProperty("topStarsText").objectReferenceValue = null;
+
+        // --- Left Column: Authentic OUTBREAK Comic-Action v2 Sidebar (PROFILE -> 2x2 v2 Comic Squares HEROES/DAILY/SHOP/GUIDE -> Slim EVENTS Bar!) ---
         GameObject left = Group("MenuLeftV13", parent);
-        float lx = 52f, ly = 166f, ts = 158f, tgx = 24f, tgy = 34f, profW = ts * 2f + tgx, profH = 112f;
+        float lx = 26f, ly = 160f, ts = 152f, tgx = 12f, tgy = 14f, profW = ts * 2f + tgx, profH = 100f;
 
-        // PROFILE button
-        GameObject profBtn = SpriteBtn(left.transform, "Btn_ProfileV13", Sp("05_panels_cards/png/menu_profile_button_blank.png"), lx - 6f, ly - 6f, profW + 24f, profH + 24f, ctrl.OpenProfileOverview);
-        // Survivor Skull Emblem avatar cleanly covering the baked hero inside the left octagonal frame
-        Img(profBtn.transform, "ProfileAvatar", "16_popups/png/profile_avatar_emblem.png", 33f, 28f, 65f, 62f);
-        TextPairBox(profBtn.transform, "ProfileLabel", 122f, 24f, 210f, 44f, "PROFILE", 36, Color.white, TextAlignmentOptions.MidlineLeft, 22);
-        // Cover baked "★ 5 / 15" in menu_profile_button_blank.png so only live star counter renders
-        ColorRect(profBtn.transform, "ProfileStarsCover", 120f, 68f, 114f, 36f, new Color(0.125f, 0.125f, 0.137f, 1f));
-        Image pStar = Img(profBtn.transform, "ProfileStarIcon", "06_icons_ui/png/star_filled.png", 124f, 70f, 24f, 24f);
-        pStar.preserveAspect = true;
-        TextMeshProUGUI profStarsTxt = TextBox(profBtn.transform, "ProfileStarsVal", 154f, 68f, 160f, 28f, "0 / 15", 22, ColGold, TextAlignmentOptions.MidlineLeft, 16);
+        // 1) Top PROFILE Comic Card (authentic v2_comic_panel_dark + crimson left stripe)
+        GameObject profBtn = SpriteBtn(left.transform, "Btn_ProfileV13", Sp("13_rakit_parts/v2_comic_panel_dark.png"), lx - 2f, ly - 2f, profW + 8f, profH + 8f, ctrl.OpenProfileOverview);
+        ColorRect(profBtn.transform, "ProfileRedStripe", 4f, 6f, 8f, profH - 12f, ColDarah);
+        ColorRect(profBtn.transform, "ProfileAvFrame", 20f, 14f, 72f, 72f, ColInk);
+        Img(profBtn.transform, "ProfileAvatar", "16_popups/png/profile_avatar_emblem.png", 23f, 17f, 66f, 66f);
+        TextPairBox(profBtn.transform, "ProfileLabel", 106f, 12f, 152f, 36f, "PROFILE", 28, Color.white, TextAlignmentOptions.MidlineLeft, 18);
+
+        // 8-segment golden campaign progress bar inside Profile card
+        var profSegs = new Image[8];
+        for (int s = 0; s < 8; s++)
+            profSegs[s] = ColorRect(profBtn.transform, $"ProfSeg_{s}", 108f + s * 16f, 56f, 13f, 18f, ColSegOff);
+        AssignArray(so.FindProperty("profileStarSegs"), profSegs);
+
+        TextMeshProUGUI profStarsTxt = TextBox(profBtn.transform, "ProfileStarsVal", 240f, 50f, 68f, 28f, "0/15", 17, ColGold, TextAlignmentOptions.MidlineLeft, 12);
         so.FindProperty("profileBtnStarsText").objectReferenceValue = profStarsTxt;
-        Keycap(left.transform, "Key_P", lx - 12f, ly - 14f, 44f, 42f, "P", 24);
+        Image pKeyBg = ColorRect(profBtn.transform, "Key_P", profW - 38f, 10f, 28f, 24f, ColDarah);
+        TextBox(pKeyBg.transform, "T", 0f, 0f, 28f, 24f, "P", 14, Color.white, TextAlignmentOptions.Center, 10);
 
-        float gy = ly + profH + tgy;
+        float gy = ly + profH + 16f;
         float ColX(int c) => lx + c * (ts + tgx);
         float RowY(int r) => gy + r * (ts + tgy);
 
-        // (0,0) HEROES (red, H) — uses hero_run.png flipped so ApplyHeroRoster keeps it synced!
-        GameObject tHeroes = BuildMenuTile(left.transform, "Tile_HEROES", ColX(0), RowY(0), ts, "red", "HEROES", "H", 28, uiManager.NavToHeroes);
-        Image hArt = Img(tHeroes.transform, "TileHeroArt", "10_game_art_png/hero_run.png", 16f, 18f, ts - 12f, 96f, true);
+        // 2) Authentic OUTBREAK Comic-Action v2 2x2 Square Tiles (sharp black ink frames + solid colored bottom ribbons + Flat 2D Comic Icons!)
+        // (0,0) HEROES (red, H) — Iconic Flat 2D Tactical Red Helmet!
+        GameObject tHeroes = BuildMenuTile(left.transform, "Tile_HEROES", ColX(0), RowY(0), ts, "red", "HEROES", "H", 21, uiManager.NavToHeroes);
+        Image hArt = Img(tHeroes.transform, "TileHeroIconV3", "06_icons_ui/png/icon_lobby_heroes_helmet.png", (ts + 8f) * 0.5f - 46f, 12f, 92f, 92f);
         hArt.preserveAspect = true;
+        so.FindProperty("tileGunArt").objectReferenceValue = null;
 
-        // (1,0) GUNS (red, G)
-        GameObject tGuns = BuildMenuTile(left.transform, "Tile_GUNS", ColX(1), RowY(0), ts, "red", "GUNS", "G", 28, uiManager.NavToGuns);
-        Image gArt = FitImg(tGuns.transform, "TileGunArt", Sp("17_senjata/png/gun_lucky.png"), (ts + 22f) * 0.5f, 74f, 122f, 76f);
-        so.FindProperty("tileGunArt").objectReferenceValue = gArt;
-
-        // (0,1) DAILY (green, R, military supply crate + red "!" badge)
-        GameObject tDaily = BuildMenuTile(left.transform, "Tile_DAILY", ColX(0), RowY(1), ts, "green", "DAILY", "R", 28, ctrl.OpenDailyPopup);
-        Image dArt = Img(tDaily.transform, "TileDailyArt", "06_icons_ui/png/art_daily_supply_crate.png", (ts + 22f) * 0.5f - 48f, 22f, 96f, 96f);
+        // (1,0) DAILY (green, R + yellow NEW badge) — Flat 2D Glowing Military Supply Crate!
+        GameObject tDaily = BuildMenuTile(left.transform, "Tile_DAILY", ColX(1), RowY(0), ts, "green", "DAILY", "R", 21, ctrl.OpenDailyPopup);
+        Image dArt = Img(tDaily.transform, "TileDailyArt", "06_icons_ui/png/art_daily_supply_crate.png", (ts + 8f) * 0.5f - 46f, 12f, 92f, 92f);
         dArt.preserveAspect = true;
         GameObject dailyBadge = Group("TileDailyAlertBadge", left.transform);
-        Img(dailyBadge.transform, "Dot", "13_rakit_parts/badge_red_20.png", ColX(0) + ts - 22f, RowY(1) - 14f, 40f, 40f);
-        TextBox(dailyBadge.transform, "Excl", ColX(0) + ts - 22f, RowY(1) - 14f, 40f, 40f, "!", 24, Color.white, TextAlignmentOptions.Center, 18);
+        ColorRect(dailyBadge.transform, "DotOut", ColX(1) + ts - 60f, RowY(0) + 6f, 54f, 24f, ColInk);
+        ColorRect(dailyBadge.transform, "Dot", ColX(1) + ts - 58f, RowY(0) + 8f, 50f, 20f, ColGold);
+        TextBox(dailyBadge.transform, "Excl", ColX(1) + ts - 58f, RowY(0) + 8f, 50f, 20f, "NEW", 13, ColInk, TextAlignmentOptions.Center, 9);
         so.FindProperty("tileDailyAlertBadge").objectReferenceValue = dailyBadge;
 
-        // (1,1) SHOP (yellow, B) — big bold medkit + ammo matching menu_tile_shop_158.png (compensating 260x200 sprite padding)
-        GameObject tShop = BuildMenuTile(left.transform, "Tile_SHOP", ColX(1), RowY(1), ts, "yellow", "SHOP", "B", 28, uiManager.NavToShop);
-        Img(tShop.transform, "TileShopShadow", "13_rakit_parts/ellipse_black.png", 20f, 96f, 140f, 24f, false, 0.55f);
-        Image sAmmo = Img(tShop.transform, "TileShopAmmo", "13_shop_komponen/png/artitem_ammo_x1.png", 60f, 14f, 126f, 98f);
-        sAmmo.preserveAspect = true;
-        Image sMed = Img(tShop.transform, "TileShopMedkit", "13_shop_komponen/png/artitem_medkit_x1.png", -8f, 20f, 144f, 112f);
-        sMed.preserveAspect = true;
+        // (0,1) SHOP (gold, B) — Flat 2D Tactical Supply Backpack (Medkit + Cash)!
+        GameObject tShop = BuildMenuTile(left.transform, "Tile_SHOP", ColX(0), RowY(1), ts, "gold", "SHOP", "B", 21, uiManager.NavToShop);
+        Image sPack = Img(tShop.transform, "TileShopPackV3", "06_icons_ui/png/icon_lobby_shop_pack.png", (ts + 8f) * 0.5f - 46f, 12f, 92f, 92f);
+        sPack.preserveAspect = true;
 
-        // (0,2) GUIDE (blue, F1)
-        GameObject tGuide = BuildMenuTile(left.transform, "Tile_GUIDE", ColX(0), RowY(2), ts, "blue", "GUIDE", "F1", 28, ctrl.OpenGuideHome);
-        Image gdArt = Img(tGuide.transform, "TileGuideArt", "06_icons_ui/png/art_guide_book.png", (ts + 22f) * 0.5f - 46f, 24f, 92f, 92f);
+        // (1,1) GUIDE (blue, F1) — Flat 2D Blue Biohazard Survival Manual!
+        GameObject tGuide = BuildMenuTile(left.transform, "Tile_GUIDE", ColX(1), RowY(1), ts, "blue", "GUIDE", "F1", 21, ctrl.OpenGuideHome);
+        Image gdArt = Img(tGuide.transform, "TileGuideArt", "06_icons_ui/png/art_guide_book.png", (ts + 8f) * 0.5f - 44f, 14f, 88f, 88f);
         gdArt.preserveAspect = true;
 
-        // (1,2) BATTLE PASS (dark dimmed + SOON tag)
-        GameObject tPass = BuildMenuTile(left.transform, "Tile_BATTLEPASS", ColX(1), RowY(2), ts, "dark", "BATTLE\nPASS", null, 22, ctrl.OpenBattlepassPopup, true);
-        Image bpArt = Img(tPass.transform, "TilePassArt", "06_icons_ui/png/art_battlepass_badge.png", (ts + 22f) * 0.5f - 39f, 22f, 78f, 78f, false, 0.48f);
+        // 3) Bottom Slim Wide EVENTS Bar (replaces BATTLEPASS SOON with live interactive 3-Minigame Events Hub + [V] hotkey!)
+        float passY = RowY(2);
+        float passH = 78f;
+        GameObject tPass = SpriteBtn(left.transform, "Tile_EVENTS", Sp("13_rakit_parts/v2_comic_panel_dark.png"), lx - 2f, passY - 2f, profW + 8f, passH + 8f, ctrl.OpenEventsPopup);
+        ColorRect(tPass.transform, "PassGoldStripe", 6f, 8f, 7f, passH - 16f, ColGold);
+        Image bpArt = Img(tPass.transform, "TileEventsArt", "06_icons_ui/png/art_battlepass_badge.png", 24f, 16f, 50f, 50f);
         bpArt.preserveAspect = true;
-        // Yellow SOON tag top-right
-        TagBox(left.transform, "Tag_SOON", ColX(1) + ts - 74f, RowY(2) - 12f, 82f, 30f, "SOON", "yellow", 16);
+        TextPairBox(tPass.transform, "TileLabel", 84f, 10f, 148f, 32f, "EVENTS", 24, Color.white, TextAlignmentOptions.MidlineLeft, 16);
+        TextBox(tPass.transform, "TileSub", 84f, 42f, 148f, 22f, "3 MINIGAMES", 12, ColGold, TextAlignmentOptions.MidlineLeft, 9);
+        ColorRect(tPass.transform, "Tag_LIVE_Out", profW - 80f, 24f, 68f, 30f, ColInk);
+        ColorRect(tPass.transform, "Tag_LIVE",     profW - 78f, 26f, 64f, 26f, new Color(0.34f, 0.79f, 0.15f, 1f));
+        TextBox(tPass.transform,   "Tag_LIVE_Txt", profW - 78f, 26f, 64f, 26f, "LIVE!", 14, ColInk, TextAlignmentOptions.Center, 10);
+        Image vKeyBg = ColorRect(tPass.transform, "Key_V", 18f, 6f, 20f, 18f, new Color(0.10f, 0.12f, 0.17f, 0.92f));
+        TextBox(vKeyBg.transform, "T", 0f, 0f, 20f, 18f, "V", 11, Color.white, TextAlignmentOptions.Center, 8);
 
-        // --- Bottom Center: 4 Loadout Hotbar Slots + Star Progress Bar ---
+        // --- Bottom Center: Floating 4-Slot Comic Loadout Tray + Classic Star Progress Bar underneath! ---
         GameObject bot = Group("BottomCenterV13", parent);
-        float sw = 136f, sh = 118f, sgap = 22f;
-        float x0 = 960f - (4f * sw + 3f * sgap) * 0.5f;
-        float sy = 904f;
+        float trayX = 486f, trayY = 890f, trayW = 796f, trayH = 122f;
+        Img(bot.transform, "LoadoutTrayBgV2", "13_rakit_parts/v2_comic_panel_dark.png", trayX - 2f, trayY - 2f, trayW + 10f, trayH + 10f);
 
-        // Slot 0: HERO (hero_run.png flipped -> synced by ApplyHeroRoster!)
-        GameObject s0 = BuildHotbarSlot(bot.transform, "Slot_Hero", x0, sy, sw, sh, "HERO", true, "ALEKK", uiManager.NavToHeroes, out TextMeshProUGUI hbHeroNm);
-        Image hbHeroArt = Img(s0.transform, "HotbarHeroArt", "10_game_art_png/hero_run.png", 14f, 16f, sw - 12f, 68f, true);
+        float sw = 180f, sh = 98f, sgap = 14f;
+        float x0 = trayX + 16f;
+        float sy = trayY + 12f;
+
+        // Slot 0: HERO
+        GameObject s0 = BuildHotbarSlot(bot.transform, "Slot_Hero", x0, sy, sw, sh, "HERO", new Color(0.89f, 0.15f, 0.19f, 1f), "ALEKK", uiManager.NavToHeroes, out TextMeshProUGUI hbHeroNm, out TextMeshProUGUI hbHeroTag);
+        Image hbHeroArt = Img(s0.transform, "HotbarHeroArt", "10_game_art_png/hero_run.png", 10f, 28f, 70f, 64f, false);
         hbHeroArt.preserveAspect = true;
+        so.FindProperty("hotbarHeroTagText").objectReferenceValue = hbHeroTag;
         so.FindProperty("hotbarHeroNameText").objectReferenceValue = hbHeroNm;
 
-        // Slot 1: GUN
-        GameObject s1 = BuildHotbarSlot(bot.transform, "Slot_Gun", x0 + (sw + sgap), sy, sw, sh, "GUN", true, "LUCKY", uiManager.NavToGuns, out TextMeshProUGUI hbGunNm);
-        Image hbGunArt = FitImg(s1.transform, "HotbarGunArt", Sp("17_senjata/png/gun_lucky.png"), (sw + 20f) * 0.5f, 54f, 108f, 56f);
+        // Slot 1: SIGNATURE WEAPON (opens unified HEROES screen!)
+        GameObject s1 = BuildHotbarSlot(bot.transform, "Slot_Gun", x0 + (sw + sgap), sy, sw, sh, "WEAPON", new Color(0.96f, 0.70f, 0.14f, 1f), "CRIMSON AXE", uiManager.NavToHeroes, out TextMeshProUGUI hbGunNm, out _);
+        Image hbGunArt = FitImg(s1.transform, "HotbarGunArt", Sp("17_senjata/png/gun_lucky.png"), 50f, 62f, 80f, 50f);
         so.FindProperty("hotbarGunArt").objectReferenceValue = hbGunArt;
         so.FindProperty("hotbarGunNameText").objectReferenceValue = hbGunNm;
 
         // Slot 2: MEDKIT (E)
-        GameObject s2 = BuildHotbarSlot(bot.transform, "Slot_Medkit", x0 + 2f * (sw + sgap), sy, sw, sh, "ITEM", false, "MEDKIT", uiManager.NavToShop, out _);
-        Image hbMedArt = Img(s2.transform, "HotbarMedArt", "13_shop_komponen/png/artitem_medkit_x1.png", (sw + 20f) * 0.5f - 34f, 18f, 68f, 68f);
+        GameObject s2 = BuildHotbarSlot(bot.transform, "Slot_Medkit", x0 + 2f * (sw + sgap), sy, sw, sh, "MEDKIT", new Color(0.91f, 0.21f, 0.24f, 1f), "x10", uiManager.NavToShop, out TextMeshProUGUI hbMedCnt, out _);
+        Image hbMedArt = Img(s2.transform, "HotbarMedArt", "13_shop_komponen/png/artitem_medkit_single.png", 12f, 30f, 62f, 60f);
         hbMedArt.preserveAspect = true;
-        Img(bot.transform, "MedCountDot", "13_rakit_parts/badge_red_20.png", x0 + 2f * (sw + sgap) + sw - 22f, sy - 10f, 36f, 36f);
-        so.FindProperty("hotbarMedkitCountText").objectReferenceValue = TextBox(bot.transform, "MedCountTxt", x0 + 2f * (sw + sgap) + sw - 22f, sy - 10f, 36f, 36f, "2", 20, Color.white, TextAlignmentOptions.Center, 14);
-        Keycap(bot.transform, "HotbarKey_E", x0 + 2f * (sw + sgap) + sw - 28f, sy + sh - 26f, 36f, 34f, "E", 19);
+        so.FindProperty("hotbarMedkitCountText").objectReferenceValue = hbMedCnt;
+        Image keyE = ColorRect(s2.transform, "HotbarKey_E", sw - 32f, sh - 26f, 24f, 22f, ColInk);
+        TextBox(keyE.transform, "T", 0f, 0f, 24f, 22f, "E", 13, Color.white, TextAlignmentOptions.Center, 9);
 
         // Slot 3: AMMO (Q)
-        GameObject s3 = BuildHotbarSlot(bot.transform, "Slot_Ammo", x0 + 3f * (sw + sgap), sy, sw, sh, "ITEM", false, "AMMO", uiManager.NavToShop, out _);
-        Image hbAmmoArt = Img(s3.transform, "HotbarAmmoArt", "13_shop_komponen/png/artitem_ammo_x1.png", (sw + 20f) * 0.5f - 34f, 18f, 68f, 68f);
+        GameObject s3 = BuildHotbarSlot(bot.transform, "Slot_Ammo", x0 + 3f * (sw + sgap), sy, sw, sh, "AMMO", new Color(0.97f, 0.73f, 0.14f, 1f), "x10", uiManager.NavToShop, out TextMeshProUGUI hbAmmoCnt, out _);
+        Image hbAmmoArt = Img(s3.transform, "HotbarAmmoArt", "13_shop_komponen/png/artitem_ammobox_single.png", 12f, 30f, 62f, 60f);
         hbAmmoArt.preserveAspect = true;
-        Img(bot.transform, "AmmoCountDot", "13_rakit_parts/badge_red_20.png", x0 + 3f * (sw + sgap) + sw - 22f, sy - 10f, 36f, 36f);
-        so.FindProperty("hotbarAmmoCountText").objectReferenceValue = TextBox(bot.transform, "AmmoCountTxt", x0 + 3f * (sw + sgap) + sw - 22f, sy - 10f, 36f, 36f, "1", 20, Color.white, TextAlignmentOptions.Center, 14);
-        Keycap(bot.transform, "HotbarKey_Q", x0 + 3f * (sw + sgap) + sw - 28f, sy + sh - 26f, 36f, 34f, "Q", 19);
+        so.FindProperty("hotbarAmmoCountText").objectReferenceValue = hbAmmoCnt;
+        Image keyQ = ColorRect(s3.transform, "HotbarKey_Q", sw - 32f, sh - 26f, 24f, 22f, ColInk);
+        TextBox(keyQ.transform, "T", 0f, 0f, 24f, 22f, "Q", 13, Color.white, TextAlignmentOptions.Center, 9);
 
-        // Total Star Progress Bar (560, 1034, 800x36)
-        Image sbEmpty = Img(bot.transform, "StarBarEmpty", "05_panels_cards/png/star_bar_empty.png", 554f, 1030f, 812f, 44f);
-        sbEmpty.type = Image.Type.Sliced;
-        Image sbFull = Img(bot.transform, "StarBarFull", "05_panels_cards/png/star_bar_full.png", 554f, 1030f, 812f, 44f);
-        sbFull.type = Image.Type.Filled;
-        sbFull.fillMethod = Image.FillMethod.Horizontal;
-        sbFull.fillOrigin = (int)Image.OriginHorizontal.Left;
-        sbFull.fillAmount = 0f;
-        so.FindProperty("starBarFillImage").objectReferenceValue = sbFull;
-        Image sbStar = Img(bot.transform, "StarBarIcon", "06_icons_ui/png/star_filled.png", 910f, 1037f, 26f, 26f);
-        sbStar.preserveAspect = true;
-        so.FindProperty("starBarText").objectReferenceValue = TextBox(bot.transform, "StarBarVal", 942f, 1034f, 140f, 32f, "0 / 15", 22, Color.white, TextAlignmentOptions.MidlineLeft, 16);
+        // Star Progress Bar directly underneath ALEKK · LUCKY · MEDKIT · AMMO!
+        float sbX = trayX, sbY = 1020f, sbW = trayW, sbH = 42f;
+        Img(bot.transform, "StarBarEmptyV2", "13_rakit_parts/v2_comic_starbar_empty.png", sbX, sbY, sbW, sbH);
+        Image starFill = Img(bot.transform, "StarBarFillV2", "13_rakit_parts/v2_comic_starbar_full.png", sbX, sbY, sbW, sbH);
+        starFill.type = Image.Type.Filled;
+        starFill.fillMethod = Image.FillMethod.Horizontal;
+        starFill.fillOrigin = (int)Image.OriginHorizontal.Left;
+        starFill.fillAmount = 0f;
+        so.FindProperty("starBarFillImage").objectReferenceValue = starFill;
+        Image sbStarIc = Img(bot.transform, "StarBarIconV2", "06_icons_ui/png/star_filled.png", sbX + sbW * 0.5f - 66f, sbY + 6f, 28f, 28f);
+        sbStarIc.preserveAspect = true;
+        so.FindProperty("starBarText").objectReferenceValue = TextBox(bot.transform, "StarBarTxtV2", sbX + sbW * 0.5f - 32f, sbY + 2f, 118f, 36f, "0 / 15", 22, Color.white, TextAlignmentOptions.MidlineLeft, 14);
 
-        // --- Bottom Right: Mission Plate + Big Green PLAY Button (1494, 884, 380x112) ---
+        // --- Bottom Right: Compact Live-Map Mission Strip + Heroic Slanted PLAY CTA (flush bottom with StarBar!) ---
         GameObject playGrp = Group("PlayButtonV13", parent);
-        float px = 1494f, py = 884f, pw = 380f, ph = 112f;
+        float px = 1364f, pw = 516f;
 
-        ColorRect(playGrp.transform, "PlayPlateOutline", px - 3f, py - 52f, 286f, 46f, ColInk);
-        ColorRect(playGrp.transform, "PlayPlateBg", px, py - 49f, 280f, 40f, ColDarkBox);
-        Image pBar = ColorRect(playGrp.transform, "PlayPlateBar", px, py - 49f, 8f, 40f, MissionColors[1]);
+        // Compact 80px Live Mission Strip (tapping also opens Select Mission Popup!)
+        GameObject stripBtn = SpriteBtn(playGrp.transform, "MissionStripV2", Sp("13_rakit_parts/v2_comic_panel_dark.png"), px - 2f, 844f, pw + 8f, 80f, ctrl.OpenMissionSelectDefault);
+        Image pBar = ColorRect(stripBtn.transform, "PlayPlateBar", 4f, 6f, 8f, 64f, MissionColors[1]);
         so.FindProperty("playPlateColorBar").objectReferenceValue = pBar;
-        so.FindProperty("playPlateMissionText").objectReferenceValue = TextBox(playGrp.transform, "PlayPlateMission", px + 18f, py - 49f, 134f, 40f, "MISSION 1", 21, Color.white, TextAlignmentOptions.MidlineLeft, 14);
-        so.FindProperty("playPlateDiffText").objectReferenceValue = TextBox(playGrp.transform, "PlayPlateDiff", px + 150f, py - 49f, 118f, 40f, "EASY", 20, MissionColors[1], TextAlignmentOptions.MidlineRight, 13);
 
-        GameObject playBtn = Btn(playGrp.transform, "Btn_PlayV13", px, py, pw, ph, null, "green", "L", 64, ctrl.OpenMissionSelectDefault);
-        Image pIcon = Img(playBtn.transform, "PlayIcon", "06_icons_ui/png/uiicon_play.png", 44f, 22f, 64f, 64f);
+        // Live Stage Map Thumbnail inside Mission Strip
+        ColorRect(stripBtn.transform, "ThumbOut", 18f, 10f, 106f, 58f, ColInk);
+        GameObject thumbMask = new GameObject("ThumbMask", typeof(RectTransform), typeof(RectMask2D));
+        thumbMask.transform.SetParent(stripBtn.transform, false);
+        Place(thumbMask.GetComponent<RectTransform>(), 21f, 13f, 100f, 52f);
+        Image stripMapThumb = Img(thumbMask.transform, "StripMapThumb", "02_background/bg_game.jpg", 0f, 0f, 100f, 54f);
+        so.FindProperty("playPlateMapThumbImage").objectReferenceValue = stripMapThumb;
+
+        so.FindProperty("playPlateMissionText").objectReferenceValue = TextBox(stripBtn.transform, "PlayPlateMission", 132f, 9f, 276f, 32f, "M1 · HIGHWAY", 22, Color.white, TextAlignmentOptions.MidlineLeft, 14);
+        so.FindProperty("playPlateSubtitleText").objectReferenceValue = TextBox(stripBtn.transform, "PlayPlateSub", 132f, 41f, 286f, 26f, "KILL 20 ZOMBIE • +$100", 15, ColGreen, TextAlignmentOptions.MidlineLeft, 10);
+
+        Image diffPill = ColorRect(stripBtn.transform, "PlayDiffBg", pw - 104f, 21f, 90f, 32f, MissionColors[1]);
+        so.FindProperty("playPlateDiffBg").objectReferenceValue = diffPill;
+        so.FindProperty("playPlateDiffText").objectReferenceValue = TextBox(diffPill.transform, "PlayPlateDiff", 4f, 2f, 82f, 28f, "EASY", 16, ColInk, TextAlignmentOptions.Center, 10);
+
+        // Heroic Slanted Lime-Green PLAY Button
+        Sprite playNorm = Sp("13_rakit_parts/v2_comic_btn_green.png");
+        Sprite playHov = Sp("13_rakit_parts/v2_comic_btn_green_hover.png");
+        GameObject playBtn = SpriteBtn(playGrp.transform, "Btn_PlayV13", playNorm, px - 2f, 930f, pw + 8f, 132f, ctrl.OpenMissionSelectDefault);
+        if (playHov != null)
+        {
+            Button pb = playBtn.GetComponent<Button>();
+            pb.transition = Selectable.Transition.SpriteSwap;
+            pb.spriteState = new SpriteState { highlightedSprite = playHov, selectedSprite = playHov, pressedSprite = playNorm, disabledSprite = playNorm };
+        }
+        Image pIcon = Img(playBtn.transform, "PlayIcon", "06_icons_ui/png/uiicon_play.png", 134f, 32f, 56f, 56f);
         pIcon.preserveAspect = true;
-        TextPairBox(playBtn.transform, "PlayText", 122f, 14f, 240f, 80f, "PLAY", 62, Color.white, TextAlignmentOptions.MidlineLeft, 40);
+        TextPairBox(playBtn.transform, "PlayText", 204f, 18f, 240f, 84f, "PLAY", 58, Color.white, TextAlignmentOptions.MidlineLeft, 36);
     }
 
     private static GameObject BuildMenuTile(Transform parent, string name, float x, float y, float s, string variant, string label, string hotkey, int fontSize, UnityAction onClick, bool dimmed = false)
     {
-        Sprite norm = Sp($"05_panels_cards/png/menu_tile_{variant}_blank.png");
-        Sprite hov = Sp($"15_button_states/png/menu_tile_{variant}_hover_blank.png");
-        GameObject obj = SpriteBtn(parent, name, norm, x - 6f, y - 6f, s + 22f, s + 22f, onClick);
+        Sprite norm = Sp($"13_rakit_parts/v2_comic_tile_{variant}.png") ?? Sp($"05_panels_cards/png/menu_tile_{variant}_blank.png");
+        Sprite hov = Sp($"13_rakit_parts/v2_comic_tile_{variant}_hover.png");
+        GameObject obj = SpriteBtn(parent, name, norm, x - 2f, y - 2f, s + 8f, s + 10f, onClick);
         if (hov != null)
         {
             Button b = obj.GetComponent<Button>();
             b.transition = Selectable.Transition.SpriteSwap;
             b.spriteState = new SpriteState { highlightedSprite = hov, selectedSprite = hov, pressedSprite = norm, disabledSprite = norm };
         }
-        Color lblCol = dimmed ? new Color(0.71f, 0.71f, 0.73f, 1f) : Color.white;
-        float lblH = label.Contains("\n") ? 56f : 38f;
-        float lblY = s + 22f - lblH - 14f;
-        TextPairBox(obj.transform, "TileLabel", 10f, lblY, s + 2f, lblH, label, fontSize, lblCol, TextAlignmentOptions.Center, 16, true);
+        Color lblCol = dimmed ? new Color(0.84f, 0.86f, 0.90f, 1f) : Color.white;
+        // Centered cleanly inside the solid colored bottom ribbon of v2_comic_tile_*.png!
+        TextPairBox(obj.transform, "TileLabel", 8f, s - 36f, s - 12f, 32f, label, fontSize, lblCol, TextAlignmentOptions.Center, 13);
         if (!string.IsNullOrEmpty(hotkey))
         {
-            float kw = hotkey.Length > 1 ? 52f : 44f;
-            Keycap(parent, $"Key_{hotkey}", x - 12f, y - 14f, kw, 42f, hotkey, hotkey.Length > 1 ? 20 : 24);
+            float kw = hotkey.Length > 1 ? 34f : 26f;
+            Image kb = ColorRect(obj.transform, $"Key_{hotkey}", 8f, 8f, kw, 22f, new Color(0.10f, 0.12f, 0.17f, 0.95f));
+            TextBox(kb.transform, "KeyTxt", 0f, 0f, kw, 22f, hotkey, 13, Color.white, TextAlignmentOptions.Center, 9);
         }
         return obj;
     }
 
-    private static GameObject BuildHotbarSlot(Transform parent, string name, float x, float y, float w, float h, string tagLabel, bool redTag, string itemLabel, UnityAction onClick, out TextMeshProUGUI nameTxt)
+    private static GameObject BuildHotbarSlot(Transform parent, string name, float x, float y, float w, float h, string tagLabel, Color topRibbonCol, string itemLabel, UnityAction onClick, out TextMeshProUGUI nameTxt, out TextMeshProUGUI tagTxt)
     {
-        GameObject obj = SpriteBtn(parent, name, Sp("05_panels_cards/png/loadout_slot_blank.png"), x - 6f, y - 6f, w + 20f, h + 20f, onClick);
-        // Bottom name plate
-        ColorRect(obj.transform, "NamePlate", 14f, h - 26f, w - 16f, 24f, ColWell);
-        nameTxt = TextBox(obj.transform, "SlotName", 16f, h - 26f, w - 20f, 24f, itemLabel, 16, redTag ? Color.white : ColSoft, TextAlignmentOptions.Center, 11);
-        // Top tag pill
-        float tw = tagLabel.Length * 11f + 22f;
-        ColorRect(obj.transform, "TagOutline", 12f, -4f, tw + 4f, 24f, ColInk);
-        ColorRect(obj.transform, "TagBg", 14f, -2f, tw, 20f, redTag ? ColDarah : new Color(0.22f, 0.22f, 0.24f, 1f));
-        TextBox(obj.transform, "TagTxt", 14f, -2f, tw, 20f, tagLabel, 13, Color.white, TextAlignmentOptions.Center, 10);
+        GameObject obj = SpriteBtn(parent, name, Sp("13_rakit_parts/v2_comic_panel_dark.png"), x, y, w, h, onClick);
+        ColorRect(obj.transform, "TopRibbon", 4f, 4f, w - 10f, 22f, topRibbonCol);
+        ColorRect(obj.transform, "TopDiv", 4f, 26f, w - 10f, 2f, ColInk);
+        bool darkTag = topRibbonCol.r > 0.85f && topRibbonCol.g > 0.60f;
+        tagTxt = TextBox(obj.transform, "TagTxt", 10f, 4f, w - 20f, 22f, tagLabel, 13, darkTag ? ColInk : Color.white, TextAlignmentOptions.MidlineLeft, 9);
+        nameTxt = TextBox(obj.transform, "SlotName", 80f, 42f, w - 92f, 34f, itemLabel, 19, Color.white, TextAlignmentOptions.MidlineRight, 12);
         return obj;
     }
 
     private static void Keycap(Transform parent, string name, float x, float y, float w, float h, string key, int sz)
     {
         GameObject g = TagBox(parent, name, x, y, w, h, null, "bone", sz);
-        TextBox(g.transform, "KeyTxt", 0f, 0f, w + 8f, h + 6f, key, sz, ColInk, TextAlignmentOptions.Center, 14);
+        TextBox(g.transform, "KeyTxt", 2f, 2f, w + 2f, h, key, sz, ColInk, TextAlignmentOptions.Center, 14);
     }
 
     // ===================== POPUP FRAME HELPER (1620x880 at 150, 112) =====================
@@ -531,20 +983,25 @@ public static class OutbreakV13SceneUpdater
             Place(thumbMask.GetComponent<RectTransform>(), 0f, 0f, lw, 110f);
             float thumbW = lw * 0.72f;
             float thumbH = thumbW * 9f / 16f;
-            Image thumbImg = Img(thumbMask.transform, "MapThumb", OutbreakUIManager.IsDuskMission(n) ? "02_background/bg_game2.jpg" : "02_background/bg_game.jpg", lw - thumbW, (110f - thumbH) * 0.5f - 8f, thumbW, thumbH, false, 0.85f);
+            string[] mapThumbFiles =
+            {
+                "", "02_background/bg_game.jpg", "02_background/bg_game2.jpg",
+                "02_background/bg_game3.jpg", "02_background/bg_game4.jpg", "02_background/bg_game5.jpg"
+            };
+            Image thumbImg = Img(thumbMask.transform, "MapThumb", mapThumbFiles[n], lw - thumbW, (110f - thumbH) * 0.5f - 8f, thumbW, thumbH, false, 0.85f);
             Img(thumbMask.transform, "ThumbFade", "16_popups/png/mission_row_fade.png", 0f, 0f, lw, 110f);
 
             Image accent = ColorRect(rowObj.transform, "AccentBar", 0f, 6f, 8f, 98f, MissionColors[n]);
-            Image pinHex = Img(rowObj.transform, "PinHex", $"13_rakit_parts/pin_hex_{n}.png", 26f, 14f, 76f, 84f);
+            Image pinHex = Img(rowObj.transform, "PinHex", $"13_rakit_parts/pin_hex_{n}.png", 20f, 10f, 84f, 92f);
             pinHex.preserveAspect = true;
-            Image pinIc = Img(rowObj.transform, "PinIcon", MissionPinIcons[n], 42f, 34f, 44f, 44f);
+            Image pinIc = Img(rowObj.transform, "PinIcon", MissionPinIcons[n], 31f, 20f, 62f, 62f);
             pinIc.preserveAspect = true;
-            Image pinLk = Img(rowObj.transform, "PinLock", "13_rakit_parts/lock_icon.png", 48f, 34f, 32f, 38f);
+            Image pinLk = Img(rowObj.transform, "PinLock", "13_rakit_parts/lock_icon.png", 49f, 32f, 28f, 34f);
             pinLk.gameObject.SetActive(n > 1);
 
             TextMeshProUGUI titleT = TextBox(rowObj.transform, "Title", 118f, 16f, 240f, 38f, $"MISSION {n}", 28, Color.white, TextAlignmentOptions.MidlineLeft, 20);
             TextMeshProUGUI diffT = TextBox(rowObj.transform, "Diff", 118f, 56f, 140f, 28f, MissionDiffs[n], 18, MissionColors[n], TextAlignmentOptions.MidlineLeft, 13);
-            TextMeshProUGUI mapT = TextBox(rowObj.transform, "MapLbl", 246f, 56f, 110f, 28f, OutbreakUIManager.IsDuskMission(n) ? "•  MAP 2" : "•  MAP 1", 17, ColMuted, TextAlignmentOptions.MidlineLeft, 12);
+            TextMeshProUGUI mapT = TextBox(rowObj.transform, "MapLbl", 246f, 56f, 110f, 28f, $"•  MAP {n}", 17, ColMuted, TextAlignmentOptions.MidlineLeft, 12);
 
             GameObject stGrp = LocalGroup("Stars", rowObj.transform, lw, 110f);
             var stImgs = new Image[3];
@@ -597,14 +1054,17 @@ public static class OutbreakV13SceneUpdater
         so.FindProperty("previewMapTagText").objectReferenceValue = TextBox(prevMask.transform, "MapTagTxt", 50f, 18f, 160f, 38f, "MAP 1 • CITY", 18, Color.white, TextAlignmentOptions.MidlineLeft, 13);
 
         // Difficulty stamp top-right (blank chamfered badge so localized text never doubles over baked text)
-        Image diffStamp = Img(prevMask.transform, "DiffStamp", "20_main_menu/png/tag_kesulitan_easy_blank.png", rw - 210f, 20f, 188f, 44f);
+        Image diffStamp = Img(prevMask.transform, "DiffStamp", "20_main_menu/png/tag_kesulitan_easy_blank.png", rw - 218f, 26f, 188f, 44f);
         diffStamp.rectTransform.localEulerAngles = new Vector3(0f, 0f, 4f);
         so.FindProperty("previewDiffStampImage").objectReferenceValue = diffStamp;
         so.FindProperty("previewDiffStampText").objectReferenceValue = TextBox(diffStamp.transform, "DiffStampTxt", 10f, 4f, 168f, 36f, "EASY", 22, ColInk, TextAlignmentOptions.Center, 14);
 
-        // Title + Objective bottom-left
-        AssignArray(so.FindProperty("previewTitleTexts"), TextPairBox(prevMask.transform, "PreviewTitle", 28f, 224f, 500f, 58f, "MISSION 1", 48, Color.white, TextAlignmentOptions.MidlineLeft, 30));
-        so.FindProperty("previewObjText").objectReferenceValue = TextBox(prevMask.transform, "PreviewObj", 30f, 286f, 600f, 30f, "KILL 20 ZOMBIE", 21, ColSoft, TextAlignmentOptions.MidlineLeft, 15);
+        // Live Comic Mission Badge Icon + Title + Objective bottom-left
+        Image prevBadge = Img(prevMask.transform, "PreviewMissionIcon", MissionPinIcons[1], 22f, 212f, 96f, 96f);
+        prevBadge.preserveAspect = true;
+        so.FindProperty("previewMissionIconImage").objectReferenceValue = prevBadge;
+        AssignArray(so.FindProperty("previewTitleTexts"), TextPairBox(prevMask.transform, "PreviewTitle", 128f, 222f, 640f, 56f, "MISSION 1 · HIGHWAY", 42, Color.white, TextAlignmentOptions.MidlineLeft, 24));
+        so.FindProperty("previewObjText").objectReferenceValue = TextBox(prevMask.transform, "PreviewObj", 130f, 282f, 640f, 30f, "KILL 20 ZOMBIE", 21, ColSoft, TextAlignmentOptions.MidlineLeft, 15);
 
         // Locked overlay inside preview
         GameObject prevLock = LocalGroup("PreviewLockedOverlay", prevMask.transform, rw, 330f);
@@ -616,15 +1076,17 @@ public static class OutbreakV13SceneUpdater
 
         // Right Middle: INTEL box & STARS box
         float my = top + 354f, mh = 246f, bw = (rw - 24f) * 0.5f;
-        GameObject intelBox = SectionBox(pop.transform, "IntelBox", rx, my, bw, mh, "INTEL", null);
+        GameObject intelBox = SectionBox(pop.transform, "IntelBox", rx, my, bw, mh, "MISSION INTEL", null);
+        ColorRect(intelBox.transform, "IntelTopStripe", 4f, 4f, bw - 8f, 6f, new Color(0.698f, 0.376f, 1f, 1f));
         so.FindProperty("intelObjText").objectReferenceValue = BuildIntelMiniRow(intelBox.transform, 16f, 52f, bw - 32f, "10_game_art_png/w_skull.png", "OBJECTIVE", "KILL 20 ZOMBIE", Color.white);
-        so.FindProperty("intelTimeText").objectReferenceValue = BuildIntelMiniRow(intelBox.transform, 16f, 114f, bw - 32f, "06_icons_ui/png/uiicon_clock.png", "TIME", "90 SEC • BRIDGE ZONE", Color.white);
+        so.FindProperty("intelTimeText").objectReferenceValue = BuildIntelMiniRow(intelBox.transform, 16f, 114f, bw - 32f, "06_icons_ui/png/uiicon_clock.png", "TIME", "90 SEC • HIGHWAY ZONE", Color.white);
         so.FindProperty("intelRewardText").objectReferenceValue = BuildIntelMiniRow(intelBox.transform, 16f, 176f, bw - 32f, "13_shop_komponen/png/artitem_cash_single.png", "REWARD", "+100", ColGold);
         Image intelDim = ColorRect(intelBox.transform, "LockedDim", 4f, 44f, bw - 8f, mh - 48f, new Color(0f, 0f, 0f, 0.45f));
         intelDim.gameObject.SetActive(false);
         so.FindProperty("intelLockedDim").objectReferenceValue = intelDim.gameObject;
 
-        GameObject starsBox = SectionBox(pop.transform, "StarsBox", rx + bw + 24f, my, bw, mh, "STARS", "0 / 3", out TextMeshProUGUI starsHdr);
+        GameObject starsBox = SectionBox(pop.transform, "StarsBox", rx + bw + 24f, my, bw, mh, "STAR CHALLENGES", "0 / 3", out TextMeshProUGUI starsHdr);
+        ColorRect(starsBox.transform, "StarsTopStripe", 4f, 4f, bw - 8f, 6f, ColGold);
         so.FindProperty("starsHeaderCountText").objectReferenceValue = starsHdr;
         var ruleStars = new Image[3];
         var ruleTxts = new TextMeshProUGUI[3];
@@ -657,16 +1119,23 @@ public static class OutbreakV13SceneUpdater
         so.FindProperty("bestTimeText").objectReferenceValue = BuildStatChip(pop.transform, "ChipBestTime", rx, fy + 2f, chipW, 72f, "BEST TIME", "--", new Color(0.435f, 0.776f, 1f, 1f));
         so.FindProperty("clearsText").objectReferenceValue = BuildStatChip(pop.transform, "ChipClears", rx + chipW + 24f, fy + 2f, chipW, 72f, "CLEARS", "0", ColGreen);
 
-        GameObject depBtn = Btn(pop.transform, "Btn_Deploy", rx + rw - dw, fy - 2f, dw, 78f, null, "green", "L", 44, ctrl.DeploySelectedMission);
+        GameObject depBtn = SpriteBtn(pop.transform, "Btn_Deploy", Sp("13_rakit_parts/v2_comic_btn_green.png"), rx + rw - dw, fy - 4f, dw + 6f, 84f, ctrl.DeploySelectedMission);
+        Sprite depHov = Sp("13_rakit_parts/v2_comic_btn_green_hover.png");
+        if (depHov != null)
+        {
+            Button db = depBtn.GetComponent<Button>();
+            db.transition = Selectable.Transition.SpriteSwap;
+            db.spriteState = new SpriteState { highlightedSprite = depHov, selectedSprite = depHov, pressedSprite = Sp("13_rakit_parts/v2_comic_btn_green.png"), disabledSprite = Sp("13_rakit_parts/v2_comic_btn_dark.png") };
+        }
         so.FindProperty("deployButton").objectReferenceValue = depBtn.GetComponent<Button>();
         so.FindProperty("deployButtonImage").objectReferenceValue = depBtn.GetComponent<Image>();
-        Image depPlayIc = Img(depBtn.transform, "DeployPlayIcon", "06_icons_ui/png/uiicon_play.png", 44f, 14f, 52f, 52f);
+        Image depPlayIc = Img(depBtn.transform, "DeployPlayIcon", "06_icons_ui/png/uiicon_play.png", 58f, 18f, 46f, 46f);
         depPlayIc.preserveAspect = true;
-        Image depLockIc = Img(depBtn.transform, "DeployLockIcon", "13_rakit_parts/lock_icon.png", 50f, 16f, 40f, 48f);
+        Image depLockIc = Img(depBtn.transform, "DeployLockIcon", "13_rakit_parts/lock_icon.png", 60f, 16f, 38f, 46f);
         depLockIc.gameObject.SetActive(false);
         so.FindProperty("deployPlayIcon").objectReferenceValue = depPlayIc.gameObject;
         so.FindProperty("deployLockIcon").objectReferenceValue = depLockIc.gameObject;
-        AssignArray(so.FindProperty("deployLabelTexts"), TextPairBox(depBtn.transform, "DeployLabel", 110f, 10f, dw - 130f, 60f, "DEPLOY", 44, Color.white, TextAlignmentOptions.Center, 26));
+        AssignArray(so.FindProperty("deployLabelTexts"), TextPairBox(depBtn.transform, "DeployLabel", 112f, 10f, dw - 134f, 60f, "DEPLOY", 40, Color.white, TextAlignmentOptions.Center, 24));
     }
 
     private static TextMeshProUGUI BuildIntelMiniRow(Transform parent, float x, float y, float w, string iconPath, string label, string val, Color valCol)
@@ -704,7 +1173,7 @@ public static class OutbreakV13SceneUpdater
 
         TextPairBox(info.transform, "TitleDaily", 30f, 240f, iw - 60f, 64f, "DAILY", 58, Color.white, TextAlignmentOptions.MidlineLeft, 36);
         TextPairBox(info.transform, "TitleRewards", 30f, 300f, iw - 60f, 64f, "REWARDS", 58, ColGold, TextAlignmentOptions.MidlineLeft, 36);
-        TextBox(info.transform, "DescDaily", 30f, 370f, iw - 60f, 64f, "Log in every day to claim free supplies.\nDay 7 unlocks the HAZMAT Rifle + bonus!", 19, ColBody, TextAlignmentOptions.TopLeft, 14, true);
+        TextBox(info.transform, "DescDaily", 30f, 370f, iw - 60f, 64f, "Log in every day to claim free supplies.\nDay 7 unlocks Hero VEX + HAZMAT!", 19, ColBody, TextAlignmentOptions.TopLeft, 14, true);
 
         // Countdown chip
         ColorRect(info.transform, "CountdownBg", 30f, 452f, iw - 60f, 48f, ColWell);
@@ -722,8 +1191,8 @@ public static class OutbreakV13SceneUpdater
             segs[i] = ColorRect(info.transform, $"StreakSeg_{i + 1}", 36f + i * (segW + segGap), 564f, segW, 22f, ColSegOff);
         AssignArray(so.FindProperty("dailyStreakSegs"), segs);
 
-        // Big Claim button
-        GameObject claimBtn = Btn(info.transform, "Btn_ClaimDailyMain", 30f, h - 106f, iw - 60f, 76f, null, "green", "L", 34, ctrl.ClaimDailyFromV13);
+        // Big Slanted Comic Claim button
+        GameObject claimBtn = ComicBtn(info.transform, "Btn_ClaimDailyMain", 30f, h - 106f, iw - 60f, 78f, null, "green", 34, ctrl.ClaimDailyFromV13);
         so.FindProperty("dailyMainClaimBtn").objectReferenceValue = claimBtn.GetComponent<Button>();
         so.FindProperty("dailyMainClaimBtnImage").objectReferenceValue = claimBtn.GetComponent<Image>();
         AssignArray(so.FindProperty("dailyMainClaimTexts"), TextPairBox(claimBtn.transform, "ClaimLbl", 14f, 10f, iw - 88f, 56f, "CLAIM DAY 1", 34, Color.white, TextAlignmentOptions.Center, 20));
@@ -732,15 +1201,15 @@ public static class OutbreakV13SceneUpdater
         float gx = ix + iw + 24f, gw = (150f + 1620f - 32f) - gx;
         float cw = (gw - 3f * 18f) / 4f, ch = (h - 18f) * 0.5f;
 
-        var daysData = new (int d, string amt, string sub, string art)[]
+        var daysData = new (int d, string amt, string sub, string art, Color accent)[]
         {
-            (1, "+50", "CASH", "13_shop_komponen/png/artitem_cash_x1.png"),
-            (2, "+100", "CASH", "13_shop_komponen/png/artitem_cash_x1.png"),
-            (3, "x1", "MEDKIT", "13_shop_komponen/png/artitem_medkit_x1.png"),
-            (4, "+150", "CASH", "13_shop_komponen/png/artitem_cash_x2.png"),
-            (5, "x30", "AMMO", "13_shop_komponen/png/artitem_ammo_x1.png"),
-            (6, "x2", "MEDKIT", "13_shop_komponen/png/artitem_medkit_x3.png"),
-            (7, "HAZMAT", "MYSTERY CHEST", "06_icons_ui/png/art_daily_bonus_chest.png")
+            (1, "+50", "CASH", "13_shop_komponen/png/artitem_cash_x1.png", ColGold),
+            (2, "+100", "CASH", "13_shop_komponen/png/artitem_cash_x1.png", ColGold),
+            (3, "x1", "MEDKIT", "13_shop_komponen/png/artitem_medkit_x1.png", new Color(0.91f, 0.21f, 0.24f, 1f)),
+            (4, "+150", "CASH", "13_shop_komponen/png/artitem_cash_x2.png", ColGold),
+            (5, "x30", "AMMO", "13_shop_komponen/png/artitem_ammo_x1.png", new Color(0.28f, 0.76f, 1f, 1f)),
+            (6, "x2", "MEDKIT", "13_shop_komponen/png/artitem_medkit_x3.png", new Color(0.91f, 0.21f, 0.24f, 1f)),
+            (7, "VEX + HAZMAT", "DAY 7 HERO CHEST", "10_game_art_png/hero_cutout_vex.png", ColGold)
         };
 
         SerializedProperty cardsProp = so.FindProperty("dailyCardsV13");
@@ -759,27 +1228,31 @@ public static class OutbreakV13SceneUpdater
             Place(card.GetComponent<RectTransform>(), cx, cy, w, ch);
 
             Image border = ColorRect(card.transform, "Border", -4f, -4f, w + 8f, ch + 8f, ColInk);
-            ColorRect(card.transform, "Bg", 0f, 0f, w, ch, ColDarkBox);
-            Image tint = ColorRect(card.transform, "Tint", 0f, 0f, w, ch, new Color(1f, 0.82f, 0.1f, 0.15f));
+            ColorRect(card.transform, "Bg", 0f, 0f, w, ch, new Color(0.09f, 0.11f, 0.16f, 1f));
+            ColorRect(card.transform, "TopAccent", 0f, 0f, w, 6f, dd.accent);
+            Image tint = ColorRect(card.transform, "Tint", 0f, 6f, w, ch - 6f, new Color(1f, 0.82f, 0.1f, 0.15f));
 
-            TextMeshProUGUI dayTxt = TextBox(card.transform, "DayTitle", 18f, 14f, 130f, 36f, $"DAY {dd.d}", 28, Color.white, TextAlignmentOptions.MidlineLeft, 18);
-            Image lockIc = Img(card.transform, "LockIc", "13_rakit_parts/lock_icon.png", w - 42f, 14f, 26f, 32f);
+            TextMeshProUGUI dayTxt = TextBox(card.transform, "DayTitle", 16f, 16f, 130f, 34f, $"DAY {dd.d}", 27, Color.white, TextAlignmentOptions.MidlineLeft, 18);
+            Image lockIc = Img(card.transform, "LockIc", "13_rakit_parts/lock_icon.png", w - 42f, 16f, 26f, 32f);
 
-            GameObject todayTag = TagBox(card.transform, "TagToday", w - 98f, 12f, 82f, 28f, "TODAY", "yellow", 15);
+            GameObject todayTag = TagBox(card.transform, "TagToday", w - 98f, 14f, 82f, 28f, "TODAY", "yellow", 15);
             todayTag.SetActive(false);
 
-            GameObject bonusTag = TagBox(card.transform, "TagBonus", w - 134f, 12f, 84f, 28f, "BONUS", "red", 15);
+            GameObject bonusTag = TagBox(card.transform, "TagBonus", w - 144f, 14f, 94f, 28f, "EXCLUSIVE", "red", 14);
             bonusTag.SetActive(wide);
 
             Image artImg;
             TextMeshProUGUI amtTxt, subTxt;
             if (wide)
             {
-                artImg = Img(card.transform, "Art", dd.art, 28f, 84f, 190f, 190f);
+                // Showcase Day 7 Exclusive Hero VEX + HAZMAT Bio-Rifle cleanly inside wide card!
+                Img(card.transform, "ChestGlow", "13_rakit_parts/glow_yellow.png", 6f, 54f, 210f, 210f, false, 0.45f);
+                artImg = Img(card.transform, "Art", dd.art, 20f, 56f, 180f, 224f);
                 artImg.preserveAspect = true;
-                amtTxt = TextBox(card.transform, "Amount", w * 0.48f, 96f, w * 0.48f, 48f, dd.amt, 40, ColGold, TextAlignmentOptions.MidlineLeft, 24);
-                subTxt = TextBox(card.transform, "Sub", w * 0.48f, 148f, w * 0.48f, 30f, dd.sub, 20, ColBody, TextAlignmentOptions.MidlineLeft, 14);
-                TextBox(card.transform, "BonusDesc", w * 0.48f, 184f, w * 0.48f, 64f, "Unlocks HAZMAT Rifle\n+ 300 Cash + 1 Revive", 17, ColMuted, TextAlignmentOptions.TopLeft, 12, true);
+                FitImg(card.transform, "BonusGunArt", Sp("17_senjata/png/gun_hazmat.png"), w * 0.72f, 102f, 214f, 72f);
+                amtTxt = TextBox(card.transform, "Amount", w * 0.45f, 146f, w * 0.52f, 42f, dd.amt, 32, ColGold, TextAlignmentOptions.MidlineLeft, 20);
+                subTxt = TextBox(card.transform, "Sub", w * 0.45f, 186f, w * 0.52f, 24f, dd.sub, 16, Color.white, TextAlignmentOptions.MidlineLeft, 12);
+                TextBox(card.transform, "BonusDesc", w * 0.45f, 216f, w * 0.52f, 56f, "Unlocks Hero VEX (HAZMAT Rifle)\n+ 300 Cash  •  +1 Revive", 15, ColGreen, TextAlignmentOptions.TopLeft, 11, true);
             }
             else
             {
@@ -806,11 +1279,11 @@ public static class OutbreakV13SceneUpdater
             TextBox(tomorrowPill.transform, "Txt", pillX + 6f, pillY, pillW - 12f, 40f, "TOMORROW", 18, ColGold, TextAlignmentOptions.Center, 12);
             tomorrowPill.SetActive(false);
 
-            // CLAIM button (clickable on today's card)
-            GameObject cBtn = Btn(card.transform, "BtnCardClaim", pillX, pillY - 2f, pillW, 42f, "CLAIM", "green", "S", 22, ctrl.ClaimDailyFromV13);
+            // CLAIM slanted comic button (clickable on today's card)
+            GameObject cBtn = ComicBtn(card.transform, "BtnCardClaim", pillX, pillY - 3f, pillW, 44f, "CLAIM", "green", 22, ctrl.ClaimDailyFromV13);
             cBtn.SetActive(false);
 
-            Image dim = ColorRect(card.transform, "Dim", 0f, 0f, w, ch, new Color(0f, 0f, 0f, 0.30f));
+            Image dim = ColorRect(card.transform, "Dim", 0f, 0f, w, ch, new Color(0f, 0f, 0f, wide ? 0.12f : 0.28f));
             dim.gameObject.SetActive(false);
 
             SerializedProperty el = cardsProp.GetArrayElementAtIndex(i);
@@ -889,21 +1362,43 @@ public static class OutbreakV13SceneUpdater
         float by = top + 266f, bh = bot - by, collW = 900f;
         GameObject collBox = SectionBox(ov.transform, "CollectionBox", cx0, by, collW, bh, "COLLECTION", "Click an item you own to equip it");
 
-        TextBox(collBox.transform, "LblHeroes", 22f, 88f, 140f, 34f, "HEROES", 24, Color.white, TextAlignmentOptions.MidlineLeft, 16);
-        so.FindProperty("collectionHeroesCountText").objectReferenceValue = TextBox(collBox.transform, "CntHeroes", 22f, 122f, 140f, 28f, "3 / 3", 20, ColMuted, TextAlignmentOptions.MidlineLeft, 14);
-        TextBox(collBox.transform, "LblGuns", 22f, 264f, 140f, 34f, "GUNS", 24, Color.white, TextAlignmentOptions.MidlineLeft, 16);
-        so.FindProperty("collectionGunsCountText").objectReferenceValue = TextBox(collBox.transform, "CntGuns", 22f, 298f, 140f, 28f, "1 / 3", 20, ColMuted, TextAlignmentOptions.MidlineLeft, 14);
+        TextBox(collBox.transform, "LblHeroes", 18f, 88f, 126f, 34f, "HEROES", 22, Color.white, TextAlignmentOptions.MidlineLeft, 15);
+        so.FindProperty("collectionHeroesCountText").objectReferenceValue = TextBox(collBox.transform, "CntHeroes", 18f, 122f, 126f, 28f, "1 / 7", 19, ColMuted, TextAlignmentOptions.MidlineLeft, 13);
+        TextBox(collBox.transform, "LblGuns", 18f, 264f, 126f, 34f, "GUNS", 22, Color.white, TextAlignmentOptions.MidlineLeft, 15);
+        so.FindProperty("collectionGunsCountText").objectReferenceValue = TextBox(collBox.transform, "CntGuns", 18f, 298f, 126f, 28f, "1 / 7", 19, ColMuted, TextAlignmentOptions.MidlineLeft, 13);
 
-        float slotW = 220f, slotH = 158f, slotGap = 16f;
-        float sx0 = collW - 20f - 3f * slotW - 2f * slotGap;
+        // Clean 7-slot horizontal grid for ALL 7 Heroes & ALL 7 Signature Weapons (7*96 + 6*10 = 732px, neatly inside collW=900!)
+        float slotW = 96f, slotH = 158f, slotGap = 10f;
+        float sx0 = collW - 18f - 7f * slotW - 6f * slotGap;
 
-        UnityAction[] heroClicks = { ctrl.ProfileClickHero0, ctrl.ProfileClickHero1, ctrl.ProfileClickHero2 };
-        UnityAction[] gunClicks = { ctrl.ProfileClickGun0, ctrl.ProfileClickGun1, ctrl.ProfileClickGun2 };
-        string[] heroArtPaths = { "10_game_art_png/hero_run.png", "10_game_art_png/erika_run.png", "10_game_art_png/hank_run.png" };
-        string[] gunArtPaths = { "17_senjata/png/gun_lucky.png", "17_senjata/png/gun_hazmat.png", "17_senjata/png/gun_butcher.png" };
+        UnityAction[] heroClicks =
+        {
+            ctrl.ProfileClickHero0, ctrl.ProfileClickHero1, ctrl.ProfileClickHero2, ctrl.ProfileClickHero3,
+            ctrl.ProfileClickHero4, ctrl.ProfileClickHero5, ctrl.ProfileClickHero6
+        };
+        UnityAction[] gunClicks =
+        {
+            ctrl.ProfileClickGun0, ctrl.ProfileClickGun1, ctrl.ProfileClickGun2, ctrl.ProfileClickGun3,
+            ctrl.ProfileClickGun4, ctrl.ProfileClickGun5, ctrl.ProfileClickGun6
+        };
+        string[] heroArtPaths =
+        {
+            "10_game_art_png/hero_slot_cutout_alekk.png", "10_game_art_png/hero_slot_cutout_erika.png",
+            "10_game_art_png/hero_slot_cutout_rex.png",   "10_game_art_png/hero_slot_cutout_vex.png",
+            "10_game_art_png/hero_slot_cutout_luna.png",  "10_game_art_png/hero_slot_cutout_nova.png",
+            "10_game_art_png/hero_slot_cutout_hank.png"
+        };
+        string[] gunArtPaths =
+        {
+            "17_senjata/png/gun_lucky.png", "17_senjata/png/gun_hazmat.png", "17_senjata/png/gun_butcher.png",
+            "17_senjata/png/gun_viper.png", "17_senjata/png/gun_vulcan.png", "17_senjata/png/gun_phantom.png",
+            "17_senjata/png/gun_inferno.png"
+        };
 
-        BuildCollectionSlots(collBox.transform, sx0, 48f, slotW, slotH, slotGap, true, new[] { "ALEKK", "ERIKA", "HANK" }, heroArtPaths, heroClicks, so.FindProperty("collectionHeroSlots"));
-        BuildCollectionSlots(collBox.transform, sx0, 48f + slotH + 16f, slotW, slotH, slotGap, false, new[] { "LUCKY", "HAZMAT", "BUTCHER" }, gunArtPaths, gunClicks, so.FindProperty("collectionGunSlots"));
+        BuildCollectionSlots(collBox.transform, sx0, 48f, slotW, slotH, slotGap, true,
+            new[] { "ALEKK", "ERIKA", "REX", "VEX", "LUNA", "NOVA", "HANK" }, heroArtPaths, heroClicks, so.FindProperty("collectionHeroSlots"));
+        BuildCollectionSlots(collBox.transform, sx0, 48f + slotH + 16f, slotW, slotH, slotGap, false,
+            new[] { "CRIMSON AXE", "HAZMAT", "BUTCHER", "CYBER KATANA", "VULCAN", "PHANTOM", "INFERNO" }, gunArtPaths, gunClicks, so.FindProperty("collectionGunSlots"));
 
         // STATS box
         float stX = cx0 + collW + 24f, stW = cw - collW - 24f;
@@ -948,6 +1443,14 @@ public static class OutbreakV13SceneUpdater
 
         string[] nicks = { "REIHAN", "ARROYAN", "ZAHARA", "BINTANG" };
         string[] leadRoles = { "UI/UX • GAME FLOW", "2D ARTIST • HERO", "2D ARTIST • ZOMBIE", "SOUND DESIGNER" };
+        string[] memberPhotos =
+        {
+            "16_popups/png/member_reihan.png",
+            "16_popups/png/member_arroyan.png",
+            "16_popups/png/member_zahara.png",
+            "16_popups/png/member_bintang.png"
+        };
+        SetSpriteArray(so, "memberPhotoSprites", memberPhotos);
         UnityAction[] memClicks = { ctrl.SelectTeamMember0, ctrl.SelectTeamMember1, ctrl.SelectTeamMember2, ctrl.SelectTeamMember3 };
         float mcw = (tw - 3f * 20f) / 4f, mch = 248f;
         SerializedProperty memProp = so.FindProperty("teamMemberCards");
@@ -967,7 +1470,14 @@ public static class OutbreakV13SceneUpdater
             mbtn.transition = Selectable.Transition.None;
             UnityEventTools.AddPersistentListener(mbtn.onClick, memClicks[i]);
 
-            Img(mc.transform, "PhotoPlaceholder", "16_popups/png/member_photo_placeholder.png", 8f, 8f, mcw - 16f, mch - 82f);
+            // Square cover-cropped real team photo inside RectMask2D (zero stretch!)
+            float pw = mcw - 16f, ph = mch - 82f;
+            float sq = Mathf.Max(pw, ph);
+            GameObject pMask = new GameObject("PhotoMask", typeof(RectTransform), typeof(RectMask2D));
+            pMask.transform.SetParent(mc.transform, false);
+            Place(pMask.GetComponent<RectTransform>(), 8f, 8f, pw, ph);
+            Img(pMask.transform, "PhotoPlaceholder", memberPhotos[i], (pw - sq) * 0.5f, (ph - sq) * 0.35f, sq, sq);
+
             TextBox(mc.transform, "Nick", 8f, mch - 68f, mcw - 16f, 34f, nicks[i], 26, Color.white, TextAlignmentOptions.Center, 16);
             TextBox(mc.transform, "Role", 8f, mch - 32f, mcw - 16f, 24f, leadRoles[i], 14, ColSoft, TextAlignmentOptions.Center, 10);
             Image ptr = ColorRect(mc.transform, "Pointer", mcw * 0.5f - 10f, mch + 4f, 20f, 10f, ColGold);
@@ -982,7 +1492,12 @@ public static class OutbreakV13SceneUpdater
         float dy = top + 62f + mch + 24f, dh = bot - dy;
         GameObject mDet = SectionBox(ab.transform, "MemberDetailBox", tx, dy, tw, dh, "MEMBER INFO", "1 / 4", out TextMeshProUGUI memIdxTxt);
         so.FindProperty("memberIndexText").objectReferenceValue = memIdxTxt;
-        Img(mDet.transform, "DetailPhoto", "16_popups/png/member_photo_placeholder.png", 20f, 50f, 186f, dh - 70f);
+        float dpw = 186f, dph = dh - 70f, dsq = Mathf.Max(dpw, dph);
+        GameObject dpMask = new GameObject("DetailPhotoMask", typeof(RectTransform), typeof(RectMask2D));
+        dpMask.transform.SetParent(mDet.transform, false);
+        Place(dpMask.GetComponent<RectTransform>(), 20f, 50f, dpw, dph);
+        Image detPhoto = Img(dpMask.transform, "DetailPhoto", memberPhotos[0], (dpw - dsq) * 0.5f, (dph - dsq) * 0.35f, dsq, dsq);
+        so.FindProperty("memberDetailPhotoImage").objectReferenceValue = detPhoto;
         so.FindProperty("memberFullNameText").objectReferenceValue = TextBox(mDet.transform, "FullName", 228f, 54f, tw - 250f, 48f, "M. Reihan Fahreza", 38, Color.white, TextAlignmentOptions.MidlineLeft, 24);
 
         var rObjs = new GameObject[3];
@@ -1019,8 +1534,9 @@ public static class OutbreakV13SceneUpdater
 
     private static void BuildCollectionSlots(Transform parent, float x0, float y, float w, float h, float gap, bool isHero, string[] names, string[] arts, UnityAction[] clicks, SerializedProperty prop)
     {
-        prop.arraySize = 3;
-        for (int i = 0; i < 3; i++)
+        int count = names.Length;
+        prop.arraySize = count;
+        for (int i = 0; i < count; i++)
         {
             float sx = x0 + i * (w + gap);
             GameObject slot = new GameObject($"CollSlot_{(isHero ? "Hero" : "Gun")}_{names[i]}", typeof(RectTransform));
@@ -1034,22 +1550,29 @@ public static class OutbreakV13SceneUpdater
             btn.transition = Selectable.Transition.None;
             UnityEventTools.AddPersistentListener(btn.onClick, clicks[i]);
 
-            Image art = isHero
-                ? Img(slot.transform, "Art", arts[i], w * 0.5f - 62f, 8f, 124f, 76f, true)
-                : FitImg(slot.transform, "Art", Sp(arts[i]), w * 0.5f, 46f, 168f, 64f);
-            art.preserveAspect = true;
+            Image art;
+            if (isHero)
+            {
+                art = Img(slot.transform, "Art", arts[i], 6f, 6f, w - 12f, 82f, false);
+                art.preserveAspect = true;
+            }
+            else
+            {
+                art = FitImg(slot.transform, "Art", Sp(arts[i]), w * 0.5f, 48f, Mathf.Min(82f, w - 14f), 42f);
+                art.preserveAspect = true;
+            }
 
-            Image lockIc = Img(slot.transform, "Lock", "13_rakit_parts/lock_icon.png", w * 0.5f - 18f, 24f, 36f, 42f);
+            Image lockIc = Img(slot.transform, "Lock", "13_rakit_parts/lock_icon.png", w * 0.5f - 13f, 24f, 26f, 32f);
             lockIc.gameObject.SetActive(false);
-            TextMeshProUGUI nmTxt = TextBox(slot.transform, "Name", 8f, h - 70f, w - 16f, 28f, names[i], 21, Color.white, TextAlignmentOptions.Center, 14);
+            TextMeshProUGUI nmTxt = TextBox(slot.transform, "Name", 4f, h - 68f, w - 8f, 24f, names[i], w < 120f ? 13 : 19, Color.white, TextAlignmentOptions.Center, 10);
 
-            Image chk = Img(slot.transform, "Check", "06_icons_ui/png/check_badge.png", w - 34f, 6f, 28f, 28f);
-            GameObject eqTag = TagBox(slot.transform, "TagEquipped", 12f, h - 38f, w - 24f, 28f, "EQUIPPED", "green", 15);
-            GameObject eqBtn = Btn(slot.transform, "BtnEquip", 12f, h - 38f, w - 24f, 28f, "EQUIP", "yellow", "S", 15, clicks[i]);
+            Image chk = Img(slot.transform, "Check", "06_icons_ui/png/check_badge.png", w - 24f, 4f, 20f, 20f);
+            GameObject eqTag = TagBox(slot.transform, "TagEquipped", 5f, h - 36f, w - 10f, 26f, "EQUIPPED", "green", w < 120f ? 10 : 14);
+            GameObject eqBtn = Btn(slot.transform, "BtnEquip", 5f, h - 36f, w - 10f, 26f, "EQUIP", "yellow", "S", w < 120f ? 11 : 14, clicks[i]);
 
             GameObject pChip = LocalGroup("PriceChip", slot.transform, w, h);
-            ColorRect(pChip.transform, "Bg", 22f, h - 38f, w - 44f, 28f, ColDarkBox);
-            TextMeshProUGUI pTxt = TextBox(pChip.transform, "PriceTxt", 26f, h - 38f, w - 52f, 28f, "1.500", 15, ColGold, TextAlignmentOptions.Center, 11);
+            ColorRect(pChip.transform, "Bg", 6f, h - 36f, w - 12f, 26f, ColDarkBox);
+            TextMeshProUGUI pTxt = TextBox(pChip.transform, "PriceTxt", 6f, h - 36f, w - 12f, 26f, "1.000", w < 120f ? 10 : 14, ColGold, TextAlignmentOptions.Center, 8);
             pChip.SetActive(false);
 
             SerializedProperty el = prop.GetArrayElementAtIndex(i);
@@ -1079,20 +1602,21 @@ public static class OutbreakV13SceneUpdater
 
         float bx = 420f, by = 160f, bw = 1080f, bh = 760f;
         GameObject panel = SectionBox(root.transform, "BgPickerPanel", bx, by, bw, bh, "", null);
-        ColorRect(panel.transform, "HeaderBg", 0f, 0f, bw, 72f, new Color(0.16f, 0.16f, 0.18f, 1f));
-        ColorRect(panel.transform, "HeaderLine", 0f, 66f, bw, 6f, ColHazard);
+        ColorRect(panel.transform, "HeaderBg", 0f, 0f, bw, 72f, new Color(0.12f, 0.14f, 0.19f, 1f));
+        ColorRect(panel.transform, "HeaderLine", 0f, 66f, bw, 6f, ColDarah);
         TextPairBox(panel.transform, "Title", 28f, 12f, 560f, 48f, "PROFILE BACKGROUND", 34, Color.white, TextAlignmentOptions.MidlineLeft, 22);
         Image pStar = Img(panel.transform, "StarIc", "06_icons_ui/png/star_filled.png", bw - 156f, 22f, 28f, 28f);
         pStar.preserveAspect = true;
         so.FindProperty("bgPickerStarsText").objectReferenceValue = TextBox(panel.transform, "StarsTxt", bw - 122f, 18f, 104f, 36f, "0 / 15", 24, ColGold, TextAlignmentOptions.MidlineLeft, 16);
 
-        string[] bgNames = { "CITY STREETS", "DUSK DISTRICT", "CITY MAP", "SAFEHOUSE", "RED ZONE", "GOLDEN HOUR" };
+        // ALL 5 real Stage Maps + City Map (zero fake tinted duplicates!)
+        string[] bgNames = { "CITY STREETS", "DUSK BRIDGE", "TOXIC TOWER", "DOWNTOWN RAIN", "RED ZONE", "CITY MAP" };
         string[] bgPaths =
         {
-            "02_background/bg_game.jpg", "02_background/bg_game2.jpg", "02_background/bg_map.jpg",
-            "02_background/bg_1_foto_gelap.jpg", "02_background/bg_game.jpg", "02_background/bg_game2.jpg"
+            "02_background/bg_game.jpg", "02_background/bg_game2.jpg", "02_background/bg_game3.jpg",
+            "02_background/bg_game4.jpg", "02_background/bg_game5.jpg", "02_background/bg_map.jpg"
         };
-        Color[] bgTints = { Color.clear, Color.clear, Color.clear, Color.clear, new Color(0.702f, 0f, 0f, 0.42f), new Color(1f, 0.690f, 0f, 0.36f) };
+        Color[] bgTints = { Color.clear, Color.clear, Color.clear, Color.clear, Color.clear, Color.clear };
         UnityAction[] bgClicks = { ctrl.SelectBgOption0, ctrl.SelectBgOption1, ctrl.SelectBgOption2, ctrl.SelectBgOption3, ctrl.SelectBgOption4, ctrl.SelectBgOption5 };
 
         SetSpriteArray(so, "profileBgSprites", bgPaths);
@@ -1144,8 +1668,8 @@ public static class OutbreakV13SceneUpdater
         }
 
         TextBox(panel.transform, "Hint", 40f, bh - 144f, bw - 80f, 30f, "Earn stars in missions to unlock more backgrounds.", 20, ColMuted, TextAlignmentOptions.Center, 14);
-        Btn(panel.transform, "Btn_BgCancel", bw * 0.5f - 316f, bh - 104f, 296f, 70f, "CANCEL", "dark", "M", 28, ctrl.CloseProfileBgPicker);
-        Btn(panel.transform, "Btn_BgApply", bw * 0.5f + 20f, bh - 104f, 296f, 70f, "APPLY", "green", "M", 30, ctrl.ApplyProfileBgPicker);
+        ComicBtn(panel.transform, "Btn_BgCancel", bw * 0.5f - 316f, bh - 104f, 296f, 70f, "CANCEL", "dark", 28, ctrl.CloseProfileBgPicker);
+        ComicBtn(panel.transform, "Btn_BgApply", bw * 0.5f + 20f, bh - 104f, 296f, 70f, "APPLY", "green", 30, ctrl.ApplyProfileBgPicker);
 
         root.SetActive(false);
         so.FindProperty("bgPickerPopupRoot").objectReferenceValue = root;
@@ -1153,7 +1677,7 @@ public static class OutbreakV13SceneUpdater
 
     // ===================== POPUP 4: SURVIVAL GUIDE (ALL 9 VIEWS, REAL GAME DATA!) =====================
 
-    private static void BuildGuidePopup(Transform parent, OutbreakMenuV13Controller ctrl, SerializedObject so)
+    private static void BuildGuidePopup(Transform parent, OutbreakUIManager uiManager, OutbreakMenuV13Controller ctrl, SerializedObject so)
     {
         GameObject pop = CreateBigPopupFrame(parent, "Popup_Guide", "SURVIVAL GUIDE", ctrl.CloseActivePopup);
         so.FindProperty("guidePopupRoot").objectReferenceValue = pop;
@@ -1161,7 +1685,7 @@ public static class OutbreakV13SceneUpdater
         float sbx = 182f, sbw = 286f, top = 216f, bot = 112f + 880f - 30f, sbh = bot - top;
         float gx0 = sbx + sbw + 24f, gw = (150f + 1620f - 32f) - gx0;
 
-        // Sidebar
+        // Sidebar (8 navigation pages including ZOMBIES bestiary!)
         GameObject sb = SectionBox(pop.transform, "GuideSidebar", sbx, top, sbw, sbh, "", null);
         var navSpec = new (string lbl, bool isHeader, UnityAction act)[]
         {
@@ -1169,6 +1693,8 @@ public static class OutbreakV13SceneUpdater
             ("BASICS", true, null),
             ("HOW TO PLAY", false, ctrl.OpenGuideHowToPlay),
             ("MISSIONS", false, ctrl.OpenGuideMissions),
+            ("ENEMIES", true, null),
+            ("ZOMBIES", false, ctrl.OpenGuideZombies),
             ("GEAR", true, null),
             ("HEROES", false, ctrl.OpenGuideHeroes),
             ("GUNS", false, ctrl.OpenGuideGuns),
@@ -1176,53 +1702,52 @@ public static class OutbreakV13SceneUpdater
             ("MEDKIT", false, ctrl.OpenGuideMedkit),
             ("AMMO BOX", false, ctrl.OpenGuideAmmoBox)
         };
-        var navImgs = new Image[7];
-        var navTxts = new TextMeshProUGUI[7];
-        var navStrips = new GameObject[7];
+        var navImgs = new Image[8];
+        var navTxts = new TextMeshProUGUI[8];
+        var navStrips = new GameObject[8];
         so.FindProperty("guideNavActiveSprite").objectReferenceValue = Sp("16_popups/png/guide_nav_active_blank.png");
         so.FindProperty("guideNavInactiveSprite").objectReferenceValue = Sp("16_popups/png/guide_nav_blank.png");
-        float ny = 18f;
+        float ny = 14f;
         int ni = 0;
         foreach (var item in navSpec)
         {
             if (item.isHeader)
             {
-                TextBox(sb.transform, $"Cat_{item.lbl}", 20f, ny, sbw - 40f, 30f, item.lbl, 16, ColGold, TextAlignmentOptions.MidlineLeft, 12);
-                ny += 32f;
+                TextBox(sb.transform, $"Cat_{item.lbl}", 20f, ny, sbw - 40f, 24f, item.lbl, 15, ColGold, TextAlignmentOptions.MidlineLeft, 11);
+                ny += 25f;
             }
             else
             {
                 GameObject nb = new GameObject($"Nav_{item.lbl}", typeof(RectTransform));
                 nb.transform.SetParent(sb.transform, false);
-                Place(nb.GetComponent<RectTransform>(), 14f, ny, sbw - 28f, 52f);
-                Image bg = Img(nb.transform, "Bg", ni == 0 ? "16_popups/png/guide_nav_active_blank.png" : "16_popups/png/guide_nav_blank.png", 0f, 0f, sbw - 28f, 52f);
+                Place(nb.GetComponent<RectTransform>(), 14f, ny, sbw - 28f, 46f);
+                Image bg = Img(nb.transform, "Bg", ni == 0 ? "16_popups/png/guide_nav_active_blank.png" : "16_popups/png/guide_nav_blank.png", 0f, 0f, sbw - 28f, 46f);
                 bg.raycastTarget = true;
                 Button b = bg.gameObject.AddComponent<Button>();
                 b.transition = Selectable.Transition.None;
                 UnityEventTools.AddPersistentListener(b.onClick, item.act);
-                Image strip = ColorRect(nb.transform, "ActiveStrip", 0f, 44f, sbw - 28f, 4f, ColHazard);
+                Image strip = ColorRect(nb.transform, "ActiveStrip", 0f, 40f, sbw - 28f, 4f, ColHazard);
                 strip.gameObject.SetActive(false);
-                TextMeshProUGUI txt = TextBox(nb.transform, "Lbl", 20f, 0f, sbw - 56f, 44f, item.lbl, 20, ni == 0 ? Color.white : ColSoft, TextAlignmentOptions.MidlineLeft, 14);
+                TextMeshProUGUI txt = TextBox(nb.transform, "Lbl", 20f, 0f, sbw - 56f, 40f, item.lbl, 19, ni == 0 ? Color.white : ColSoft, TextAlignmentOptions.MidlineLeft, 13);
                 navImgs[ni] = bg;
                 navTxts[ni] = txt;
                 navStrips[ni] = strip.gameObject;
                 ni++;
-                ny += 58f;
+                ny += 51f;
             }
         }
-        TextBox(sb.transform, "VerLbl", 10f, sbh - 34f, sbw - 20f, 24f, "OUTBREAK  v0.1", 15, ColMuted, TextAlignmentOptions.Center, 12);
+        TextBox(sb.transform, "VerLbl", 10f, sbh - 30f, sbw - 20f, 22f, "OUTBREAK  v0.1", 14, ColMuted, TextAlignmentOptions.Center, 11);
         AssignArray(so.FindProperty("guideNavImages"), navImgs);
         AssignArray(so.FindProperty("guideNavTexts"), navTxts);
         AssignArray(so.FindProperty("guideNavActiveStrips"), navStrips);
 
-        // Right Page Title Bar
-        ColorRect(pop.transform, "PageTitleOut", gx0 - 3f, top - 3f, gw + 6f, 66f, ColInk);
-        ColorRect(pop.transform, "PageTitleBg", gx0, top, gw, 60f, ColDarkBox);
-        ColorRect(pop.transform, "PageTitleBar", gx0 + 4f, top + 10f, 8f, 40f, ColDarah);
-        AssignArray(so.FindProperty("guidePageTitleTexts"), TextPairBox(pop.transform, "GuidePageTitle", gx0 + 26f, top + 6f, 420f, 48f, "SURVIVAL GUIDE", 30, Color.white, TextAlignmentOptions.MidlineLeft, 20));
-        so.FindProperty("guidePageSubText").objectReferenceValue = TextBox(pop.transform, "GuidePageSub", gx0 + 380f, top + 10f, gw - 550f, 42f, "Everything you need to stay alive", 19, ColMuted, TextAlignmentOptions.MidlineLeft, 13);
+        // Right Page Title Bar (Comic-Action v2 dark gunmetal bar + slanted crimson accent + Comic BACK button)
+        Img(pop.transform, "PageTitleBgV2", "13_rakit_parts/v2_comic_row_dark.png", gx0 - 2f, top - 2f, gw + 4f, 66f);
+        ColorRect(pop.transform, "PageTitleBar", gx0 + 6f, top + 9f, 8f, 44f, ColDarah);
+        AssignArray(so.FindProperty("guidePageTitleTexts"), TextPairBox(pop.transform, "GuidePageTitle", gx0 + 28f, top + 6f, 420f, 48f, "SURVIVAL GUIDE", 30, Color.white, TextAlignmentOptions.MidlineLeft, 20));
+        so.FindProperty("guidePageSubText").objectReferenceValue = TextBox(pop.transform, "GuidePageSub", gx0 + 360f, top + 10f, gw - 540f, 42f, "Everything you need to stay alive", 19, ColSoft, TextAlignmentOptions.MidlineLeft, 13);
 
-        GameObject backBtn = Btn(pop.transform, "Btn_GuideBack", gx0 + gw - 156f, top + 8f, 144f, 42f, null, "dark", "S", 20, ctrl.GuideBackButton);
+        GameObject backBtn = ComicBtn(pop.transform, "Btn_GuideBack", gx0 + gw - 160f, top + 8f, 146f, 44f, null, "dark", 20, ctrl.GuideBackButton);
         so.FindProperty("guideBackBtnObj").objectReferenceValue = backBtn;
         Image bArrow = Img(backBtn.transform, "BackArrow", "06_icons_ui/png/uiicon_play.png", 20f, 14f, 16f, 18f, true);
         bArrow.preserveAspect = true;
@@ -1230,9 +1755,9 @@ public static class OutbreakV13SceneUpdater
 
         // Content area bounds: gx0, ct=top+78, gw, ch=bot-ct
         float ct = top + 78f, ch = bot - ct;
-        var pages = new GameObject[9];
+        var pages = new GameObject[11];
         pages[0] = BuildGuidePageHome(pop.transform, gx0, ct, gw, ch, ctrl);
-        pages[1] = BuildGuidePageHowToPlay(pop.transform, gx0, ct, gw, ch);
+        pages[1] = BuildGuidePageHowToPlay(pop.transform, gx0, ct, gw, ch, uiManager);
         pages[2] = BuildGuidePageMissions(pop.transform, gx0, ct, gw, ch);
         pages[3] = BuildGuidePageHeroesGrid(pop.transform, gx0, ct, gw, ch, ctrl, so);
         pages[4] = BuildGuidePageGunsGrid(pop.transform, gx0, ct, gw, ch, ctrl, so);
@@ -1240,62 +1765,276 @@ public static class OutbreakV13SceneUpdater
         pages[6] = BuildGuidePageItem(pop.transform, gx0, ct, gw, ch, false);
         pages[7] = BuildGuidePageGearDetail(pop.transform, gx0, ct, gw, ch, true, ctrl, so);
         pages[8] = BuildGuidePageGearDetail(pop.transform, gx0, ct, gw, ch, false, ctrl, so);
+        pages[9] = BuildGuidePageZombiesGrid(pop.transform, gx0, ct, gw, ch, ctrl, so);
+        pages[10] = BuildGuidePageZombieDetail(pop.transform, gx0, ct, gw, ch, ctrl, so);
         AssignArray(so.FindProperty("guidePagePanels"), pages);
     }
 
     private static GameObject BuildGuidePageHome(Transform parent, float x, float y, float w, float h, OutbreakMenuV13Controller ctrl)
     {
         GameObject p = Group("GuidePage_Home", parent);
-        float cw = (w - 36f) / 3f, ch = (h - 18f) * 0.5f;
-        var cards = new (Color col, string chip, string cat, string title, string art, float aw, float ah, float ay, bool flip, bool shadow, UnityAction act)[]
+        float ch = (h - 18f) * 0.5f;
+        float topCw = (w - 36f) / 3f;
+        float botCw = (w - 54f) / 4f;
+
+        // Top Row (3 big cards): HOW TO PLAY, MISSIONS, ZOMBIES (6 Enemies with clean high-res Mutant Boss!)
+        var topCards = new (int bgIdx, Color col, string chip, string cat, string title, string art, float aw, float ah, float ay, bool flip, bool shadow, UnityAction act)[]
         {
-            (new Color(1f, 0.596f, 0.102f, 1f), "4 CONTROLS", "BASICS", "HOW TO PLAY", "16_popups/png/guide_art_mouse_wasd.png", 268f, 128f, 70f, false, false, ctrl.OpenGuideHowToPlay),
-            (new Color(0.698f, 0.40f, 0.949f, 1f), "5 MISSIONS", "BASICS", "MISSIONS", "16_popups/png/guide_art_missions_hex.png", 256f, 150f, 56f, false, false, ctrl.OpenGuideMissions),
-            (new Color(0.937f, 0.231f, 0.212f, 1f), "3 HEROES", "GEAR", "HEROES", "10_game_art_png/hero_run.png", 224f, 148f, 54f, true, true, ctrl.OpenGuideHeroes),
-            (ColGold, "3 GUNS", "GEAR", "GUNS", "16_popups/png/guide_art_guns_pair.png", 274f, 144f, 60f, false, false, ctrl.OpenGuideGuns),
-            (new Color(0.486f, 0.788f, 0.231f, 1f), "+25 HP", "ITEMS", "MEDKIT", "13_shop_komponen/png/artitem_medkit_x1.png", 238f, 184f, 38f, false, true, ctrl.OpenGuideMedkit),
-            (new Color(0.306f, 0.761f, 1f, 1f), "+30 AMMO", "ITEMS", "AMMO BOX", "13_shop_komponen/png/artitem_ammo_x1.png", 238f, 184f, 38f, false, true, ctrl.OpenGuideAmmoBox)
+            (0, new Color(1f, 0.596f, 0.102f, 1f), "4 CONTROLS", "BASICS", "HOW TO PLAY", "16_popups/png/guide_art_mouse_wasd.png", 268f, 128f, 68f, false, false, ctrl.OpenGuideHowToPlay),
+            (1, new Color(0.698f, 0.40f, 0.949f, 1f), "5 MISSIONS", "BASICS", "MISSIONS", "16_popups/png/guide_art_missions_hex.png", 256f, 150f, 54f, false, false, ctrl.OpenGuideMissions),
+            (4, new Color(0.486f, 0.85f, 0.24f, 1f), "6 ZOMBIES", "ENEMIES", "ZOMBIES", "10_game_art_png/zombie_boss_clean.png", 206f, 182f, 34f, false, true, ctrl.OpenGuideZombies)
         };
-        for (int i = 0; i < 6; i++)
+        for (int i = 0; i < topCards.Length; i++)
         {
-            var c = cards[i];
-            float cx = x + (i % 3) * (cw + 18f), cy = y + (i / 3) * (ch + 18f);
-            GameObject card = new GameObject($"GuideCat_{c.title}", typeof(RectTransform));
-            card.transform.SetParent(p.transform, false);
-            Place(card.GetComponent<RectTransform>(), cx, cy, cw, ch);
+            var c = topCards[i];
+            BuildGuideHomeCard(p.transform, x + i * (topCw + 18f), y, topCw, ch, c.bgIdx, c.col, c.chip, c.cat, c.title, c.art, c.aw, c.ah, c.ay, c.flip, c.shadow, c.act);
+        }
 
-            // Chamfered radial-glow card background matching popup_guide_home.png 1:1
-            Image bg = Img(card.transform, "CardBg", $"16_popups/png/guide_home_card_bg_{i}.png", 0f, 0f, cw, ch);
-            bg.raycastTarget = true;
-            Button b = bg.gameObject.AddComponent<Button>();
-            b.transition = Selectable.Transition.ColorTint;
-            b.targetGraphic = bg;
-            UnityEventTools.AddPersistentListener(b.onClick, c.act);
-
-            // Top-left chip text sitting inside the dark chamfered chip well
-            TextBox(card.transform, "ChipTxt", 16f, 18f, 134f, 34f, c.chip, 16, c.col, TextAlignmentOptions.Center, 12);
-
-            if (c.shadow)
-                Img(card.transform, "ArtShadow", "13_rakit_parts/ellipse_black.png", cw * 0.5f - 78f, c.ay + c.ah - 26f, 156f, 24f, false, 0.55f);
-
-            Image art = Img(card.transform, "Art", c.art, cw * 0.5f - c.aw * 0.5f, c.ay, c.aw, c.ah, c.flip);
-            art.preserveAspect = true;
-
-            ColorRect(card.transform, "Divider", cw * 0.14f, ch - 88f, cw * 0.72f, 2f, new Color(c.col.r, c.col.g, c.col.b, 0.65f));
-            TextBox(card.transform, "Cat", 12f, ch - 80f, cw - 24f, 24f, c.cat, 16, c.col, TextAlignmentOptions.Center, 12);
-            TextPairBox(card.transform, "Title", 12f, ch - 56f, cw - 24f, 44f, c.title, 34, Color.white, TextAlignmentOptions.Center, 22);
+        // Bottom Row (4 cards): HEROES, GUNS, MEDKIT, AMMO BOX
+        var botCards = new (int bgIdx, Color col, string chip, string cat, string title, string art, float aw, float ah, float ay, bool flip, bool shadow, UnityAction act)[]
+        {
+            (2, new Color(0.937f, 0.231f, 0.212f, 1f), "7 HEROES", "GEAR", "HEROES", "10_game_art_png/hero_run.png", 178f, 134f, 60f, true, true, ctrl.OpenGuideHeroes),
+            (3, ColGold, "7 GUNS", "GEAR", "GUNS", "16_popups/png/guide_art_guns_pair.png", 224f, 126f, 66f, false, false, ctrl.OpenGuideGuns),
+            (4, new Color(0.486f, 0.788f, 0.231f, 1f), "+25 HP", "ITEMS", "MEDKIT", "13_shop_komponen/png/artitem_medkit_x1.png", 190f, 150f, 48f, false, true, ctrl.OpenGuideMedkit),
+            (5, new Color(0.306f, 0.761f, 1f, 1f), "+30 AMMO", "ITEMS", "AMMO BOX", "13_shop_komponen/png/artitem_ammo_x1.png", 190f, 150f, 48f, false, true, ctrl.OpenGuideAmmoBox)
+        };
+        for (int i = 0; i < botCards.Length; i++)
+        {
+            var c = botCards[i];
+            BuildGuideHomeCard(p.transform, x + i * (botCw + 18f), y + ch + 18f, botCw, ch, c.bgIdx, c.col, c.chip, c.cat, c.title, c.art, c.aw, c.ah, c.ay, c.flip, c.shadow, c.act);
         }
         return p;
     }
 
-    private static GameObject BuildGuidePageHowToPlay(Transform parent, float x, float y, float w, float h)
+    private static void BuildGuideHomeCard(Transform parent, float cx, float cy, float cw, float ch, int bgIdx, Color col, string chip, string cat, string title, string artPath, float aw, float ah, float ay, bool flip, bool shadow, UnityAction act)
+    {
+        GameObject card = new GameObject($"GuideCat_{title}", typeof(RectTransform));
+        card.transform.SetParent(parent, false);
+        Place(card.GetComponent<RectTransform>(), cx, cy, cw, ch);
+
+        Image bg = Img(card.transform, "CardBg", $"16_popups/png/guide_home_card_bg_{bgIdx}.png", 0f, 0f, cw, ch);
+        bg.raycastTarget = true;
+        Button b = bg.gameObject.AddComponent<Button>();
+        b.transition = Selectable.Transition.ColorTint;
+        b.targetGraphic = bg;
+        UnityEventTools.AddPersistentListener(b.onClick, act);
+
+        TextBox(card.transform, "ChipTxt", 12f, 16f, Mathf.Min(134f, cw * 0.56f), 32f, chip, 15, col, TextAlignmentOptions.Center, 11);
+
+        if (shadow)
+            Img(card.transform, "ArtShadow", "13_rakit_parts/ellipse_black.png", cw * 0.5f - 66f, ay + ah - 24f, 132f, 22f, false, 0.55f);
+
+        Image art = Img(card.transform, "Art", artPath, cw * 0.5f - aw * 0.5f, ay, aw, ah, flip);
+        art.preserveAspect = true;
+
+        ColorRect(card.transform, "Divider", cw * 0.14f, ch - 84f, cw * 0.72f, 2f, new Color(col.r, col.g, col.b, 0.65f));
+        TextBox(card.transform, "Cat", 10f, ch - 76f, cw - 20f, 22f, cat, 15, col, TextAlignmentOptions.Center, 11);
+        TextPairBox(card.transform, "Title", 10f, ch - 52f, cw - 20f, 40f, title, cw < 300f ? 28 : 34, Color.white, TextAlignmentOptions.Center, 18);
+    }
+
+    // Complete 6-Zombie Collectible Card Grid (styled JUST LIKE HEROES — click any card for Dossier Detail!)
+    private static GameObject BuildGuidePageZombiesGrid(Transform parent, float x, float y, float w, float h, OutbreakMenuV13Controller ctrl, SerializedObject so)
+    {
+        GameObject p = Group("GuidePage_Zombies", parent);
+
+        BuildFilterRow(p.transform, x, y,
+            new[] { "ALL ROLES", "NORMAL", "FAST", "TANK", "ARMORED", "HAZARD", "BOSS" },
+            new UnityAction[]
+            {
+                ctrl.GuideZombieFilterRole0, ctrl.GuideZombieFilterRole1, ctrl.GuideZombieFilterRole2,
+                ctrl.GuideZombieFilterRole3, ctrl.GuideZombieFilterRole4, ctrl.GuideZombieFilterRole5, ctrl.GuideZombieFilterRole6
+            },
+            so, "zombieFilterRoleImages", "zombieFilterRoleTexts");
+        ColorRect(p.transform, "Line", x, y + 50f, w, 3f, new Color(0.20f, 0.24f, 0.32f, 1f));
+
+        var zombies = new (string name, string role, string mis, Color col, string cardArt, UnityAction open)[]
+        {
+            ("WALKER",      "NORMAL",  "M1–M5",   new Color(0.58f, 0.80f, 0.34f, 1f), "10_game_art_png/zombie_slot_walker.png", ctrl.OpenGuideZombieDetail0),
+            ("RUNNER",      "FAST",    "M2–M5",   new Color(1.00f, 0.54f, 0.14f, 1f), "10_game_art_png/zombie_slot_runner.png", ctrl.OpenGuideZombieDetail1),
+            ("HEAVY",       "TANK",    "M1–M5",   new Color(0.95f, 0.75f, 0.16f, 1f), "10_game_art_png/zombie_slot_heavy.png",  ctrl.OpenGuideZombieDetail2),
+            ("RIOT",        "ARMORED", "M3–M5",   new Color(0.28f, 0.70f, 1.00f, 1f), "10_game_art_png/zombie_slot_riot.png",   ctrl.OpenGuideZombieDetail3),
+            ("TOXIC",       "HAZARD",  "M4–M5",   new Color(0.46f, 0.94f, 0.20f, 1f), "10_game_art_png/zombie_slot_toxic.png",  ctrl.OpenGuideZombieDetail4),
+            ("MUTANT BOSS", "BOSS",    "M5 BOSS", new Color(0.94f, 0.20f, 0.22f, 1f), "10_game_art_png/zombie_slot_boss.png",   ctrl.OpenGuideZombieDetail5)
+        };
+
+        float gridY = y + 66f;
+        float gapX = 20f, gapY = 18f;
+        float cw = (w - 2f * gapX) / 3f;
+        float ch = (h - 104f - gapY) * 0.5f;
+
+        var cardObjs = new GameObject[6];
+        for (int i = 0; i < 6; i++)
+        {
+            var z = zombies[i];
+            float cx = x + (i % 3) * (cw + gapX);
+            float cy = gridY + (i / 3) * (ch + gapY);
+
+            GameObject card = new GameObject($"ZombieGridCard_{z.name}", typeof(RectTransform));
+            card.transform.SetParent(p.transform, false);
+            Place(card.GetComponent<RectTransform>(), cx, cy, cw, ch);
+            cardObjs[i] = card;
+
+            // Bold colored Hero-style comic portrait card frame!
+            ColorRect(card.transform, "InkOut", -4f, -4f, cw + 8f, ch + 8f, ColInk);
+            ColorRect(card.transform, "Frame", 0f, 0f, cw, ch, z.col);
+            Image inner = ColorRect(card.transform, "Inner", 7f, 7f, cw - 14f, ch - 14f, new Color(0.08f, 0.09f, 0.13f, 1f));
+            inner.raycastTarget = true;
+            Button btn = inner.gameObject.AddComponent<Button>();
+            btn.transition = Selectable.Transition.ColorTint;
+            btn.targetGraphic = inner;
+            UnityEventTools.AddPersistentListener(btn.onClick, z.open);
+
+            // Full-bleed styled comic portrait art (440x500 cropped neatly inside mask!)
+            float artH = ch - 68f;
+            GameObject mask = new GameObject("ArtMask", typeof(RectTransform), typeof(RectMask2D));
+            mask.transform.SetParent(card.transform, false);
+            Place(mask.GetComponent<RectTransform>(), 7f, 7f, cw - 14f, artH);
+            Image art = Img(mask.transform, "Art", z.cardArt, 0f, -14f, cw - 14f, (cw - 14f) * (500f / 440f) * 0.72f);
+            art.preserveAspect = true;
+            // Center-fill portrait cleanly inside the art bay
+            Place(art.rectTransform, 0f, 0f, cw - 14f, artH);
+            art.preserveAspect = false;
+
+            // Top-left Role tag + Top-right Spawn Mission pill
+            bool darkRole = (z.col.r * 0.3f + z.col.g * 0.6f + z.col.b * 0.1f) > 0.55f;
+            ColorRect(card.transform, "RoleBg", 14f, 14f, 92f, 24f, z.col);
+            TextBox(card.transform, "RoleTxt", 14f, 14f, 92f, 24f, z.role, 12, darkRole ? ColInk : Color.white, TextAlignmentOptions.Center, 9);
+
+            ColorRect(card.transform, "MisBg", cw - 92f, 14f, 78f, 24f, new Color(0.06f, 0.07f, 0.10f, 0.88f));
+            TextBox(card.transform, "MisTxt", cw - 92f, 14f, 78f, 24f, z.mis, 12, ColGold, TextAlignmentOptions.Center, 9);
+
+            // Bottom bold comic nameplate + INTEL hint
+            ColorRect(card.transform, "NameDiv", 7f, ch - 61f, cw - 14f, 3f, z.col);
+            TextPairBox(card.transform, "Name", 16f, ch - 54f, cw - 96f, 40f, z.name, 26, Color.white, TextAlignmentOptions.MidlineLeft, 16);
+            TextBox(card.transform, "IntelHint", cw - 86f, ch - 48f, 72f, 30f, "INTEL ►", 13, z.col, TextAlignmentOptions.MidlineRight, 10);
+        }
+        AssignArray(so.FindProperty("zombieGridCards"), cardObjs);
+
+        TextBox(p.transform, "LegTxt", x, y + h - 32f, w, 26f, "Click any zombie card to view full combat stats, special abilities & best weapon counter.", 16, ColMuted, TextAlignmentOptions.MidlineLeft, 11);
+        return p;
+    }
+
+    // Full Comic Zombie Dossier Detail Page (mirrors GuidePage_HeroesDetail!)
+    private static GameObject BuildGuidePageZombieDetail(Transform parent, float x, float y, float w, float h, OutbreakMenuV13Controller ctrl, SerializedObject so)
+    {
+        GameObject p = Group("GuidePage_ZombieDetail", parent);
+        float lw = 424f, rx = x + lw + 20f, rw = w - lw - 20f;
+
+        SetSpriteArray(so, "zombieSlotSprites", new[]
+        {
+            "10_game_art_png/zombie_slot_walker.png",
+            "10_game_art_png/zombie_slot_runner.png",
+            "10_game_art_png/zombie_slot_heavy.png",
+            "10_game_art_png/zombie_slot_riot.png",
+            "10_game_art_png/zombie_slot_toxic.png",
+            "10_game_art_png/zombie_slot_boss.png"
+        });
+
+        // Left Dossier Card: Framed Comic Portrait + Name + Pills + 16-Segment HP/DMG/SPD Bars
+        GameObject leftBox = SectionBox(p.transform, "DetailLeft", x, y, lw, h, "", null);
+        Image artBorder = ColorRect(leftBox.transform, "ArtBorder", 14f, 14f, lw - 28f, 254f, ColDarah);
+        so.FindProperty("zombieDetailArtBorder").objectReferenceValue = artBorder;
+        Image dArt = Img(leftBox.transform, "DetailArt", "10_game_art_png/zombie_slot_walker.png", 18f, 18f, lw - 36f, 246f);
+        dArt.preserveAspect = false;
+        so.FindProperty("zombieDetailArtImage").objectReferenceValue = dArt;
+
+        AssignArray(so.FindProperty("zombieDetailNameTexts"),
+            TextPairBox(leftBox.transform, "DetailName", 16f, 278f, lw - 32f, 48f, "WALKER", 38, Color.white, TextAlignmentOptions.Center, 22));
+
+        Image roleBg = ColorRect(leftBox.transform, "RoleBg", lw * 0.5f - 134f, 332f, 126f, 30f, ColToxic);
+        so.FindProperty("zombieDetailRoleBg").objectReferenceValue = roleBg;
+        so.FindProperty("zombieDetailRoleText").objectReferenceValue = TextBox(leftBox.transform, "RoleTxt", lw * 0.5f - 134f, 332f, 126f, 30f, "NORMAL", 15, ColInk, TextAlignmentOptions.Center, 11);
+
+        ColorRect(leftBox.transform, "MisBg", lw * 0.5f + 8f, 332f, 126f, 30f, ColWell);
+        so.FindProperty("zombieDetailMissionText").objectReferenceValue = TextBox(leftBox.transform, "MisTxt", lw * 0.5f + 8f, 332f, 126f, 30f, "M1 – M5", 15, ColGold, TextAlignmentOptions.Center, 11);
+
+        string[] statLbls = { "HP", "DMG", "SPD" };
+        SerializedProperty statsProp = so.FindProperty("zombieDetailStatRows");
+        statsProp.arraySize = 3;
+        for (int r = 0; r < 3; r++)
+        {
+            float sy = 384f + r * 58f;
+            Img(leftBox.transform, $"SRowBg_{r}", "13_rakit_parts/v2_comic_row_dark.png", 14f, sy - 2f, lw - 28f, 52f);
+            TextBox(leftBox.transform, $"SLbl_{r}", 26f, sy, 68f, 48f, statLbls[r], 16, ColMuted, TextAlignmentOptions.MidlineLeft, 12);
+            var segs = new Image[16];
+            float sx0 = 96f, segW = 11f, sgap = 3f;
+            for (int s = 0; s < 16; s++)
+                segs[s] = ColorRect(leftBox.transform, $"Seg_{r}_{s}", sx0 + s * (segW + sgap), sy + 13f, segW, 22f, ColSegOff);
+            TextMeshProUGUI vTxt = TextBox(leftBox.transform, $"SVal_{r}", lw - 102f, sy, 82f, 48f, "90", 20, Color.white, TextAlignmentOptions.MidlineRight, 13);
+            SerializedProperty el = statsProp.GetArrayElementAtIndex(r);
+            AssignArray(el.FindPropertyRelative("segments"), segs);
+            el.FindPropertyRelative("valueText").objectReferenceValue = vTxt;
+        }
+
+        // Right Column: 1) INTEL & BEHAVIOR, 2) RECOMMENDED COUNTER (with gun icon!), 3) ALL ZOMBIES (6 quick-switch)
+        GameObject abBox = SectionBox(p.transform, "IntelBox", rx, y, rw, 130f, "INTEL & BEHAVIOR", null);
+        so.FindProperty("zombieDetailAboutText").objectReferenceValue = TextBox(abBox.transform, "IntelTxt", 20f, 44f, rw - 40f, 78f, "", 18, ColBody, TextAlignmentOptions.TopLeft, 13, true);
+
+        GameObject cntBox = SectionBox(p.transform, "CounterBox", rx, y + 144f, rw, 148f, "RECOMMENDED COUNTER", null);
+        ColorRect(cntBox.transform, "GunWell", 18f, 48f, 136f, 84f, ColWell);
+        Image cntGun = FitImg(cntBox.transform, "CounterGunArt", Sp("17_senjata/png/gun_hazmat.png"), 86f, 90f, 112f, 58f);
+        so.FindProperty("zombieDetailCounterGunImage").objectReferenceValue = cntGun;
+        so.FindProperty("zombieDetailCounterTitleText").objectReferenceValue = TextBox(cntBox.transform, "CounterTitle", 170f, 48f, rw - 190f, 30f, "RAPID FIRE • HAZMAT RIFLE", 19, ColGold, TextAlignmentOptions.MidlineLeft, 13);
+        so.FindProperty("zombieDetailCounterDescText").objectReferenceValue = TextBox(cntBox.transform, "CounterDesc", 170f, 80f, rw - 190f, 58f, "", 16, ColBody, TextAlignmentOptions.TopLeft, 12, true);
+
+        float ry0 = y + 306f, rh = h - 306f;
+        GameObject listBox = SectionBox(p.transform, "ZombieRosterBox", rx, ry0, rw, rh, "ALL ZOMBIES", "Click to switch dossier");
+        string[] zNames = { "WALKER", "RUNNER", "HEAVY", "RIOT", "TOXIC", "MUTANT BOSS" };
+        string[] zRoles = { "NORMAL", "FAST", "TANK", "ARMORED", "HAZARD", "BOSS" };
+        Color[] zCols =
+        {
+            new Color(0.58f, 0.80f, 0.34f, 1f), new Color(1.00f, 0.54f, 0.14f, 1f), new Color(0.95f, 0.75f, 0.16f, 1f),
+            new Color(0.28f, 0.70f, 1.00f, 1f), new Color(0.46f, 0.94f, 0.20f, 1f), new Color(0.94f, 0.20f, 0.22f, 1f)
+        };
+        string[] zIcons =
+        {
+            "14_sprites/zombie_walker/r0_c0.png", "14_sprites/zombie_runner/r4_c1.png", "14_sprites/zombie_heavy/r0_c0.png",
+            "14_sprites/zombie_riot/r0_c0.png", "14_sprites/zombie_toxic/r0_c0.png", "10_game_art_png/zombie_boss_clean.png"
+        };
+        UnityAction[] zClicks =
+        {
+            ctrl.OpenGuideZombieDetail0, ctrl.OpenGuideZombieDetail1, ctrl.OpenGuideZombieDetail2,
+            ctrl.OpenGuideZombieDetail3, ctrl.OpenGuideZombieDetail4, ctrl.OpenGuideZombieDetail5
+        };
+
+        var rBorders = new Image[6];
+        float itemW = (rw - 48f) * 0.5f, itemH = 62f;
+        for (int i = 0; i < 6; i++)
+        {
+            int col = i % 2, row = i / 2;
+            float ix = 16f + col * (itemW + 16f);
+            float iy = 48f + row * (itemH + 12f);
+
+            GameObject it = new GameObject($"ZRow_{i}", typeof(RectTransform));
+            it.transform.SetParent(listBox.transform, false);
+            Place(it.GetComponent<RectTransform>(), ix, iy, itemW, itemH);
+
+            rBorders[i] = ColorRect(it.transform, "Bdr", -3f, -3f, itemW + 6f, itemH + 6f, ColInk);
+            Image bg = ColorRect(it.transform, "Bg", 0f, 0f, itemW, itemH, ColWell);
+            bg.raycastTarget = true;
+            Button rb = bg.gameObject.AddComponent<Button>();
+            rb.transition = Selectable.Transition.None;
+            UnityEventTools.AddPersistentListener(rb.onClick, zClicks[i]);
+
+            ColorRect(it.transform, "Accent", 0f, 0f, 6f, itemH, zCols[i]);
+            Image ic = Img(it.transform, "Ic", zIcons[i], 14f, 6f, 52f, 50f, i == 2);
+            ic.preserveAspect = true;
+            TextBox(it.transform, "Nm", 74f, 6f, itemW - 84f, 28f, zNames[i], 19, Color.white, TextAlignmentOptions.MidlineLeft, 13);
+            TextBox(it.transform, "Rl", 74f, 34f, itemW - 84f, 22f, zRoles[i], 13, zCols[i], TextAlignmentOptions.MidlineLeft, 10);
+        }
+        AssignArray(so.FindProperty("zombieDetailRosterBorders"), rBorders);
+        return p;
+    }
+
+    private static GameObject BuildGuidePageHowToPlay(Transform parent, float x, float y, float w, float h, OutbreakUIManager uiManager)
     {
         GameObject p = Group("GuidePage_HowToPlay", parent);
         float gh = 104f;
         GameObject goal = SectionBox(p.transform, "GoalBox", x, y, w, gh, "GOAL", null);
         Image hpIc = Img(goal.transform, "GoalIcon", "07_stats_bars/ikon/ikon_hp_heart_chip.png", 20f, 44f, 46f, 46f);
         hpIc.preserveAspect = true;
-        TextBox(goal.transform, "GoalTxt", 82f, 42f, w - 102f, 52f, "Complete the mission objective before time runs out. Keep HP above 0 (and above 50% in Mission 3).", 19, Color.white, TextAlignmentOptions.MidlineLeft, 14, true);
+        TextBox(goal.transform, "GoalTxt", 82f, 42f, w - 380f, 52f, "Complete the mission objective before time runs out. Keep HP above 0 (and above 50% in Mission 3).", 18, Color.white, TextAlignmentOptions.MidlineLeft, 13, true);
+        ComicBtn(goal.transform, "Btn_GuideReplayTutorial", w - 284f, 38f, 266f, 54f, "REPLAY TUTORIAL", "green", 20, uiManager != null ? (UnityAction)uiManager.ReplayTutorial : null);
 
         float cy0 = y + gh + 18f, cw = (w - 20f) * 0.5f, ch = (h - gh - 38f) * 0.5f;
         BuildHowControlCard(p.transform, x, cy0, cw, ch, "MOVE", null, "Press W, A, S, D (or Arrows)\nto move up, down, left,\nand right across the road.", "WASD", null);
@@ -1338,53 +2077,70 @@ public static class OutbreakV13SceneUpdater
     private static GameObject BuildGuidePageMissions(Transform parent, float x, float y, float w, float h)
     {
         GameObject p = Group("GuidePage_Missions", parent);
-        float th = 418f;
-        GameObject tbl = SectionBox(p.transform, "AllMissionsBox", x, y, w, th, "ALL MISSIONS", null);
-        TextBox(tbl.transform, "ColMap", 360f, 14f, 150f, 26f, "MAP", 15, ColMuted, TextAlignmentOptions.MidlineLeft, 11);
-        TextBox(tbl.transform, "ColObj", 550f, 14f, 260f, 26f, "OBJECTIVE", 15, ColMuted, TextAlignmentOptions.MidlineLeft, 11);
-        TextBox(tbl.transform, "ColTime", 860f, 14f, 140f, 26f, "TIME", 15, ColMuted, TextAlignmentOptions.MidlineLeft, 11);
-        TextBox(tbl.transform, "ColRew", w - 160f, 14f, 136f, 26f, "REWARD", 15, ColMuted, TextAlignmentOptions.MidlineRight, 11);
+        float th = 426f;
+        GameObject tbl = SectionBox(p.transform, "AllMissionsBox", x, y, w, th, "", null);
+
+        // Bold electric-blue slanted comic ribbon header (matching approved v2 Missions Guide!)
+        Img(tbl.transform, "HeaderBlueV2", "13_rakit_parts/v2_comic_header_blue.png", 12f, 8f, 460f, 44f);
+        TextPairBox(tbl.transform, "HeaderBlueTxt", 32f, 10f, 420f, 40f, "SURVIVAL GUIDE  •  5 MISSIONS", 22, Color.white, TextAlignmentOptions.MidlineLeft, 15);
+        TextBox(tbl.transform, "ColObj", 488f, 14f, 300f, 28f, "OBJECTIVE", 15, ColMuted, TextAlignmentOptions.MidlineLeft, 11);
+        TextBox(tbl.transform, "ColTime", 830f, 14f, 140f, 28f, "TIME", 15, ColMuted, TextAlignmentOptions.MidlineLeft, 11);
+        TextBox(tbl.transform, "ColRew", w - 168f, 14f, 140f, 28f, "REWARD", 15, ColMuted, TextAlignmentOptions.MidlineRight, 11);
+
+        string[] zoneNames = { "", "M1 · HIGHWAY", "M2 · OLD BRIDGE", "M3 · TOXIC TOWER", "M4 · DOWNTOWN", "M5 · RED ZONE" };
+        string[] mapTags = { "", "MAP 1 • CITY  •  EASY", "MAP 2 • DUSK  •  NORMAL", "MAP 3 • TOXIC  •  HARD", "MAP 4 • RAIN  •  EXPERT", "MAP 5 • RED ZONE  •  NIGHTMARE" };
+        string[] badgeFiles =
+        {
+            "",
+            "18_loading_misi/png/loading_target_badge_mission1_easy.png",
+            "18_loading_misi/png/loading_target_badge_mission2_normal.png",
+            "18_loading_misi/png/loading_target_badge_mission3_hard.png",
+            "18_loading_misi/png/loading_target_badge_mission4_expert.png",
+            "18_loading_misi/png/loading_target_badge_mission5_nightmare.png"
+        };
 
         for (int i = 0; i < 5; i++)
         {
             int n = i + 1;
-            float ry = 48f + i * 72f;
-            ColorRect(tbl.transform, $"Row_{n}", 16f, ry, w - 32f, 62f, ColWell);
-            Img(tbl.transform, $"Hex_{n}", $"13_rakit_parts/pin_hex_{n}.png", 30f, ry + 6f, 46f, 50f).preserveAspect = true;
-            Img(tbl.transform, $"Ic_{n}", MissionPinIcons[n], 40f, ry + 16f, 26f, 26f).preserveAspect = true;
-            TextBox(tbl.transform, $"M_{n}", 94f, ry + 4f, 220f, 30f, $"MISSION {n}", 22, Color.white, TextAlignmentOptions.MidlineLeft, 15);
-            TextBox(tbl.transform, $"D_{n}", 94f, ry + 34f, 220f, 22f, MissionDiffs[n], 15, MissionColors[n], TextAlignmentOptions.MidlineLeft, 11);
-            TextBox(tbl.transform, $"Map_{n}", 360f, ry, 180f, 62f, OutbreakUIManager.IsDuskMission(n) ? "MAP 2 • DUSK" : "MAP 1 • CITY", 18, ColSoft, TextAlignmentOptions.MidlineLeft, 13);
-            TextBox(tbl.transform, $"Obj_{n}", 550f, ry, 300f, 62f, MissionGuideObjs[n], 20, Color.white, TextAlignmentOptions.MidlineLeft, 13);
-            TextBox(tbl.transform, $"Tm_{n}", 860f, ry, 140f, 62f, MissionGuideTimes[n], 20, Color.white, TextAlignmentOptions.MidlineLeft, 13);
-            TextBox(tbl.transform, $"Rw_{n}", w - 180f, ry, 154f, 62f, MissionGuideRewards[n], 24, ColGold, TextAlignmentOptions.MidlineRight, 16);
+            float ry = 60f + i * 71f;
+            Img(tbl.transform, $"RowBg_{n}", "13_rakit_parts/v2_comic_row_dark.png", 14f, ry, w - 28f, 64f);
+            ColorRect(tbl.transform, $"RowBar_{n}", 18f, ry + 5f, 7f, 52f, MissionColors[n]);
+            Img(tbl.transform, $"Badge_{n}", badgeFiles[n], 34f, ry + 5f, 52f, 52f).preserveAspect = true;
+            TextPairBox(tbl.transform, $"M_{n}", 98f, ry + 5f, 360f, 30f, zoneNames[n], 22, Color.white, TextAlignmentOptions.MidlineLeft, 15);
+            TextBox(tbl.transform, $"Map_{n}", 98f, ry + 34f, 360f, 22f, mapTags[n], 14, MissionColors[n], TextAlignmentOptions.MidlineLeft, 10);
+            TextBox(tbl.transform, $"Obj_{n}", 488f, ry, 326f, 62f, MissionGuideObjs[n], 20, Color.white, TextAlignmentOptions.MidlineLeft, 13);
+            ColorRect(tbl.transform, $"TmBg_{n}", 822f, ry + 15f, 118f, 32f, new Color(0.06f, 0.08f, 0.12f, 0.9f));
+            TextBox(tbl.transform, $"Tm_{n}", 824f, ry + 15f, 114f, 32f, MissionGuideTimes[n], 17, ColSoft, TextAlignmentOptions.Center, 12);
+            TextPairBox(tbl.transform, $"Rw_{n}", w - 188f, ry, 158f, 62f, "+" + MissionGuideRewards[n].Replace("+", "$"), 25, ColGold, TextAlignmentOptions.MidlineRight, 16);
         }
 
         float by = y + th + 16f, bh = h - th - 16f, bw = (w - 20f) * 0.5f;
         GameObject stBox = SectionBox(p.transform, "StarsInfoBox", x, by, bw, bh, "STARS", "max 3 per mission");
+        ColorRect(stBox.transform, "TopBarGold", 0f, 0f, bw, 4f, ColGold);
         string[] sRules = { "Clear the mission", "Clear with HP above 50%", "Clear with 30+ sec left" };
         for (int i = 0; i < 3; i++)
         {
-            float ry = 48f + i * 54f;
-            ColorRect(stBox.transform, $"SR_{i}", 16f, ry, bw - 32f, 46f, ColWell);
+            float ry = 46f + i * 52f;
+            Img(stBox.transform, $"SR_{i}", "13_rakit_parts/v2_comic_row_dark.png", 14f, ry, bw - 28f, 46f);
             for (int s = 0; s < 3; s++)
-                Img(stBox.transform, $"S_{i}_{s}", s <= i ? "06_icons_ui/png/star_filled.png" : "06_icons_ui/png/star_empty.png", 26f + s * 24f, ry + 12f, 22f, 22f).preserveAspect = true;
-            TextBox(stBox.transform, $"ST_{i}", 108f, ry, bw - 134f, 46f, sRules[i], 18, Color.white, TextAlignmentOptions.MidlineLeft, 13);
+                Img(stBox.transform, $"S_{i}_{s}", s <= i ? "06_icons_ui/png/star_filled.png" : "06_icons_ui/png/star_empty.png", 26f + s * 24f, ry + 11f, 22f, 22f).preserveAspect = true;
+            TextBox(stBox.transform, $"ST_{i}", 108f, ry, bw - 134f, 44f, sRules[i], 18, Color.white, TextAlignmentOptions.MidlineLeft, 13);
         }
 
         GameObject gkBox = SectionBox(p.transform, "GoodToKnowBox", x + bw + 20f, by, bw, bh, "GOOD TO KNOW", null);
+        ColorRect(gkBox.transform, "TopBarRed", 0f, 0f, bw, 4f, ColDarah);
         string[] tips =
         {
             "Clear a mission to unlock the next one.",
             "Replay cleared missions for more stars (30% cash).",
-            "Stars unlock new profile backgrounds."
+            "Earn 3–15 stars to unlock Profile stage backgrounds."
         };
         for (int i = 0; i < 3; i++)
         {
-            float ry = 48f + i * 54f;
-            ColorRect(gkBox.transform, $"GK_{i}", 16f, ry, bw - 32f, 46f, ColWell);
-            ColorRect(gkBox.transform, $"GKB_{i}", 26f, ry + 17f, 8f, 12f, ColDarah);
-            TextBox(gkBox.transform, $"GKT_{i}", 46f, ry, bw - 74f, 46f, tips[i], 17, ColBody, TextAlignmentOptions.MidlineLeft, 12);
+            float ry = 46f + i * 52f;
+            Img(gkBox.transform, $"GK_{i}", "13_rakit_parts/v2_comic_row_dark.png", 14f, ry, bw - 28f, 46f);
+            ColorRect(gkBox.transform, $"GKB_{i}", 24f, ry + 14f, 7f, 16f, ColDarah);
+            TextBox(gkBox.transform, $"GKT_{i}", 42f, ry, bw - 68f, 44f, tips[i], 17, ColBody, TextAlignmentOptions.MidlineLeft, 12);
         }
         return p;
     }
@@ -1393,16 +2149,26 @@ public static class OutbreakV13SceneUpdater
     {
         GameObject p = Group("GuidePage_HeroesGrid", parent);
         BuildFilterRow(p.transform, x, y, new[] { "ALL", "OWNED", "LOCKED" }, new UnityAction[] { ctrl.GuideHeroFilterOwn0, ctrl.GuideHeroFilterOwn1, ctrl.GuideHeroFilterOwn2 }, so, "heroFilter1Images", "heroFilter1Texts");
-        BuildFilterRow(p.transform, x, y + 50f, new[] { "ALL ROLES", "BALANCED", "FAST", "TANK" }, new UnityAction[] { ctrl.GuideHeroFilterRole0, ctrl.GuideHeroFilterRole1, ctrl.GuideHeroFilterRole2, ctrl.GuideHeroFilterRole3 }, so, "heroFilter2Images", "heroFilter2Texts");
+        BuildFilterRow(p.transform, x, y + 50f, new[] { "ALL ROLES", "ASSAULT", "SPECIALIST", "TANK" }, new UnityAction[] { ctrl.GuideHeroFilterRole0, ctrl.GuideHeroFilterRole1, ctrl.GuideHeroFilterRole2, ctrl.GuideHeroFilterRole3 }, so, "heroFilter2Images", "heroFilter2Texts");
         ColorRect(p.transform, "Line", x, y + 104f, w, 3f, new Color(0.18f, 0.18f, 0.20f, 1f));
 
-        string[] names = { "ALEKK", "ERIKA", "HANK" };
-        string[] arts = { "10_game_art_png/hero_run.png", "10_game_art_png/erika_run.png", "10_game_art_png/hank_run.png" };
-        UnityAction[] opens = { ctrl.OpenGuideHeroDetail0, ctrl.OpenGuideHeroDetail1, ctrl.OpenGuideHeroDetail2 };
-        BuildGuideGearCards(p.transform, x, y + 124f, true, names, arts, opens, so.FindProperty("heroGridCards"));
+        string[] names = { "ALEKK", "ERIKA", "REX", "VEX", "LUNA", "NOVA", "HANK" };
+        string[] arts =
+        {
+            "10_game_art_png/hero_card_alekk.png", "10_game_art_png/hero_card_erika.png",
+            "10_game_art_png/hero_card_rex.png",   "10_game_art_png/hero_card_vex.png",
+            "10_game_art_png/hero_card_luna.png",  "10_game_art_png/hero_card_nova.png",
+            "10_game_art_png/hero_card_hank.png"
+        };
+        UnityAction[] opens =
+        {
+            ctrl.OpenGuideHeroDetail0, ctrl.OpenGuideHeroDetail1, ctrl.OpenGuideHeroDetail2, ctrl.OpenGuideHeroDetail3,
+            ctrl.OpenGuideHeroDetail4, ctrl.OpenGuideHeroDetail5, ctrl.OpenGuideHeroDetail6
+        };
+        BuildGuideGearCards(p.transform, x, y + 116f, w, h - 160f, true, names, arts, opens, so.FindProperty("heroGridCards"));
 
-        Img(p.transform, "LegChk", "06_icons_ui/png/check_badge.png", x, y + h - 38f, 24f, 24f);
-        TextBox(p.transform, "LegTxt", x + 32f, y + h - 40f, w - 40f, 28f, "Equipped  •  All 3 heroes are playable! Click any hero for stats & details.", 17, ColMuted, TextAlignmentOptions.MidlineLeft, 12);
+        Img(p.transform, "LegChk", "06_icons_ui/png/check_badge.png", x, y + h - 34f, 22f, 22f);
+        TextBox(p.transform, "LegTxt", x + 30f, y + h - 36f, w - 40f, 26f, "7 Heroes — each brings a unique signature weapon & LV.1–5 upgrades! Click any Hero for stats.", 15, ColMuted, TextAlignmentOptions.MidlineLeft, 11);
         return p;
     }
 
@@ -1410,16 +2176,25 @@ public static class OutbreakV13SceneUpdater
     {
         GameObject p = Group("GuidePage_GunsGrid", parent);
         BuildFilterRow(p.transform, x, y, new[] { "ALL", "OWNED", "LOCKED" }, new UnityAction[] { ctrl.GuideGunFilterOwn0, ctrl.GuideGunFilterOwn1, ctrl.GuideGunFilterOwn2 }, so, "gunFilter1Images", "gunFilter1Texts");
-        BuildFilterRow(p.transform, x, y + 50f, new[] { "ALL TYPES", "REVOLVER", "RIFLE", "SHOTGUN" }, new UnityAction[] { ctrl.GuideGunFilterType0, ctrl.GuideGunFilterType1, ctrl.GuideGunFilterType2, ctrl.GuideGunFilterType3 }, so, "gunFilter2Images", "gunFilter2Texts");
+        BuildFilterRow(p.transform, x, y + 50f, new[] { "ALL TYPES", "AXE", "RIFLE", "SHOTGUN", "KATANA", "LMG", "SNIPER", "PYRO" }, new UnityAction[] { ctrl.GuideGunFilterType0, ctrl.GuideGunFilterType1, ctrl.GuideGunFilterType2, ctrl.GuideGunFilterType3, ctrl.GuideGunFilterType4, ctrl.GuideGunFilterType5, ctrl.GuideGunFilterType6, ctrl.GuideGunFilterType7 }, so, "gunFilter2Images", "gunFilter2Texts");
         ColorRect(p.transform, "Line", x, y + 104f, w, 3f, new Color(0.18f, 0.18f, 0.20f, 1f));
 
-        string[] names = { "LUCKY", "HAZMAT", "BUTCHER" };
-        string[] arts = { "17_senjata/png/gun_lucky.png", "17_senjata/png/gun_hazmat.png", "17_senjata/png/gun_butcher.png" };
-        UnityAction[] opens = { ctrl.OpenGuideGunDetail0, ctrl.OpenGuideGunDetail1, ctrl.OpenGuideGunDetail2 };
-        BuildGuideGearCards(p.transform, x, y + 124f, false, names, arts, opens, so.FindProperty("gunGridCards"));
+        string[] names = { "CRIMSON AXE", "HAZMAT", "BUTCHER", "CYBER KATANA", "VULCAN", "PHANTOM", "INFERNO" };
+        string[] arts =
+        {
+            "17_senjata/png/gun_lucky.png", "17_senjata/png/gun_hazmat.png", "17_senjata/png/gun_butcher.png",
+            "17_senjata/png/gun_viper.png", "17_senjata/png/gun_vulcan.png", "17_senjata/png/gun_phantom.png",
+            "17_senjata/png/gun_inferno.png"
+        };
+        UnityAction[] opens =
+        {
+            ctrl.OpenGuideGunDetail0, ctrl.OpenGuideGunDetail1, ctrl.OpenGuideGunDetail2, ctrl.OpenGuideGunDetail3,
+            ctrl.OpenGuideGunDetail4, ctrl.OpenGuideGunDetail5, ctrl.OpenGuideGunDetail6
+        };
+        BuildGuideGearCards(p.transform, x, y + 116f, w, h - 160f, false, names, arts, opens, so.FindProperty("gunGridCards"));
 
-        Img(p.transform, "LegChk", "06_icons_ui/png/check_badge.png", x, y + h - 38f, 24f, 24f);
-        TextBox(p.transform, "LegTxt", x + 32f, y + h - 40f, w - 40f, 28f, "Equipped  •  HAZMAT unlocks on Day 7 Daily Chest, BUTCHER costs 1.500 Cash.", 17, ColMuted, TextAlignmentOptions.MidlineLeft, 12);
+        Img(p.transform, "LegChk", "06_icons_ui/png/check_badge.png", x, y + h - 34f, 22f, 22f);
+        TextBox(p.transform, "LegTxt", x + 30f, y + h - 36f, w - 40f, 26f, "7 Signature Weapons bound to each Hero — unlock & upgrade your squad in HEROES.", 15, ColMuted, TextAlignmentOptions.MidlineLeft, 11);
         return p;
     }
 
@@ -1445,38 +2220,54 @@ public static class OutbreakV13SceneUpdater
         AssignArray(so.FindProperty(txtsProp), txts);
     }
 
-    private static void BuildGuideGearCards(Transform parent, float x, float y, bool isHero, string[] names, string[] arts, UnityAction[] opens, SerializedProperty prop)
+    private static void BuildGuideGearCards(Transform parent, float x, float y, float areaW, float areaH, bool isHero, string[] names, string[] arts, UnityAction[] opens, SerializedProperty prop)
     {
-        prop.arraySize = 3;
-        float cw = 236f, ch = 292f, gap = 22f;
-        for (int i = 0; i < 3; i++)
+        int count = names.Length;
+        prop.arraySize = count;
+        int cols = 4;
+        float gapX = 16f, gapY = 14f;
+        float cw = (areaW - (cols - 1) * gapX) / cols;
+        float ch = (areaH - gapY) * 0.5f;
+        for (int i = 0; i < count; i++)
         {
+            int col = i % cols;
+            int row = i / cols;
             GameObject card = new GameObject($"GuideCard_{names[i]}", typeof(RectTransform));
             card.transform.SetParent(parent, false);
-            Place(card.GetComponent<RectTransform>(), x + i * (cw + gap), y, cw, ch);
+            Place(card.GetComponent<RectTransform>(), x + col * (cw + gapX), y + row * (ch + gapY), cw, ch);
 
             Image frame = ColorRect(card.transform, "Frame", 0f, 0f, cw, ch, ColDarah);
-            Image inner = ColorRect(card.transform, "Inner", 8f, 8f, cw - 16f, ch - 16f, ColDarkBox);
+            Image inner = ColorRect(card.transform, "Inner", 6f, 6f, cw - 12f, ch - 12f, ColDarkBox);
             inner.raycastTarget = true;
             Button b = inner.gameObject.AddComponent<Button>();
             b.transition = Selectable.Transition.None;
             UnityEventTools.AddPersistentListener(b.onClick, opens[i]);
 
-            Image art = isHero
-                ? Img(card.transform, "Art", arts[i], 16f, 44f, cw - 32f, 148f, true)
-                : FitImg(card.transform, "Art", Sp(arts[i]), cw * 0.5f, 118f, 184f, 130f);
-            art.preserveAspect = true;
+            Image art;
+            if (isHero)
+            {
+                GameObject mask = new GameObject("ArtMask", typeof(RectTransform), typeof(RectMask2D));
+                mask.transform.SetParent(card.transform, false);
+                Place(mask.GetComponent<RectTransform>(), 6f, 6f, cw - 12f, ch - 52f);
+                art = Img(mask.transform, "Art", arts[i], 0f, 0f, cw - 12f, ch - 52f, false);
+                art.preserveAspect = true;
+            }
+            else
+            {
+                art = FitImg(card.transform, "Art", Sp(arts[i]), cw * 0.5f, (ch - 52f) * 0.5f + 6f, cw - 40f, ch - 84f);
+                art.preserveAspect = true;
+            }
 
-            Image lockIc = Img(card.transform, "Lock", "13_rakit_parts/lock_icon.png", cw * 0.5f - 24f, 88f, 48f, 56f);
+            Image lockIc = Img(card.transform, "Lock", "13_rakit_parts/lock_icon.png", cw * 0.5f - 18f, (ch - 52f) * 0.5f - 20f, 36f, 44f);
             lockIc.gameObject.SetActive(false);
 
-            Image chk = Img(card.transform, "Check", "06_icons_ui/png/check_badge.png", cw - 36f, 8f, 28f, 28f);
+            Image chk = Img(card.transform, "Check", "06_icons_ui/png/check_badge.png", cw - 34f, 10f, 24f, 24f);
             GameObject pChip = LocalGroup("PriceChip", card.transform, cw, ch);
-            ColorRect(pChip.transform, "Bg", 38f, ch - 94f, cw - 76f, 32f, ColWell);
-            TextMeshProUGUI pTxt = TextBox(pChip.transform, "Txt", 42f, ch - 94f, cw - 84f, 32f, "1.500", 16, ColGold, TextAlignmentOptions.Center, 11);
+            ColorRect(pChip.transform, "Bg", 28f, ch - 76f, cw - 56f, 26f, ColWell);
+            TextMeshProUGUI pTxt = TextBox(pChip.transform, "Txt", 32f, ch - 76f, cw - 64f, 26f, "1.000", 14, ColGold, TextAlignmentOptions.Center, 10);
             pChip.SetActive(false);
 
-            TextMeshProUGUI nm = TextBox(card.transform, "Name", 12f, ch - 54f, cw - 24f, 40f, names[i], 28, Color.white, TextAlignmentOptions.Center, 18);
+            TextMeshProUGUI nm = TextBox(card.transform, "Name", 10f, ch - 44f, cw - 20f, 34f, names[i], 22, Color.white, TextAlignmentOptions.Center, 14);
 
             SerializedProperty el = prop.GetArrayElementAtIndex(i);
             el.FindPropertyRelative("root").objectReferenceValue = card;
@@ -1498,18 +2289,25 @@ public static class OutbreakV13SceneUpdater
         GameObject leftBox = SectionBox(p.transform, "DetailLeft", x, y, lw, h, "", null);
         ColorRect(leftBox.transform, "ArtWell", 16f, 16f, lw - 32f, 250f, ColWell);
         Img(leftBox.transform, "Glow", "13_rakit_parts/glow_red.png", lw * 0.5f - 110f, 30f, 220f, 220f, false, 0.55f);
-        Image dArt = isHero
-            ? Img(leftBox.transform, "DetailArt", "10_game_art_png/hero_run.png", 40f, 44f, lw - 80f, 200f, true)
-            : FitImg(leftBox.transform, "DetailArt", Sp("17_senjata/png/gun_lucky.png"), lw * 0.5f, 140f, 320f, 180f);
-        dArt.preserveAspect = true;
+        Image dArt;
+        if (isHero)
+        {
+            dArt = Img(leftBox.transform, "DetailArt", "10_game_art_png/hero_slot_alekk.png", 16f, 16f, lw - 32f, 250f, false);
+            dArt.preserveAspect = false;
+        }
+        else
+        {
+            dArt = FitImg(leftBox.transform, "DetailArt", Sp("17_senjata/png/gun_lucky.png"), lw * 0.5f, 140f, 320f, 180f);
+            dArt.preserveAspect = true;
+        }
         so.FindProperty(isHero ? "heroDetailArtImage" : "gunDetailArtImage").objectReferenceValue = dArt;
 
         AssignArray(so.FindProperty(isHero ? "heroDetailNameTexts" : "gunDetailNameTexts"),
-            TextPairBox(leftBox.transform, "DetailName", 16f, 276f, lw - 32f, 48f, isHero ? "ALEKK" : "LUCKY", 40, Color.white, TextAlignmentOptions.Center, 24));
+            TextPairBox(leftBox.transform, "DetailName", 16f, 276f, lw - 32f, 48f, isHero ? "ALEKK" : "CRIMSON AXE", 40, Color.white, TextAlignmentOptions.Center, 24));
 
         // 2 status tags
         ColorRect(leftBox.transform, "Tag1Bg", lw * 0.5f - 134f, 330f, 126f, 30f, ColHazard);
-        so.FindProperty(isHero ? "heroDetailTag1Text" : "gunDetailTag1Text").objectReferenceValue = TextBox(leftBox.transform, "Tag1Txt", lw * 0.5f - 134f, 330f, 126f, 30f, isHero ? "BALANCED" : "REVOLVER", 15, ColInk, TextAlignmentOptions.Center, 11);
+        so.FindProperty(isHero ? "heroDetailTag1Text" : "gunDetailTag1Text").objectReferenceValue = TextBox(leftBox.transform, "Tag1Txt", lw * 0.5f - 134f, 330f, 126f, 30f, isHero ? "BALANCED" : "MELEE", 15, ColInk, TextAlignmentOptions.Center, 11);
         Image t2Bg = ColorRect(leftBox.transform, "Tag2Bg", lw * 0.5f + 8f, 330f, 126f, 30f, ColToxic);
         so.FindProperty(isHero ? "heroDetailTag2Bg" : "gunDetailTag2Bg").objectReferenceValue = t2Bg;
         so.FindProperty(isHero ? "heroDetailTag2Text" : "gunDetailTag2Text").objectReferenceValue = TextBox(leftBox.transform, "Tag2Txt", lw * 0.5f + 8f, 330f, 126f, 30f, "EQUIPPED", 15, Color.white, TextAlignmentOptions.Center, 11);
@@ -1550,38 +2348,74 @@ public static class OutbreakV13SceneUpdater
         }
 
         float ry0 = y + 328f, rh = h - 328f;
-        GameObject listBox = SectionBox(p.transform, "RosterBox", rx, ry0, rw, rh, isHero ? "ALL HEROES" : "ALL GUNS", isHero ? "All 3 heroes playable from start" : "Unlock HAZMAT on Day 7 or buy BUTCHER");
-        string[] rNames = isHero ? new[] { "ALEKK", "ERIKA", "HANK" } : new[] { "LUCKY", "HAZMAT", "BUTCHER" };
-        string[] rSubs = isHero ? new[] { "Balanced all-rounder (100 HP)", "Fast specialist + custom rifle/shotgun sprites", "Heavy tank (160 HP, highest damage)" }
-                                : new[] { "Starter revolver (25 DMG, 30 mag)", "Rapid assault rifle (Day 7 Daily Chest)", "7-pellet shotgun (1.500 Cash)" };
-        string[] rArts = isHero ? new[] { "10_game_art_png/hero_run.png", "10_game_art_png/erika_run.png", "10_game_art_png/hank_run.png" }
-                                : new[] { "17_senjata/png/gun_lucky.png", "17_senjata/png/gun_hazmat.png", "17_senjata/png/gun_butcher.png" };
+        GameObject listBox = SectionBox(p.transform, "RosterBox", rx, ry0, rw, rh, isHero ? "ALL HEROES" : "ALL GUNS", isHero ? "7 Heroes — unlock & upgrade LV.1–5" : "7 Signature Weapons bound to Heroes");
+        string[] rNames = isHero
+            ? new[] { "ALEKK", "ERIKA", "REX", "VEX", "LUNA", "NOVA", "HANK" }
+            : new[] { "CRIMSON AXE", "HAZMAT", "BUTCHER", "CYBER KATANA", "VULCAN", "PHANTOM", "INFERNO" };
+        string[] rSubs = isHero
+            ? new[]
+            {
+                "Axe Fighter (CRIMSON AXE • [F] Axe Storm)",
+                "Katana Assassin (CYBER KATANA • 600 Cash)",
+                "SWAT Breacher (BUTCHER Shotgun • 1.000)",
+                "Bio-Hazmat (HAZMAT Rifle • Day 7 Chest)",
+                "Marksman Sniper (PHANTOM • 1.600 Cash)",
+                "Pyro-Engineer (INFERNO AoE • 2.200 Cash)",
+                "Heavy Tank (VULCAN Minigun • 2.800 Cash)"
+            }
+            : new[]
+            {
+                "ALEKK tactical fire axe (38 DMG, 2x pierce)",
+                "VEX bio-rifle (Day 7 Daily Chest)",
+                "REX 7-pellet shotgun (1.000 Cash)",
+                "ERIKA cyan cyber katana (3x cleave • 600 Cash)",
+                "HANK 80-round LMG (2.800 Cash)",
+                "LUNA 3x piercing sniper (1.600 Cash)",
+                "NOVA explosive flame cannon (2.200 Cash)"
+            };
+        string[] rArts = isHero
+            ? new[]
+            {
+                "10_game_art_png/hero_slot_cutout_alekk.png", "10_game_art_png/hero_slot_cutout_erika.png",
+                "10_game_art_png/hero_slot_cutout_rex.png",   "10_game_art_png/hero_slot_cutout_vex.png",
+                "10_game_art_png/hero_slot_cutout_luna.png",  "10_game_art_png/hero_slot_cutout_nova.png",
+                "10_game_art_png/hero_slot_cutout_hank.png"
+            }
+            : new[]
+            {
+                "17_senjata/png/gun_lucky.png", "17_senjata/png/gun_hazmat.png", "17_senjata/png/gun_butcher.png",
+                "17_senjata/png/gun_viper.png", "17_senjata/png/gun_vulcan.png", "17_senjata/png/gun_phantom.png",
+                "17_senjata/png/gun_inferno.png"
+            };
         UnityAction[] rClicks = isHero
-            ? new UnityAction[] { ctrl.OpenGuideHeroDetail0, ctrl.OpenGuideHeroDetail1, ctrl.OpenGuideHeroDetail2 }
-            : new UnityAction[] { ctrl.OpenGuideGunDetail0, ctrl.OpenGuideGunDetail1, ctrl.OpenGuideGunDetail2 };
+            ? new UnityAction[] { ctrl.OpenGuideHeroDetail0, ctrl.OpenGuideHeroDetail1, ctrl.OpenGuideHeroDetail2, ctrl.OpenGuideHeroDetail3, ctrl.OpenGuideHeroDetail4, ctrl.OpenGuideHeroDetail5, ctrl.OpenGuideHeroDetail6 }
+            : new UnityAction[] { ctrl.OpenGuideGunDetail0, ctrl.OpenGuideGunDetail1, ctrl.OpenGuideGunDetail2, ctrl.OpenGuideGunDetail3, ctrl.OpenGuideGunDetail4, ctrl.OpenGuideGunDetail5, ctrl.OpenGuideGunDetail6 };
 
-        var rBorders = new Image[3];
-        var rStTxts = new TextMeshProUGUI[3];
-        var rStBgs = new Image[3];
-        for (int i = 0; i < 3; i++)
+        int rCount = rNames.Length;
+        var rBorders = new Image[rCount];
+        var rStTxts = new TextMeshProUGUI[rCount];
+        var rStBgs = new Image[rCount];
+        float rowH = 34f;
+        float rowStep = 38f;
+        for (int i = 0; i < rCount; i++)
         {
-            float ly = 46f + i * 74f;
+            float ly = 42f + i * rowStep;
             GameObject row = new GameObject($"RRow_{i}", typeof(RectTransform));
             row.transform.SetParent(listBox.transform, false);
-            Place(row.GetComponent<RectTransform>(), 16f, ly, rw - 32f, 66f);
-            rBorders[i] = ColorRect(row.transform, "Bdr", -3f, -3f, rw - 26f, 72f, ColInk);
-            Image rbg = ColorRect(row.transform, "Bg", 0f, 0f, rw - 32f, 66f, ColWell);
+            Place(row.GetComponent<RectTransform>(), 16f, ly, rw - 32f, rowH);
+            rBorders[i] = ColorRect(row.transform, "Bdr", -2f, -2f, rw - 28f, rowH + 4f, ColInk);
+            Image rbg = ColorRect(row.transform, "Bg", 0f, 0f, rw - 32f, rowH, ColWell);
             rbg.raycastTarget = true;
             Button rb = rbg.gameObject.AddComponent<Button>();
             rb.transition = Selectable.Transition.None;
             UnityEventTools.AddPersistentListener(rb.onClick, rClicks[i]);
 
-            Image ic = Img(row.transform, "Ic", rArts[i], 10f, 8f, 78f, 50f, isHero);
+            Image ic = Img(row.transform, "Ic", rArts[i], 8f, 3f, 56f, rowH - 6f, false);
             ic.preserveAspect = true;
-            TextBox(row.transform, "Nm", 102f, 6f, 240f, 28f, rNames[i], 21, Color.white, TextAlignmentOptions.MidlineLeft, 15);
-            TextBox(row.transform, "Sub", 102f, 34f, rw - 290f, 24f, rSubs[i], 15, ColSoft, TextAlignmentOptions.MidlineLeft, 11);
-            rStBgs[i] = ColorRect(row.transform, "StBg", rw - 178f, 18f, 134f, 30f, ColToxic);
-            rStTxts[i] = TextBox(row.transform, "StTxt", rw - 176f, 18f, 130f, 30f, "OWNED", 14, Color.white, TextAlignmentOptions.Center, 10);
+            TextBox(row.transform, "Nm", 72f, 0f, 114f, rowH, rNames[i], 17, Color.white, TextAlignmentOptions.MidlineLeft, 12);
+            TextBox(row.transform, "Sub", 188f, 0f, rw - 364f, rowH, rSubs[i], 13, ColSoft, TextAlignmentOptions.MidlineLeft, 10);
+            rStBgs[i] = ColorRect(row.transform, "StBg", rw - 170f, (rowH - 24f) * 0.5f, 128f, 24f, ColToxic);
+            rStTxts[i] = TextBox(row.transform, "StTxt", rw - 168f, (rowH - 24f) * 0.5f, 124f, 24f, "OWNED", 12, Color.white, TextAlignmentOptions.Center, 9);
         }
         AssignArray(so.FindProperty(isHero ? "heroDetailRosterBorders" : "gunDetailRosterBorders"), rBorders);
         AssignArray(so.FindProperty(isHero ? "heroDetailRosterStatusTexts" : "gunDetailRosterStatusTexts"), rStTxts);
@@ -1658,53 +2492,102 @@ public static class OutbreakV13SceneUpdater
         return p;
     }
 
-    // ===================== POPUP 5: BATTLEPASS COMING SOON =====================
+    // ===================== POPUP 5: BATTLEPASS COMING SOON (COMIC-ACTION V2 REDESIGN) =====================
 
     private static void BuildBattlepassPopup(Transform parent, OutbreakMenuV13Controller ctrl, SerializedObject so)
     {
         GameObject pop = Group("Popup_Battlepass", parent);
-        float bx = 330f, by = 210f, bw = 1260f, bh = 650f;
-        GameObject panel = SectionBox(pop.transform, "BattlepassPanel", bx, by, bw, bh, "", null);
+        float bx = 300f, by = 180f, bw = 1320f, bh = 710f;
+        GameObject panel = new GameObject("BattlepassPanel", typeof(RectTransform));
+        panel.transform.SetParent(pop.transform, false);
+        Place(panel.GetComponent<RectTransform>(), bx, by, bw, bh);
 
-        // Gold angled header bar
-        ColorRect(panel.transform, "HeaderBg", 0f, 0f, 560f, 74f, ColHazard);
-        ColorRect(panel.transform, "HeaderBot", 0f, 70f, bw, 5f, ColInk);
-        Img(panel.transform, "PassIcon", "06_icons_ui/png/art_battlepass_badge.png", 18f, 10f, 54f, 54f).preserveAspect = true;
-        TextBox(panel.transform, "Title", 84f, 12f, 440f, 52f, "BATTLEPASS", 38, ColInk, TextAlignmentOptions.MidlineLeft, 24);
-        SpriteBtn(panel.transform, "Btn_CloseBP", Sp("04_buttons/png/btn_close_red.png"), bw - 68f, -24f, 88f, 96f, ctrl.CloseActivePopup);
+        // Bold Chamfered Dark Gunmetal Comic Panel Frame
+        Img(panel.transform, "PanelFrameV2", "13_rakit_parts/v2_comic_panel_dark.png", -4f, -4f, bw + 14f, bh + 14f);
 
-        TextBox(panel.transform, "Sub", 32f, 94f, bw - 64f, 28f, "SEASON 1  •  REWARD TRACK PREVIEW", 19, ColMuted, TextAlignmentOptions.MidlineLeft, 14);
+        // Season 1 Crimson-Gold Banner Header
+        Img(panel.transform, "HeaderRedV2", "13_rakit_parts/v2_comic_header_red.png", 4f, 4f, bw - 8f, 84f);
+        ColorRect(panel.transform, "HeaderGoldLine", 4f, 84f, bw - 8f, 4f, ColGold);
+        Img(panel.transform, "PassGlow", "13_rakit_parts/glow_yellow.png", 6f, -6f, 102f, 102f, false, 0.45f);
+        Img(panel.transform, "PassIcon", "06_icons_ui/png/art_battlepass_badge.png", 24f, 14f, 62f, 62f).preserveAspect = true;
+        TextPairBox(panel.transform, "Title", 100f, 10f, 420f, 46f, "BATTLEPASS", 40, Color.white, TextAlignmentOptions.MidlineLeft, 24);
+        TextBox(panel.transform, "SeasonTag", 102f, 52f, 460f, 26f, "SEASON 1  •  OUTBREAK RISING", 16, ColGold, TextAlignmentOptions.MidlineLeft, 12);
 
-        // 6 locked reward preview slots
-        var track = new (string lvl, string art, string amt)[]
+        // FREE & PREMIUM Track Chip inside header
+        ColorRect(panel.transform, "TrackPillOut", bw - 344f, 22f, 244f, 40f, ColInk);
+        ColorRect(panel.transform, "TrackPillBg", bw - 341f, 25f, 238f, 34f, new Color(0.11f, 0.13f, 0.19f, 1f));
+        ColorRect(panel.transform, "TrackPillBar", bw - 341f, 25f, 6f, 34f, ColGold);
+        TextBox(panel.transform, "TrackPillTxt", bw - 332f, 25f, 222f, 34f, "FREE + PREMIUM TRACKS", 14, ColGold, TextAlignmentOptions.Center, 10);
+
+        SpriteBtn(panel.transform, "Btn_CloseBP", Sp("04_buttons/png/btn_close_red.png"), bw - 72f, -26f, 92f, 100f, ctrl.CloseActivePopup);
+
+        // Horizontal Comic XP Milestone Progress Track connecting LVL 1 -> LVL 6!
+        float cw = (bw - 72f - 5f * 16f) / 6f;
+        float trackY = 122f;
+        float firstCx = 36f + cw * 0.5f;
+        float lastCx = 36f + 5f * (cw + 16f) + cw * 0.5f;
+        ColorRect(panel.transform, "XPTrackInk", firstCx, trackY - 7f, lastCx - firstCx, 14f, ColInk);
+        ColorRect(panel.transform, "XPTrackBg", firstCx + 2f, trackY - 4f, lastCx - firstCx - 4f, 8f, new Color(0.18f, 0.21f, 0.29f, 1f));
+        ColorRect(panel.transform, "XPTrackPreviewFill", firstCx + 2f, trackY - 4f, (lastCx - firstCx) * 0.24f, 8f, ColGold);
+
+        // 6 Rarity-Coded Comic Reward Tier Cards (with Grand Tier Gold LVL 6!)
+        var track = new (string lvl, string rarity, Color col, string art, string amt, string label, bool grand)[]
         {
-            ("LVL 1", "13_shop_komponen/png/artitem_cash_x1.png", "+100"),
-            ("LVL 2", "13_shop_komponen/png/artitem_medkit_x1.png", "x2"),
-            ("LVL 3", "13_shop_komponen/png/artitem_ammo_x1.png", "x2"),
-            ("LVL 4", "13_shop_komponen/png/artitem_medkit_x3.png", "x1"),
-            ("LVL 5", "13_shop_komponen/png/artitem_cash_x2.png", "+300"),
-            ("LVL 6", "13_shop_komponen/png/artitem_revive.png", "x1")
+            ("LVL 1", "COMMON",   new Color(0.45f, 0.84f, 0.22f, 1f), "13_shop_komponen/png/artitem_cash_x1.png",   "+100", "CASH",       false),
+            ("LVL 2", "UNCOMMON", new Color(0.91f, 0.22f, 0.24f, 1f), "13_shop_komponen/png/artitem_medkit_x1.png", "x2",   "MEDKIT",     false),
+            ("LVL 3", "UNCOMMON", new Color(0.28f, 0.76f, 1.00f, 1f), "13_shop_komponen/png/artitem_ammo_x1.png",   "x2",   "AMMO BOX",   false),
+            ("LVL 4", "RARE",     new Color(0.91f, 0.22f, 0.24f, 1f), "13_shop_komponen/png/artitem_medkit_x3.png", "x3",   "MED PACK",   false),
+            ("LVL 5", "RARE",     new Color(0.70f, 0.40f, 0.95f, 1f), "13_shop_komponen/png/artitem_cash_x2.png",   "+300", "CASH",       false),
+            ("LVL 6", "EPIC",     ColGold,                            "13_shop_komponen/png/artitem_revive.png",    "x1",   "REVIVE + SKIN", true)
         };
-        float cw = (bw - 64f - 5f * 16f) / 6f, ch = 224f;
+
+        float cardY = 160f, ch = 264f;
         for (int i = 0; i < 6; i++)
         {
-            float cx = 32f + i * (cw + 16f), cy = 136f;
-            ColorRect(panel.transform, $"BPOut_{i}", cx - 3f, cy - 3f, cw + 6f, ch + 6f, ColInk);
-            ColorRect(panel.transform, $"BPBg_{i}", cx, cy, cw, ch, ColWell);
-            ColorRect(panel.transform, $"BPHdr_{i}", cx, cy, cw, 38f, new Color(0.18f, 0.18f, 0.20f, 1f));
-            TextBox(panel.transform, $"BPLvl_{i}", cx, cy, cw, 38f, track[i].lvl, 19, ColSoft, TextAlignmentOptions.Center, 13);
-            Img(panel.transform, $"BPArt_{i}", track[i].art, cx + cw * 0.5f - 48f, cy + 56f, 96f, 96f, false, 0.55f).preserveAspect = true;
-            Img(panel.transform, $"BPLock_{i}", "13_rakit_parts/lock_icon.png", cx + cw - 34f, cy + 44f, 22f, 26f);
-            TextBox(panel.transform, $"BPAmt_{i}", cx, cy + ch - 44f, cw, 34f, track[i].amt, 22, ColBody, TextAlignmentOptions.Center, 15);
+            var t = track[i];
+            float cx = 36f + i * (cw + 16f);
+            float midX = cx + cw * 0.5f;
+
+            // Hex milestone node on the XP track above each card (use real star sprite for Grand Tier 6 so TMP never renders a missing box!)
+            Img(panel.transform, $"XPNode_{i}", t.grand ? "13_rakit_parts/v2_comic_bp_track_node_gold.png" : "13_rakit_parts/v2_comic_bp_track_node.png", midX - 20f, trackY - 20f, 40f, 40f);
+            if (t.grand)
+                Img(panel.transform, "XPNodeStar_5", "06_icons_ui/png/star_filled.png", midX - 10f, trackY - 10f, 20f, 20f).preserveAspect = true;
+            else
+                TextBox(panel.transform, $"XPNodeTxt_{i}", midX - 16f, trackY - 14f, 32f, 28f, (i + 1).ToString(), 17, Color.white, TextAlignmentOptions.Center, 12);
+
+            // Chamfered Comic Reward Card (Grand Gold frame for LVL 6!)
+            Img(panel.transform, $"BPCard_{i}", t.grand ? "13_rakit_parts/v2_comic_bp_card_gold.png" : "13_rakit_parts/v2_comic_panel_dark.png", cx - 3f, cardY - 3f, cw + 8f, ch + 8f);
+            ColorRect(panel.transform, $"BPAccent_{i}", cx + 12f, cardY + 5f, cw - 26f, 5f, t.col);
+
+            // Level & Rarity Header
+            TextBox(panel.transform, $"BPLvl_{i}", cx + 12f, cardY + 14f, cw - 48f, 26f, t.lvl, 20, t.grand ? ColGold : Color.white, TextAlignmentOptions.MidlineLeft, 13);
+            ColorRect(panel.transform, $"BPRarBg_{i}", cx + 12f, cardY + 42f, 84f, 18f, t.col);
+            bool darkRar = (t.col.r * 0.3f + t.col.g * 0.6f + t.col.b * 0.1f) > 0.55f;
+            TextBox(panel.transform, $"BPRarTxt_{i}", cx + 12f, cardY + 42f, 84f, 18f, t.rarity, 10, darkRar ? ColInk : Color.white, TextAlignmentOptions.Center, 8);
+            Img(panel.transform, $"BPLock_{i}", "13_rakit_parts/lock_icon.png", cx + cw - 34f, cardY + 14f, 20f, 24f, false, 0.85f);
+
+            // Radiant glow + vivid item art
+            Image gl = Img(panel.transform, $"BPGlow_{i}", t.grand ? "13_rakit_parts/glow_yellow.png" : "13_rakit_parts/glow_red.png", midX - 64f, cardY + 66f, 128f, 128f, false, t.grand ? 0.55f : 0.38f);
+            if (!t.grand) gl.color = new Color(t.col.r, t.col.g, t.col.b, 0.38f);
+            Img(panel.transform, $"BPArt_{i}", t.art, midX - 50f, cardY + 80f, 100f, 100f, false, 0.92f).preserveAspect = true;
+
+            // Bold Amount + Item Label footer
+            ColorRect(panel.transform, $"BPFoot_{i}", cx + 6f, cardY + ch - 68f, cw - 14f, 60f, new Color(0.05f, 0.06f, 0.10f, 0.90f));
+            TextPairBox(panel.transform, $"BPAmt_{i}", cx + 8f, cardY + ch - 66f, cw - 18f, 34f, t.amt, 26, t.grand ? ColGold : Color.white, TextAlignmentOptions.Center, 16);
+            TextBox(panel.transform, $"BPLbl_{i}", cx + 8f, cardY + ch - 32f, cw - 18f, 22f, t.label, 12, t.col, TextAlignmentOptions.Center, 9);
         }
 
-        // Diagonal COMING SOON hazard stamp
-        Image stamp = Img(panel.transform, "ComingSoonStamp", "16_popups/png/coming_soon_stamp.png", bw * 0.5f - 310f, 176f, 620f, 146f);
+        // KEEP APPROVED Bold Tilted Crimson-Gold COMING SOON Comic Stamp!
+        Image stamp = Img(panel.transform, "ComingSoonStamp", "13_rakit_parts/v2_comic_coming_soon.png", bw * 0.5f - 320f, 214f, 640f, 160f);
         stamp.preserveAspect = true;
 
-        TextBox(panel.transform, "Msg1", 40f, 408f, bw - 80f, 34f, "Season rewards are on the way. Check back after the next update!", 23, Color.white, TextAlignmentOptions.Center, 15);
-        TextBox(panel.transform, "Msg2", 40f, 448f, bw - 80f, 28f, "Complete missions to earn XP and unlock rewards level by level.", 19, ColMuted, TextAlignmentOptions.Center, 13);
-        Btn(panel.transform, "Btn_GotIt", bw * 0.5f - 170f, bh - 110f, 340f, 76f, "GOT IT", "green", "L", 36, ctrl.CloseActivePopup);
+        // Styled Dark Comic Info Strip + Bold Slanted Green GOT IT Button
+        Img(panel.transform, "InfoStripBg", "13_rakit_parts/v2_comic_row_dark.png", 36f, 450f, bw - 72f, 108f);
+        ColorRect(panel.transform, "InfoStripBar", 42f, 458f, 7f, 90f, ColDarah);
+        TextPairBox(panel.transform, "Msg1", 66f, 464f, bw - 132f, 36f, "Season 1 rewards are on the way. Check back after the next update!", 24, Color.white, TextAlignmentOptions.MidlineLeft, 15);
+        TextBox(panel.transform, "Msg2", 66f, 504f, bw - 132f, 34f, "Complete campaign missions & earn stars to collect XP and unlock Cash, Medkits, Ammo, and Exclusive Gear!", 18, ColSoft, TextAlignmentOptions.MidlineLeft, 12);
+
+        ComicBtn(panel.transform, "Btn_GotIt", bw * 0.5f - 185f, bh - 114f, 370f, 82f, "GOT IT", "green", 36, ctrl.CloseActivePopup);
 
         pop.SetActive(false);
         so.FindProperty("battlepassPopupRoot").objectReferenceValue = pop;
@@ -1785,9 +2668,13 @@ public static class OutbreakV13SceneUpdater
         obj.transform.SetParent(parent, false);
         Place(obj.GetComponent<RectTransform>(), x, y, w, h);
         ColorRect(obj.transform, "Outline", -4f, -4f, w + 8f, h + 8f, ColInk);
-        ColorRect(obj.transform, "Bg", 0f, 0f, w, h, ColDarkBox);
+        ColorRect(obj.transform, "Rim", -1f, -1f, w + 2f, h + 2f, new Color(0.20f, 0.24f, 0.33f, 1f));
+        ColorRect(obj.transform, "Bg", 1f, 1f, w - 2f, h - 2f, new Color(0.085f, 0.100f, 0.145f, 1f));
         if (!string.IsNullOrEmpty(title))
+        {
+            ColorRect(obj.transform, "TitleAccent", 1f, 1f, w - 2f, 3f, ColDarah);
             TextBox(obj.transform, "BoxTitle", 18f, 10f, w * 0.6f, 32f, title, 19, ColGold, TextAlignmentOptions.MidlineLeft, 14);
+        }
         rightText = !string.IsNullOrEmpty(rightLabel)
             ? TextBox(obj.transform, "BoxRight", w * 0.45f, 10f, w * 0.55f - 18f, 32f, rightLabel, 17, ColMuted, TextAlignmentOptions.MidlineRight, 12)
             : null;
@@ -1844,6 +2731,29 @@ public static class OutbreakV13SceneUpdater
         b.targetGraphic = img;
         b.transition = Selectable.Transition.ColorTint;
         if (onClick != null) UnityEventTools.AddPersistentListener(b.onClick, onClick);
+        return obj;
+    }
+
+    private static GameObject ComicBtn(Transform parent, string name, float x, float y, float w, float h, string label, string variant, int fontSize, UnityAction onClick)
+    {
+        Sprite norm = Sp($"13_rakit_parts/v2_comic_btn_{variant}.png") ?? Sp("13_rakit_parts/v2_comic_btn_dark.png");
+        Sprite hov = variant == "green" ? Sp("13_rakit_parts/v2_comic_btn_green_hover.png") : null;
+        GameObject obj = SpriteBtn(parent, name, norm, x - 2f, y - 2f, w + 4f, h + 6f, onClick);
+        Image img = obj.GetComponent<Image>();
+        img.type = Image.Type.Simple;
+        if (hov != null)
+        {
+            Button b = obj.GetComponent<Button>();
+            b.transition = Selectable.Transition.SpriteSwap;
+            b.spriteState = new SpriteState { highlightedSprite = hov, selectedSprite = hov, pressedSprite = norm, disabledSprite = Sp("13_rakit_parts/v2_comic_btn_dark.png") };
+        }
+        if (!string.IsNullOrEmpty(label))
+        {
+            bool darkTxt = variant == "gold";
+            Color tc = darkTxt ? ColInk : Color.white;
+            if (darkTxt) TextBox(obj.transform, "Lbl", 8f, 2f, w - 12f, h, label, fontSize, tc, TextAlignmentOptions.Center, Mathf.Max(12, fontSize - 8));
+            else TextPairBox(obj.transform, "Lbl", 8f, 2f, w - 12f, h, label, fontSize, tc, TextAlignmentOptions.Center, Mathf.Max(12, fontSize - 8));
+        }
         return obj;
     }
 
